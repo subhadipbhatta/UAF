@@ -1,6 +1,7 @@
 """
 This module contains all common verification methods for Playwright automation.
 Methods mirror the Selenium base_verifications.py for consistency.
+Uses sync API for all operations.
 """
 from playwright.sync_api import Page, TimeoutError as PlaywrightTimeoutError
 

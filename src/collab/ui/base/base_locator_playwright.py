@@ -14,12 +14,13 @@ class LocatorPlaywright:
     """
     Locator handler for Playwright that converts string locators to Playwright Locator objects.
     Supports various selector strategies including CSS, XPath, text, role, and more.
+    Works with sync API.
     """
 
     def __init__(self, page: Page):
         """
         Initialize the LocatorPlaywright with a Playwright Page object.
-        
+
         Args:
             page (Page): Playwright Page object
         """

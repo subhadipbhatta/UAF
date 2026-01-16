@@ -1,0 +1,66 @@
+[
+  {
+    "pageName": "LoginPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "username_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "id",
+        "locatorIdentifierValue": "username",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+      },
+      {
+        "elementName": "password_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "id",
+        "locatorIdentifierValue": "password",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "login_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "button.radius",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "flash_message",
+        "elementType": "Div",
+        "locatorIdentifierType": "id",
+        "locatorIdentifierValue": "flash",
+        "elementActionMethods": "getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "page_title",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "h2",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "logout_button",
+        "elementType": "Link",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "a.button[href='/logout']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "secure_area_header",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "h4.subheader",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      }
+    ]
+  }
+]

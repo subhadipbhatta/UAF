@@ -1,0 +1,25 @@
+# Playwright BDD Project Requirements
+
+# Core Testing Frameworks
+pytest>=7.0.0
+pytest-bdd>=6.0.0
+playwright>=1.40.0
+pytest-playwright>=0.4.0
+
+# Additional pytest plugins
+pytest-html>=3.2.0
+pytest-xdist>=3.0.0
+pytest-timeout>=2.1.0
+pytest-rerunfailures>=11.0
+
+# Data handling
+requests>=2.31.0
+
+# Async handling (Required for Playwright sync API in pytest-bdd)
+nest-asyncio>=1.5.0
+
+# Reporting
+allure-pytest>=2.13.0
+
+# Note: The framework's collab package is required
+# Make sure PYTHONPATH includes the framework src directory

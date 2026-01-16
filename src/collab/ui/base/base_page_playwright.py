@@ -1,6 +1,6 @@
 """
 This module contains base page class for Playwright automation.
-It provides base features to each sub page class using Playwright.
+It provides base features to each sub page class using Playwright sync API.
 """
 from playwright.sync_api import Page
 
@@ -16,6 +16,7 @@ class BasePagePlaywright:
     """
     Base page class for Playwright providing common functionality for page objects.
     All page object classes should inherit from this class.
+    Uses sync API for all operations.
     """
 
     def __init__(self, page: Page):

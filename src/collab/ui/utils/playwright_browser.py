@@ -1,6 +1,7 @@
 """
 Playwright Browser Manager Module
 This module provides browser initialization and management for Playwright automation.
+Uses sync API for better compatibility with pytest-bdd step execution.
 """
 from playwright.sync_api import sync_playwright, Browser, BrowserContext, Page
 
@@ -13,7 +14,7 @@ logger = LoggerFactory.get_logger()
 
 class PlaywrightBrowser:
     """
-    PlaywrightBrowser class manages Playwright browser instances.
+    PlaywrightBrowser class manages Playwright browser instances using sync API.
     Supports chromium, firefox, and webkit browsers in both headless and headed modes.
     """
 
@@ -57,22 +58,17 @@ class PlaywrightBrowser:
         Returns:
             dict: Dictionary with playwright, browser, context, and page objects
         """
-        logger.info(f"Initializing Playwright browser: {setting.get('browser', 'chromium')}")
-        
-        # Patch asyncio event loop to allow Playwright sync API to work
-        try:
-            import nest_asyncio
-            nest_asyncio.apply()
-        except (ImportError, RuntimeError):
-            pass
+        logger.info(f"Initializing Playwright browser (sync): {setting.get('browser', 'chromium')}")
         
         playwright = sync_playwright().start()
         browser_type = setting.get("browser", "chromium").lower()
         headless = setting.get("headless", "false") == "true"
+        slow_mo = int(setting.get("slow_mo", "0"))
         
         # Launch options
         launch_options = {
             "headless": headless,
+            "slow_mo": slow_mo,
         }
         
         # Add additional options for non-headless mode
@@ -164,6 +160,10 @@ class PlaywrightBrowser:
             browser_context (dict): Dictionary containing browser objects
         """
         try:
+            if "page" in browser_context and browser_context["page"]:
+                browser_context["page"].close()
+                logger.info("Page closed")
+            
             if "context" in browser_context and browser_context["context"]:
                 browser_context["context"].close()
                 logger.info("Browser context closed")

@@ -1,6 +1,7 @@
 """
 This module contains all common action methods for Playwright automation.
 Methods mirror the Selenium base_actions.py for consistency.
+Uses sync API for all operations.
 """
 from playwright.sync_api import Page, TimeoutError as PlaywrightTimeoutError
 
@@ -16,7 +17,7 @@ ELEM_NOT_FOUND_MSG = EM.GENERAL_ELEMENT_NOT_FOUND
 class BaseActionsPlaywright:
     """
     Base actions class for Playwright providing common interaction methods.
-    All methods use Playwright's auto-waiting capabilities.
+    All methods use Playwright's auto-waiting capabilities with sync API.
     """
 
     def __init__(self, page: Page):
@@ -315,7 +316,6 @@ class BaseActionsPlaywright:
     def combo_box_deselect_item_by_index(self, locator_string, index):
         """
         Deselect a multi-select option by index.
-        Note: Playwright doesn't have direct deselect, so we evaluate JavaScript.
         
         Args:
             locator_string (str): Locator in format "type|value"
@@ -493,7 +493,6 @@ class BaseActionsPlaywright:
     def switch_to_iframe_by_index(self, index):
         """
         Switch to an iframe by index.
-        Note: Playwright handles frames differently. This returns a frame object.
         
         Args:
             index (int): Index of the frame
@@ -504,8 +503,6 @@ class BaseActionsPlaywright:
         frames = self.page.frames
         if index < len(frames):
             logger.debug(f"Switched to iframe by index {index}")
-            # In Playwright, you work with frame objects directly
-            # The page object already has access to all frames
         else:
             raise Exception(f"Frame index {index} out of range")
         return self
@@ -521,7 +518,6 @@ class BaseActionsPlaywright:
             self: For method chaining
         """
         logger.debug(f"Switched to iframe by name '{name}'")
-        # In Playwright, frames are accessed via page.frame(name)
         return self
 
     @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
@@ -536,7 +532,6 @@ class BaseActionsPlaywright:
             self: For method chaining
         """
         locator = self.locate.get_locator(locator_string)
-        # In Playwright, you can get the content frame from an iframe element
         frame = locator.content_frame()
         logger.debug(f"Switched to iframe by element: {locator_string}")
         return self
@@ -549,7 +544,6 @@ class BaseActionsPlaywright:
             self: For method chaining
         """
         logger.debug("Switched to default content")
-        # In Playwright, you just use the main page object
         return self
 
     def switch_to_parent_frame(self):
@@ -560,5 +554,4 @@ class BaseActionsPlaywright:
             self: For method chaining
         """
         logger.debug("Switched to parent frame")
-        # In Playwright, frame navigation is handled differently
         return self
