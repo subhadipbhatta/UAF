@@ -2,13 +2,13 @@
 
 ## Overview
 
-This is a hybrid test automation framework supporting both Selenium and Playwright for UI automation, along with REST API testing capabilities. The framework provides automatic Page Object Model (POM) generation from JSON definitions.
+This is a modern test automation framework using Playwright for UI automation and comprehensive REST API testing capabilities. The framework provides automatic Page Object Model (POM) generation from JSON definitions.
 
 ## Supported Automation Tools
 
-- **Selenium WebDriver** - Traditional browser automation
 - **Playwright** - Modern, fast, and reliable browser automation
-- **REST API** - API testing with requests library
+- **REST API** - API testing with requests library and Playwright API Context
+- **Hybrid UI + API** - Combined testing with single Playwright instance
 
 # TODO
 - clean browser.py
@@ -23,12 +23,12 @@ This is a hybrid test automation framework supporting both Selenium and Playwrig
 
 # Environment Setup
 
-## Selenium Setup
+## Setup Instructions
 
-- Please run "start.sh" from the root dir to create/activate virtual environment and installing required packages using requirements file.
-It will ask for environment name and if you want to create new or activate existing. In case of new, it will install the requirements also.
+- Please run "start.sh" from the root dir to create/activate virtual environment and install required packages using requirements file.
+- It will ask for environment name and if you want to create new or activate existing. In case of new, it will install the requirements also.
 
-## Playwright Setup
+## Playwright Installation
 
 After setting up the Python environment, install Playwright:
 
@@ -53,21 +53,6 @@ Note: Playwright browsers are installed separately from the Python package and r
 - Make sure that create project dir should have provided "properties" and "reports" dir and its content.
 
 # POM Generation
-
-## Selenium POM Generation
-
-- To generate the Selenium POM we need page.json file containing locators and actions method info. Please refer the provided sample files.
-- Place the page json files in "pagejsons" dir in project dir and execute below commands.
-NOTE:  MAKE SURE TO RUN BELOW COMMAND FROM THE PATH WHERE configuration and reports dir are present.
-- To validate the pom json are valid execute following command from project root dir.
-    python <path_to_collab_dir>/collab pom validate
-6. To generate the Page objects at the desired place as per config using following command when no error occurred in validation
-    python <path_to_collab_dir>/collab pom write
-7.  POM_SUPPORTED_COMMANDS = {"validate":"to read the json file and validating it",
-                              "write":"top write the output files after reading and validating the json files",
-                              "v":"shortcut for validate command",
-                              "w":"shortcut for write command",
-                              "help":"To show the available command"}
 
 ## Playwright POM Generation
 
@@ -138,7 +123,7 @@ Generated files will be created in:
 - `pageobjects/pw_actions/` - Action classes (page interactions)
 - `pageobjects/pw_verifications/` - Verification classes (assertions)
 
-### Playwright vs Selenium JSON Comparison
+### Playwright JSON Schema
 
 **Key Differences:**
 1. **Selector Preference**: Playwright JSONs prefer CSS selectors over XPath
@@ -148,7 +133,7 @@ Generated files will be created in:
 
 **Example Comparison:**
 
-Selenium JSON:
+Example JSON:
 ```json
 {
   "elementName": "login_button",
@@ -228,18 +213,20 @@ pytest tests/ui/test_the_internet_playwright.py::TestTheInternetPlaywright::test
 # Set test.playwright.headless=true
 ```
 
-### Playwright vs Selenium Test Comparison
+### Playwright Framework Features
 
-| Feature | Selenium | Playwright |
-|---------|----------|------------|
-| **Fixture** | `driver` | `page` |
-| **Conftest** | `conftest.py` | `conftest_playwright.py` |
-| **Base Class** | `BasePage` | `BasePagePlaywright` |
-| **POM Directory** | `pageobjects/actions/` | `pageobjects/pw_actions/` |
-| **JSON Directory** | `pagejsons/` | `pagejsons_playwright/` |
-| **Browser Support** | Chrome, Firefox, Edge | Chromium, Firefox, Webkit |
-| **Selector Preference** | XPath | CSS/Role/Text |
-| **Screenshot** | `driver.save_screenshot()` | `page.screenshot()` |
+| Feature | Details |
+|---------|----------|
+| **Fixture** | `page` - Playwright Page object |
+| **Conftest** | `conftest.py` - Test fixtures and configuration |
+| **Base Class** | `BasePagePlaywright` - Page object base class |
+| **Actions** | `BaseActionsPlaywright` - Element interactions |
+| **Verifications** | `BaseVerificationsPlaywright` - Assertions |
+| **POM Directory** | `pageobjects/pw_actions/` and `pw_verifications/` |
+| **JSON Directory** | `pagejsons_playwright/` |
+| **Browser Support** | Chromium, Firefox, Webkit |
+| **Selector Types** | CSS, Role, Text, XPath, Test ID |
+| **Screenshot** | `page.screenshot()` - Full page or element |
 
 ### Example Playwright Test
 

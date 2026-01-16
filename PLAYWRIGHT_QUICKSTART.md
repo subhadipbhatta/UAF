@@ -2,7 +2,7 @@
 
 ## Overview
 
-Playwright automation support has been successfully added to the framework alongside the existing Selenium implementation. Both automation tools can coexist and be used side-by-side.
+The framework now uses Playwright exclusively for UI automation, providing modern, fast, and reliable browser automation. Playwright supports multiple browsers (Chromium, Firefox, Webkit) with a consistent API.
 
 ## What Was Implemented
 
@@ -91,28 +91,29 @@ def test_example(self, page, prop):
 pytest tests/ui/test_the_internet_playwright.py -v
 ```
 
-## Key Differences: Selenium vs Playwright
+## Key Features: Playwright
 
-| Aspect | Selenium | Playwright |
-|--------|----------|------------|
-| **Fixture** | `driver` | `page` |
-| **Conftest** | `conftest.py` | `conftest_playwright.py` |
-| **Base Class** | `BasePage` | `BasePagePlaywright` |
-| **POM Generator** | `auto_pom_generator.py` | `auto_pom_generator_playwright.py` |
-| **JSON Directory** | `pagejsons/` | `pagejsons_playwright/` |
-| **POM Output** | `pageobjects/actions/` | `pageobjects/pw_actions/` |
-| **Selector Type** | XPath preferred | CSS preferred |
-| **Browser Init** | `Browser.get_driver()` | `PlaywrightBrowser.get_page()` |
+| Aspect | Details |
+|--------|---------|
+| **Fixture** | `page` - Playwright Page object |
+| **Conftest** | `conftest.py` with Playwright fixtures |
+| **Base Class** | `BasePagePlaywright` |
+| **POM Generator** | `auto_pom_generator_playwright.py` |
+| **JSON Directory** | `pagejsons_playwright/` |
+| **POM Output** | `pageobjects/pw_actions/` and `pw_verifications/` |
+| **Selector Type** | CSS, Role, Text, XPath, Test ID |
+| **Browser Init** | `PlaywrightBrowser.get_page()` |
 
 ## Supported Selector Types
 
-Playwright supports all Selenium selectors plus additional modern selectors:
+Playwright supports multiple modern selector types:
 
 - `css_selector` - CSS selectors (recommended)
 - `xpath` - XPath expressions
 - `id` - Element ID
 - `role` - ARIA role selector (Playwright-specific)
 - `text` - Text content selector (Playwright-specific)
+- `test_id` - Data-testid attribute (Playwright-specific)
 - `data-testid` - Data-testid attribute (Playwright best practice)
 - `name`, `class_name`, `tag_name` - Standard HTML attributes
 
@@ -138,12 +139,15 @@ test.environment=local
 
 ## Migration Path
 
-You can gradually migrate from Selenium to Playwright:
+## Playwright Advantages
 
-1. **Keep existing Selenium tests** - They continue to work unchanged
-2. **Create Playwright versions** - Add parallel Playwright tests
-3. **Compare and validate** - Ensure both produce same results
-4. **Gradually transition** - Move tests to Playwright at your pace
+Playwright provides several benefits over traditional automation tools:
+- **Auto-wait** - Automatically waits for elements to be ready
+- **Modern selectors** - CSS, text, role-based selectors
+- **Multi-browser** - Chromium, Firefox, Webkit support
+- **Fast execution** - Parallel test execution
+- **Network control** - Mock and intercept network requests
+- **Screenshot & video** - Built-in recording capabilities
 
 ## File Structure
 
@@ -176,22 +180,22 @@ src/
 
 ## Next Steps
 
-1. Review the example files in `Project_AA_pytest_ui_api`
+1. Review the example files in `Project_D_playwright_ui_api_demo`
 2. Create your own Playwright page JSONs
 3. Generate POMs using the Playwright generator
 4. Write Playwright tests using generated page objects
-5. Run and compare with existing Selenium tests
+5. Run tests and review results
 
 ## Support
 
 For issues or questions:
 - Check the README.md for detailed documentation
-- Review example tests in `test_the_internet_playwright.py`
-- Compare with Selenium implementation for reference
+- Review example tests in `Project_D_playwright_ui_api_demo`
+- See `PLAYWRIGHT_API_README.md` for API testing with Playwright
 
 ## Notes
 
 - Playwright requires browser binaries to be installed separately (`playwright install`)
-- Generated POMs inherit from `BasePagePlaywright` and use `page` instead of `driver`
-- Both Selenium and Playwright can run in the same test suite
+- Generated POMs inherit from `BasePagePlaywright` and use `page` fixture
 - Use CSS selectors in Playwright JSONs for best results
+- Playwright supports both UI and API testing in the same session
