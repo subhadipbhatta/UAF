@@ -1,0 +1,83 @@
+['01/16/2026 11:18:18 AM'][INFO][TEST][conftest:prop:46]: Loading properties
+['01/16/2026 11:18:18 AM'][INFO][TEST][conftest:driver:21]: Initializing browser.
+['01/16/2026 11:18:33 AM'][INFO][TEST][conftest:prop:46]: Loading properties
+['01/16/2026 11:18:33 AM'][INFO][TEST][conftest:driver:21]: Initializing browser.
+['01/16/2026 11:21:24 AM'][INFO][TEST][conftest:prop:109]: Loading properties
+['01/16/2026 11:21:24 AM'][INFO][TEST][conftest:page:80]: Initializing Playwright browser.
+['01/16/2026 11:21:24 AM'][INFO][COLLAB][playwright_browser:get_local_browser_instance:60]: Initializing Playwright browser: chromium
+['01/16/2026 11:21:25 AM'][INFO][COLLAB][playwright_browser:get_local_browser_instance:97]: Playwright browser initialized successfully
+['01/16/2026 11:21:25 AM'][INFO][TEST][conftest:page:95]: Playwright page initialized
+['01/16/2026 11:21:25 AM'][INFO][TEST][test_the_internet_playwright:test_basic_playwright_functionality:172]: Running basic Playwright test
+['01/16/2026 11:21:29 AM'][INFO][TEST][test_the_internet_playwright:test_basic_playwright_functionality:181]: Page title: The Internet
+['01/16/2026 11:21:29 AM'][INFO][TEST][test_the_internet_playwright:test_basic_playwright_functionality:189]: H2 text: Available Examples
+['01/16/2026 11:21:29 AM'][INFO][TEST][conftest:page:99]: Closing Playwright browser.
+['01/16/2026 11:21:29 AM'][INFO][COLLAB][playwright_browser:close_browser:162]: Browser context closed
+['01/16/2026 11:21:29 AM'][INFO][COLLAB][playwright_browser:close_browser:166]: Browser closed
+['01/16/2026 11:21:29 AM'][INFO][COLLAB][playwright_browser:close_browser:170]: Playwright stopped
+['01/16/2026 11:21:29 AM'][INFO][TEST][conftest:page:101]: Playwright browser closed.
+['01/16/2026 11:21:29 AM'][INFO][TEST][conftest:take_screenshot_as_per_status:153]: taking failed screen shot
+['01/16/2026 11:21:29 AM'][WARNING][TEST][conftest:take_screenshot_as_per_status:175]: Could not take screenshot: The fixture value for "page" is not available.  This can happen when the fixture has already been torn down.
+['01/16/2026 11:50:54 AM'][INFO][TEST][conftest:prop:109]: Loading properties
+['01/16/2026 11:50:54 AM'][INFO][TEST][conftest:page:80]: Initializing Playwright browser.
+['01/16/2026 11:50:54 AM'][INFO][COLLAB][playwright_browser:get_local_browser_instance:60]: Initializing Playwright browser: chromium
+['01/16/2026 11:50:55 AM'][INFO][COLLAB][playwright_browser:get_local_browser_instance:97]: Playwright browser initialized successfully
+['01/16/2026 11:50:55 AM'][INFO][TEST][conftest:page:95]: Playwright page initialized
+['01/16/2026 11:50:55 AM'][INFO][TEST][test_the_internet_playwright:test_basic_playwright_functionality:172]: Running basic Playwright test
+['01/16/2026 11:50:58 AM'][INFO][TEST][test_the_internet_playwright:test_basic_playwright_functionality:181]: Page title: The Internet
+['01/16/2026 11:50:58 AM'][INFO][TEST][test_the_internet_playwright:test_basic_playwright_functionality:189]: H2 text: Available Examples
+['01/16/2026 11:50:58 AM'][INFO][TEST][test_the_internet_playwright:test_basic_playwright_functionality:192]: Basic Playwright test completed successfully
+['01/16/2026 11:50:58 AM'][INFO][TEST][conftest:page:99]: Closing Playwright browser.
+['01/16/2026 11:50:58 AM'][INFO][COLLAB][playwright_browser:close_browser:162]: Browser context closed
+['01/16/2026 11:50:59 AM'][INFO][COLLAB][playwright_browser:close_browser:166]: Browser closed
+['01/16/2026 11:50:59 AM'][INFO][COLLAB][playwright_browser:close_browser:170]: Playwright stopped
+['01/16/2026 11:50:59 AM'][INFO][TEST][conftest:page:101]: Playwright browser closed.
+['01/16/2026 11:50:59 AM'][INFO][TEST][conftest:take_screenshot_as_per_status:192]: taking passed screen shot
+['01/16/2026 11:50:59 AM'][WARNING][TEST][conftest:take_screenshot_as_per_status:214]: Could not take screenshot: The fixture value for "page" is not available.  This can happen when the fixture has already been torn down.
+['01/16/2026 11:51:15 AM'][DEBUG][COLLAB][request_wrapper:raw_request:20]: Method: GET, url: http://localhost:8000/api/users/, kwargs: {}
+['01/16/2026 11:51:19 AM'][ERROR][COLLAB][request_wrapper:raw_request:24]: An error occurred:
+['01/16/2026 11:51:19 AM'][ERROR][COLLAB][request_wrapper:raw_request:25]: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/users/ (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+['01/16/2026 11:51:19 AM'][DEBUG][COLLAB][request_wrapper:raw_request:20]: Method: POST, url: http://localhost:8000/api/users/login, kwargs: {'files': {'username': (None, 'a1@email.com'), 'password': (None, '1234')}}
+['01/16/2026 11:51:23 AM'][ERROR][COLLAB][request_wrapper:raw_request:24]: An error occurred:
+['01/16/2026 11:51:23 AM'][ERROR][COLLAB][request_wrapper:raw_request:25]: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/users/login (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+['01/16/2026 11:51:23 AM'][DEBUG][COLLAB][request_wrapper:raw_request:20]: Method: POST, url: http://localhost:8000/api/users/, kwargs: {'files': {'username': (None, 'a1@email.com'), 'password': (None, '1234')}, 'json': {'email': 'a4@email.com', 'password': '1234', 'first_name': 'a', 'last_name': '4'}}
+['01/16/2026 11:51:27 AM'][ERROR][COLLAB][request_wrapper:raw_request:24]: An error occurred:
+['01/16/2026 11:51:27 AM'][ERROR][COLLAB][request_wrapper:raw_request:25]: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/users/ (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+['01/16/2026 11:51:27 AM'][DEBUG][TEST][test_add_user:cleanup_users:21]: Nothing to clean
+['01/16/2026 11:51:27 AM'][DEBUG][COLLAB][request_wrapper:raw_request:20]: Method: POST, url: http://localhost:8000/api/users/, kwargs: {'files': {'username': (None, 'a1@email.com'), 'password': (None, '1234')}, 'json': {'email': 'a5@email.com', 'password': '1234', 'first_name': 'a', 'last_name': '5'}}
+['01/16/2026 11:51:31 AM'][ERROR][COLLAB][request_wrapper:raw_request:24]: An error occurred:
+['01/16/2026 11:51:31 AM'][ERROR][COLLAB][request_wrapper:raw_request:25]: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/users/ (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+['01/16/2026 11:51:31 AM'][DEBUG][TEST][test_add_user:cleanup_users:21]: Nothing to clean
+['01/16/2026 11:51:31 AM'][DEBUG][COLLAB][request_wrapper:raw_request:20]: Method: POST, url: http://localhost:8000/api/users/, kwargs: {'files': {'username': (None, 'a1@email.com'), 'password': (None, '1234')}, 'json': {'email': 'a6@email.com', 'password': '1234', 'first_name': 'a', 'last_name': '6'}}
+['01/16/2026 11:51:35 AM'][ERROR][COLLAB][request_wrapper:raw_request:24]: An error occurred:
+['01/16/2026 11:51:35 AM'][ERROR][COLLAB][request_wrapper:raw_request:25]: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/users/ (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+['01/16/2026 11:51:35 AM'][DEBUG][TEST][test_add_user:cleanup_users:21]: Nothing to clean
+['01/16/2026 11:51:35 AM'][DEBUG][COLLAB][request_wrapper:raw_request:20]: Method: POST, url: http://localhost:8000/api/users/, kwargs: {'files': {'username': (None, 'a1@email.com'), 'password': (None, '1234')}, 'json': {'email': 'a7@email.com', 'password': '1234', 'first_name': 'a', 'last_name': '7'}}
+['01/16/2026 11:51:39 AM'][ERROR][COLLAB][request_wrapper:raw_request:24]: An error occurred:
+['01/16/2026 11:51:39 AM'][ERROR][COLLAB][request_wrapper:raw_request:25]: HTTPConnectionPool(host='localhost', port=8000): Max retries exceeded with url: /api/users/ (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+['01/16/2026 11:51:39 AM'][DEBUG][TEST][test_add_user:cleanup_users:21]: Nothing to clean
+['01/16/2026 11:55:29 AM'][INFO][TEST][conftest:prop:109]: Loading properties
+['01/16/2026 11:55:29 AM'][INFO][TEST][conftest:page:80]: Initializing Playwright browser.
+['01/16/2026 11:55:29 AM'][INFO][COLLAB][playwright_browser:get_local_browser_instance:60]: Initializing Playwright browser: chromium
+['01/16/2026 11:55:30 AM'][INFO][COLLAB][playwright_browser:get_local_browser_instance:97]: Playwright browser initialized successfully
+['01/16/2026 11:55:30 AM'][INFO][TEST][conftest:page:95]: Playwright page initialized
+['01/16/2026 11:55:30 AM'][INFO][TEST][test_the_internet_playwright:test_basic_playwright_functionality:172]: Running basic Playwright test
+['01/16/2026 11:55:33 AM'][INFO][TEST][test_the_internet_playwright:test_basic_playwright_functionality:181]: Page title: The Internet
+['01/16/2026 11:55:33 AM'][INFO][TEST][test_the_internet_playwright:test_basic_playwright_functionality:189]: H2 text: Available Examples
+['01/16/2026 11:55:33 AM'][INFO][TEST][test_the_internet_playwright:test_basic_playwright_functionality:192]: Basic Playwright test completed successfully
+['01/16/2026 11:55:33 AM'][INFO][TEST][conftest:page:99]: Closing Playwright browser.
+['01/16/2026 11:55:33 AM'][INFO][COLLAB][playwright_browser:close_browser:162]: Browser context closed
+['01/16/2026 11:55:33 AM'][INFO][COLLAB][playwright_browser:close_browser:166]: Browser closed
+['01/16/2026 11:55:33 AM'][INFO][COLLAB][playwright_browser:close_browser:170]: Playwright stopped
+['01/16/2026 11:55:33 AM'][INFO][TEST][conftest:page:101]: Playwright browser closed.
+['01/16/2026 11:55:33 AM'][INFO][TEST][conftest:take_screenshot_as_per_status:192]: taking passed screen shot
+['01/16/2026 11:55:33 AM'][WARNING][TEST][conftest:take_screenshot_as_per_status:214]: Could not take screenshot: The fixture value for "page" is not available.  This can happen when the fixture has already been torn down.
+['01/16/2026 03:15:41 PM'][INFO][TEST][conftest:prop:109]: Loading properties
+['01/16/2026 03:15:41 PM'][INFO][TEST][conftest_playwright:page:24]: Initializing Playwright browser.
+['01/16/2026 03:15:41 PM'][INFO][COLLAB][playwright_browser:get_local_browser_instance:60]: Initializing Playwright browser: chromium
+['01/16/2026 03:15:42 PM'][INFO][COLLAB][playwright_browser:get_local_browser_instance:97]: Playwright browser initialized successfully
+['01/16/2026 03:15:42 PM'][INFO][TEST][conftest_playwright:page:39]: Playwright page initialized
+['01/16/2026 03:15:50 PM'][INFO][TEST][conftest_playwright:page:43]: Closing Playwright browser.
+['01/16/2026 03:15:50 PM'][INFO][COLLAB][playwright_browser:close_browser:162]: Browser context closed
+['01/16/2026 03:15:50 PM'][INFO][COLLAB][playwright_browser:close_browser:166]: Browser closed
+['01/16/2026 03:15:50 PM'][INFO][COLLAB][playwright_browser:close_browser:170]: Playwright stopped
+['01/16/2026 03:15:50 PM'][INFO][TEST][conftest_playwright:page:45]: Playwright browser closed.

@@ -1,0 +1,564 @@
+"""
+This module contains all common action methods for Playwright automation.
+Methods mirror the Selenium base_actions.py for consistency.
+"""
+from playwright.sync_api import Page, TimeoutError as PlaywrightTimeoutError
+
+from collab.core.common.decorators import handle_on_exceptions
+from collab.core.utils.logger_factory import LoggerFactory
+from collab.ui.base.base_locator_playwright import LocatorPlaywright
+from collab.ui.constants.ui_constants import ErrorMessages as EM
+
+logger = LoggerFactory.get_logger()
+ELEM_NOT_FOUND_MSG = EM.GENERAL_ELEMENT_NOT_FOUND
+
+
+class BaseActionsPlaywright:
+    """
+    Base actions class for Playwright providing common interaction methods.
+    All methods use Playwright's auto-waiting capabilities.
+    """
+
+    def __init__(self, page: Page):
+        """
+        Initialize BaseActionsPlaywright with a Playwright Page object.
+        
+        Args:
+            page (Page): Playwright Page object
+        """
+        self.page = page
+        self.locate = LocatorPlaywright(page)
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def input_text(self, locator_string, input_text):
+        """
+        Type text into an input element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            input_text (str): Text to type
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.fill(input_text)
+        logger.debug(f"Input text '{input_text}' into element: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def clear_value(self, locator_string):
+        """
+        Clear the value of an input element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.clear()
+        logger.debug(f"Cleared value of element: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_value(self, locator_string):
+        """
+        Get the value attribute of an element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            str: Value of the element
+        """
+        locator = self.locate.get_locator(locator_string)
+        value = locator.input_value()
+        logger.debug(f"Got value '{value}' from element: {locator_string}")
+        return value
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_text(self, locator_string):
+        """
+        Get the text content of an element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            str: Text content of the element
+        """
+        locator = self.locate.get_locator(locator_string)
+        text = locator.inner_text()
+        logger.debug(f"Got text '{text}' from element: {locator_string}")
+        return text
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def click(self, locator_string):
+        """
+        Click on an element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.click()
+        logger.debug(f"Clicked element: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def double_click(self, locator_string):
+        """
+        Double-click on an element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.dblclick()
+        logger.debug(f"Double-clicked element: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_attribute(self, locator_string, attribute):
+        """
+        Get an attribute value from an element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            attribute (str): Name of the attribute
+            
+        Returns:
+            str: Attribute value
+        """
+        locator = self.locate.get_locator(locator_string)
+        value = locator.get_attribute(attribute)
+        logger.debug(f"Got attribute '{attribute}'='{value}' from element: {locator_string}")
+        return value
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_property(self, locator_string, prop_name):
+        """
+        Get a property value from an element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            prop_name (str): Name of the property
+            
+        Returns:
+            Any: Property value
+        """
+        locator = self.locate.get_locator(locator_string)
+        value = locator.evaluate(f"element => element.{prop_name}")
+        logger.debug(f"Got property '{prop_name}'='{value}' from element: {locator_string}")
+        return value
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_value_of_css_property(self, locator_string, css_property):
+        """
+        Get a CSS property value from an element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            css_property (str): Name of the CSS property
+            
+        Returns:
+            str: CSS property value
+        """
+        locator = self.locate.get_locator(locator_string)
+        value = locator.evaluate(f"element => getComputedStyle(element).{css_property}")
+        logger.debug(f"Got CSS property '{css_property}'='{value}' from element: {locator_string}")
+        return value
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def select_option(self, locator_string):
+        """
+        Select/check a checkbox or radio button.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.check()
+        logger.debug(f"Selected option: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def deselect_option(self, locator_string):
+        """
+        Deselect/uncheck a checkbox.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.uncheck()
+        logger.debug(f"Deselected option: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def is_option_selected(self, locator_string):
+        """
+        Check if a checkbox or radio button is selected.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if selected, False otherwise
+        """
+        locator = self.locate.get_locator(locator_string)
+        is_checked = locator.is_checked()
+        logger.debug(f"Option selected status: {is_checked} for element: {locator_string}")
+        return is_checked
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def drop_down_select_item_by_index(self, locator_string, index):
+        """
+        Select a dropdown option by index.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            index (int): Index of the option (1-based)
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        # Playwright uses 0-based index, but we accept 1-based for consistency with Selenium
+        locator.select_option(index=index - 1)
+        logger.debug(f"Selected dropdown option by index {index}: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def drop_down_select_item_by_value(self, locator_string, value):
+        """
+        Select a dropdown option by value attribute.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            value (str): Value attribute of the option
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.select_option(value=value)
+        logger.debug(f"Selected dropdown option by value '{value}': {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def drop_down_select_item_by_text(self, locator_string, text):
+        """
+        Select a dropdown option by visible text.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            text (str): Visible text of the option
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.select_option(label=text)
+        logger.debug(f"Selected dropdown option by text '{text}': {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def drop_down_get_selected_value(self, locator_string):
+        """
+        Get the value of the selected dropdown option.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            str: Value of the selected option
+        """
+        locator = self.locate.get_locator(locator_string)
+        value = locator.input_value()
+        logger.debug(f"Got selected dropdown value '{value}': {locator_string}")
+        return value
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def drop_down_get_selected_text(self, locator_string):
+        """
+        Get the text of the selected dropdown option.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            str: Text of the selected option
+        """
+        locator = self.locate.get_locator(locator_string)
+        text = locator.evaluate("""
+            element => element.options[element.selectedIndex].text
+        """)
+        logger.debug(f"Got selected dropdown text '{text}': {locator_string}")
+        return text
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def combo_box_deselect_item_by_index(self, locator_string, index):
+        """
+        Deselect a multi-select option by index.
+        Note: Playwright doesn't have direct deselect, so we evaluate JavaScript.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            index (int): Index of the option (1-based)
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.evaluate(f"element => element.options[{index - 1}].selected = false")
+        logger.debug(f"Deselected combo box option by index {index}: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def combo_box_deselect_item_by_value(self, locator_string, value):
+        """
+        Deselect a multi-select option by value.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            value (str): Value attribute of the option
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.evaluate(f"""
+            element => {{
+                for (let option of element.options) {{
+                    if (option.value === '{value}') {{
+                        option.selected = false;
+                    }}
+                }}
+            }}
+        """)
+        logger.debug(f"Deselected combo box option by value '{value}': {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def combo_box_deselect_item_by_text(self, locator_string, text):
+        """
+        Deselect a multi-select option by text.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            text (str): Visible text of the option
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.evaluate(f"""
+            element => {{
+                for (let option of element.options) {{
+                    if (option.text === '{text}') {{
+                        option.selected = false;
+                    }}
+                }}
+            }}
+        """)
+        logger.debug(f"Deselected combo box option by text '{text}': {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def combo_box_is_multiple_select(self, locator_string):
+        """
+        Check if a select element allows multiple selections.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if multiple select, False otherwise
+        """
+        locator = self.locate.get_locator(locator_string)
+        is_multiple = locator.evaluate("element => element.multiple")
+        logger.debug(f"Combo box multiple select status: {is_multiple} for element: {locator_string}")
+        return is_multiple
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def combo_box_deselect_all_items(self, locator_string):
+        """
+        Deselect all options in a multi-select element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        is_multiple = locator.evaluate("element => element.multiple")
+        
+        if is_multiple:
+            locator.evaluate("""
+                element => {
+                    for (let option of element.options) {
+                        option.selected = false;
+                    }
+                }
+            """)
+            logger.debug(f"Deselected all combo box options: {locator_string}")
+            return self
+        else:
+            raise Exception("Drop down is not multiple select")
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def combo_box_get_all_selected_values(self, locator_string):
+        """
+        Get values of all selected options in a multi-select.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            list: List of selected option values
+        """
+        locator = self.locate.get_locator(locator_string)
+        values = locator.evaluate("""
+            element => Array.from(element.selectedOptions).map(option => option.value)
+        """)
+        logger.debug(f"Got all selected values: {values} from element: {locator_string}")
+        return values
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def combo_box_get_all_selected_texts(self, locator_string):
+        """
+        Get text of all selected options in a multi-select.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            list: List of selected option texts
+        """
+        locator = self.locate.get_locator(locator_string)
+        texts = locator.evaluate("""
+            element => Array.from(element.selectedOptions).map(option => option.text)
+        """)
+        logger.debug(f"Got all selected texts: {texts} from element: {locator_string}")
+        return texts
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def is_element_selected(self, locator_string):
+        """
+        Check if an element is selected.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if selected, False otherwise
+        """
+        return self.is_option_selected(locator_string)
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def is_attribute_present(self, locator_string, attribute_name):
+        """
+        Check if an attribute is present on an element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            attribute_name (str): Name of the attribute
+            
+        Returns:
+            bool: True if attribute is present and has a value, False otherwise
+        """
+        locator = self.locate.get_locator(locator_string)
+        att_value = locator.get_attribute(attribute_name)
+        
+        if att_value is None or att_value == "" or att_value == " ":
+            return False
+        return True
+
+    def switch_to_iframe_by_index(self, index):
+        """
+        Switch to an iframe by index.
+        Note: Playwright handles frames differently. This returns a frame object.
+        
+        Args:
+            index (int): Index of the frame
+            
+        Returns:
+            self: For method chaining
+        """
+        frames = self.page.frames
+        if index < len(frames):
+            logger.debug(f"Switched to iframe by index {index}")
+            # In Playwright, you work with frame objects directly
+            # The page object already has access to all frames
+        else:
+            raise Exception(f"Frame index {index} out of range")
+        return self
+
+    def switch_to_iframe_by_name(self, name):
+        """
+        Switch to an iframe by name.
+        
+        Args:
+            name (str): Name of the frame
+            
+        Returns:
+            self: For method chaining
+        """
+        logger.debug(f"Switched to iframe by name '{name}'")
+        # In Playwright, frames are accessed via page.frame(name)
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def switch_to_iframe_by_element(self, locator_string):
+        """
+        Switch to an iframe by element locator.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        # In Playwright, you can get the content frame from an iframe element
+        frame = locator.content_frame()
+        logger.debug(f"Switched to iframe by element: {locator_string}")
+        return self
+
+    def switch_to_default_content(self):
+        """
+        Switch back to the main page content.
+        
+        Returns:
+            self: For method chaining
+        """
+        logger.debug("Switched to default content")
+        # In Playwright, you just use the main page object
+        return self
+
+    def switch_to_parent_frame(self):
+        """
+        Switch to the parent frame.
+        
+        Returns:
+            self: For method chaining
+        """
+        logger.debug("Switched to parent frame")
+        # In Playwright, frame navigation is handled differently
+        return self

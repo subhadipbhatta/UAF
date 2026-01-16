@@ -1,0 +1,106 @@
+[
+  {
+    "pageName": "HomePage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "github_fork_image",
+        "elementType": "Image",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "img",
+        "elementActionMethods": "click,doubleClick,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "form_authentication",
+        "elementType": "Link",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "a[href='/login']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "h2",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "h2",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "form_username",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "id",
+        "locatorIdentifierValue": "username",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "checkbox_1",
+        "elementType": "CheckBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "input:nth-of-type(1)",
+        "elementActionMethods": "check,unCheck,isChecked,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "checkbox_2",
+        "elementType": "CheckBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "input:nth-of-type(2)",
+        "elementActionMethods": "check,unCheck,isChecked,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "dropdown_1",
+        "elementType": "DropDown",
+        "locatorIdentifierType": "id",
+        "locatorIdentifierValue": "dropdown",
+        "elementActionMethods": "selectByIndex,selectByValue,selectByText,getSelectedValue,getSelectedText",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "dynamic_page_link",
+        "elementType": "Link",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "a[href='/%s']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "add_element",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "button",
+        "elementActionMethods": "click,doubleClick,getAttribute,getText",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "start_loading",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#start button",
+        "elementActionMethods": "click,doubleClick,getAttribute,getText",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "hello_world",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#finish h4",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "loading",
+        "elementType": "Div",
+        "locatorIdentifierType": "id",
+        "locatorIdentifierValue": "loading",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      }
+    ]
+  }
+]

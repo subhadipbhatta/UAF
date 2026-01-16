@@ -1,93 +1,324 @@
-# HCSC_Simplified
+# READ ME
+
+## Overview
+
+This is a hybrid test automation framework supporting both Selenium and Playwright for UI automation, along with REST API testing capabilities. The framework provides automatic Page Object Model (POM) generation from JSON definitions.
+
+## Supported Automation Tools
+
+- **Selenium WebDriver** - Traditional browser automation
+- **Playwright** - Modern, fast, and reliable browser automation
+- **REST API** - API testing with requests library
+
+# TODO
+- clean browser.py
+- create test project to test all actions and verifications. 
+- refactor to remove hard coded path in pom generator
+- 
+# Prerequisite
+
+- Python - 3.6+
+- Playwright (for Playwright tests) - See installation instructions below
 
 
+# Environment Setup
 
-## Getting started
+## Selenium Setup
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- Please run "start.sh" from the root dir to create/activate virtual environment and installing required packages using requirements file.
+It will ask for environment name and if you want to create new or activate existing. In case of new, it will install the requirements also.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Playwright Setup
 
-## Add your files
+After setting up the Python environment, install Playwright:
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+```bash
+# Install Playwright library
+pip install playwright
 
+# Install Playwright browsers
+playwright install
+
+# Install specific browsers only (optional)
+playwright install chromium
+playwright install firefox
+playwright install webkit
 ```
-cd existing_repo
-git remote add origin https://githyd.epam.com/bharath_kandukuri/hcsc_simplified.git
-git branch -M main
-git push -uf origin main
+
+Note: Playwright browsers are installed separately from the Python package and require ~300MB per browser.
+
+# Product Dir Setup
+
+- Create a project directory inside src/projects dir using provided sample projects directory.
+- Make sure that create project dir should have provided "properties" and "reports" dir and its content.
+
+# POM Generation
+
+## Selenium POM Generation
+
+- To generate the Selenium POM we need page.json file containing locators and actions method info. Please refer the provided sample files.
+- Place the page json files in "pagejsons" dir in project dir and execute below commands.
+NOTE:  MAKE SURE TO RUN BELOW COMMAND FROM THE PATH WHERE configuration and reports dir are present.
+- To validate the pom json are valid execute following command from project root dir.
+    python <path_to_collab_dir>/collab pom validate
+6. To generate the Page objects at the desired place as per config using following command when no error occurred in validation
+    python <path_to_collab_dir>/collab pom write
+7.  POM_SUPPORTED_COMMANDS = {"validate":"to read the json file and validating it",
+                              "write":"top write the output files after reading and validating the json files",
+                              "v":"shortcut for validate command",
+                              "w":"shortcut for write command",
+                              "help":"To show the available command"}
+
+## Playwright POM Generation
+
+Playwright uses a separate POM generator that reads from `pagejsons_playwright` directory and generates POMs in `pageobjects/pw_actions` and `pageobjects/pw_verifications` directories.
+
+### JSON Schema for Playwright
+
+Playwright page JSONs support additional selector types optimized for modern web automation:
+
+```json
+{
+  "pageName": "HomePage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "username_input",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "css_selector",
+      "locatorIdentifierValue": "#username",
+      "elementActionMethods": "setText,getValue",
+      "elementVerificationMethods": "verifyIsElementPresent"
+    },
+    {
+      "elementName": "login_button",
+      "elementType": "Button",
+      "locatorIdentifierType": "role",
+      "locatorIdentifierValue": "button[name='Login']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent"
+    }
+  ]
+}
 ```
 
-## Integrate with your tools
+### Supported Selector Types for Playwright
 
-- [ ] [Set up project integrations](https://githyd.epam.com/bharath_kandukuri/hcsc_simplified/-/settings/integrations)
+- `id` - Element ID (converted to CSS selector)
+- `css_selector` or `css` - CSS selectors (recommended for Playwright)
+- `xpath` - XPath expressions
+- `text` - Text content selector
+- `role` - ARIA role selector (Playwright-specific)
+- `data-testid` or `testid` - Data-testid attribute (Playwright best practice)
+- `name` - Name attribute
+- `class_name` - Class name
+- `tag_name` - HTML tag name
+- `link_text` - Link text
+- `partial_link_text` - Partial link text
 
-## Collaborate with your team
+### Generate Playwright POMs
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+```bash
+# Navigate to your project directory
+cd src/projects/Project_AA_pytest_ui_api
 
-## Test and Deploy
+# Create pagejsons_playwright directory and add your JSON files
+mkdir pagejsons_playwright
 
-Use the built-in continuous integration in GitLab.
+# Validate Playwright page JSONs
+python ../../collab/ui/utils/pom_generator/auto_pom_generator_playwright.py validate
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+# Generate Playwright Page Objects
+python ../../collab/ui/utils/pom_generator/auto_pom_generator_playwright.py write
+```
 
-***
+Generated files will be created in:
+- `pageobjects/pw_actions/` - Action classes (page interactions)
+- `pageobjects/pw_verifications/` - Verification classes (assertions)
 
-# Editing this README
+### Playwright vs Selenium JSON Comparison
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+**Key Differences:**
+1. **Selector Preference**: Playwright JSONs prefer CSS selectors over XPath
+2. **Modern Selectors**: Playwright supports `role`, `text`, and `data-testid` selectors
+3. **Directory Structure**: Playwright POMs go to `pw_actions/` and `pw_verifications/`
+4. **Base Class**: Playwright POMs inherit from `BasePagePlaywright` instead of `BasePage`
 
-## Suggestions for a good README
+**Example Comparison:**
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Selenium JSON:
+```json
+{
+  "elementName": "login_button",
+  "locatorIdentifierType": "xpath",
+  "locatorIdentifierValue": "//button[@id='login']"
+}
+```
 
-## Name
-Choose a self-explaining name for your project.
+Playwright JSON (recommended):
+```json
+{
+  "elementName": "login_button",
+  "locatorIdentifierType": "css_selector",
+  "locatorIdentifierValue": "#login"
+}
+```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Or using Playwright's role selector:
+```json
+{
+  "elementName": "login_button",
+  "locatorIdentifierType": "role",
+  "locatorIdentifierValue": "button[name='Login']"
+}
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+# Pytest Execution
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+1. Commands to run
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Running Tests:
+ | pytest -v -s tests/test_file |
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### To run test and get Junitxml report, which can be understood by Jenkins and other tools. (Make sure to use / for linux based and \\ for windows based path.)
+ | pytest --junitxml=reports/junitxml/report.xml
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### To run test get simple html report - using pytest-html (https://pytest-html.readthedocs.io/en/latest/user_guide.html)
+ | pytest <test_file/dir> --html=reports/pytest_html/report.html --self-contained-html
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### To run test and update results in reportportal - (make sure to uncomment reporting portal's fixture in conftest.ini)
+ | pytest <test_file/dir> --reportportal
 
-## License
-For open source projects, say how it is licensed.
+### To run test and get allure report -
+ | pytest <test_file/dir> --alluredir=reports/allure_reports         (make sure to install allure and allure-pytest)
+ | allure serve reports/allure_reports  |
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+### To run Behave test and get allure report -
+behave features -f allure_behave.formatter:AllureFormatter -o reports/allure_reports
+| allure serve reports/allure_reports  |                   (make sure to install allure and allure-behave)
+
+### To run Behave test and update results in reportportal -
+behave features -D rp_enable=True -D step_based=True
+
+
+## Running Playwright Tests
+
+Playwright tests use the `page` fixture instead of the `driver` fixture.
+
+### Run Playwright Tests
+
+```bash
+# Run all Playwright tests
+pytest tests/ui/test_the_internet_playwright.py -v
+
+# Run specific Playwright test
+pytest tests/ui/test_the_internet_playwright.py::TestTheInternetPlaywright::test_basic_playwright_functionality -v
+
+# Run with specific browser (configure in properties)
+# Set test.playwright.browser=chromium (or firefox, webkit)
+
+# Run in headless mode (configure in properties)
+# Set test.playwright.headless=true
+```
+
+### Playwright vs Selenium Test Comparison
+
+| Feature | Selenium | Playwright |
+|---------|----------|------------|
+| **Fixture** | `driver` | `page` |
+| **Conftest** | `conftest.py` | `conftest_playwright.py` |
+| **Base Class** | `BasePage` | `BasePagePlaywright` |
+| **POM Directory** | `pageobjects/actions/` | `pageobjects/pw_actions/` |
+| **JSON Directory** | `pagejsons/` | `pagejsons_playwright/` |
+| **Browser Support** | Chrome, Firefox, Edge | Chromium, Firefox, Webkit |
+| **Selector Preference** | XPath | CSS/Role/Text |
+| **Screenshot** | `driver.save_screenshot()` | `page.screenshot()` |
+
+### Example Playwright Test
+
+```python
+import pytest
+from collab.core.utils.logger_factory import LoggerFactory
+
+logger = LoggerFactory.get_logger("TEST")
+
+class TestExample:
+    
+    def test_basic_playwright(self, page, prop):
+        """Playwright test using the 'page' fixture"""
+        base_url = prop.environment.get("urls", "test.baseURI3.theinternet.home")
+        
+        # Navigate to page
+        page.goto(base_url)
+        
+        # Verify page title
+        title = page.title()
+        assert "The Internet" in title
+        
+        # Interact with elements
+        h2_element = page.locator("h2")
+        assert h2_element.is_visible()
+        
+        logger.info("Test completed successfully")
+```
+
+### Using Generated Playwright POMs
+
+```python
+from projects.Project_AA_pytest_ui_api.pageobjects.pw_actions.HomePage import HomePage
+from projects.Project_AA_pytest_ui_api.pageobjects.pw_verifications.HomePageVerification import HomePageVerification
+
+class TestWithPOM:
+    
+    def test_with_generated_pom(self, page, prop):
+        # Initialize page objects with 'page' instead of 'driver'
+        home = HomePage(page)
+        home_verify = HomePageVerification(page)
+        
+        # Use generated methods
+        base_url = prop.environment.get("urls", "test.baseURI3.theinternet.home")
+        home.open_url(base_url)
+        
+        # Action methods
+        home.setText_tb_form_username("testuser")
+        home.click_btn_login()
+        
+        # Verification methods
+        assert home_verify.is_present_lb_welcome_message() is True
+```
+
+## Configuration for Playwright
+
+Add Playwright-specific configuration to your properties files:
+
+```properties
+# Browser settings for Playwright
+test.playwright.browser=chromium
+# Options: chromium, firefox, webkit
+
+test.playwright.headless=false
+# Options: true, false
+
+test.environment=local
+# Options: local, remote
+```
+
+
+
+
+
+# Naming Conventions
+
+action methods:
+- <action>_element_name
+    actions - get - to get response
+            - input - input in ui element
+            - set - set something
+            - click - click on anything

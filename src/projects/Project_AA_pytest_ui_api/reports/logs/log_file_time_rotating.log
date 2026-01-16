@@ -1,0 +1,5 @@
+['01/16/2026 03:15:41 PM'][INFO][TEST][conftest:prop:109]: Loading properties
+['01/16/2026 03:15:41 PM'][INFO][TEST][conftest_playwright:page:24]: Initializing Playwright browser.
+['01/16/2026 03:15:42 PM'][INFO][TEST][conftest_playwright:page:39]: Playwright page initialized
+['01/16/2026 03:15:50 PM'][INFO][TEST][conftest_playwright:page:43]: Closing Playwright browser.
+['01/16/2026 03:15:50 PM'][INFO][TEST][conftest_playwright:page:45]: Playwright browser closed.

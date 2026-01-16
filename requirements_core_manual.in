@@ -1,0 +1,20 @@
+# Test Framework
+pytest==7.3.2
+# Reading .env file
+python-dotenv==1.0.0
+# Selenium
+selenium==4.10.0
+# BDD - using pytest
+pytest-bdd==6.1.1
+# BDD - using Behave
+behave==1.2.6
+# Pytest-html report
+pytest-html==3.2.0
+# Report Portal
+pytest-reportportal==5.1.9
+# core > utility > date time handler
+pytz==2023.3
+# json path - API
+jsonpath-ng==1.5.3
+# pytest parallel execution
+pytest-xdist==3.3.1
