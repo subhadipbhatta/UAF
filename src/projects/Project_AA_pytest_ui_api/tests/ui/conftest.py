@@ -1,6 +1,5 @@
 """
-Shared Fixtures
-Supports both Selenium and Playwright based on configuration setting: test.ui.automation.tool
+Shared Fixtures for UI Testing with Playwright
 """
 import os
 import time
@@ -12,69 +11,14 @@ from collab.core.utils.logger_factory import LoggerFactory
 logger = LoggerFactory.get_logger("TEST")
 
 
-def get_automation_tool(prop):
-    """
-    Get the configured UI automation tool from config.
-    Returns 'selenium' or 'playwright', defaults to 'selenium' if not configured.
-    """
-    try:
-        tool = prop.common.get("browser", 'test.ui.automation.tool')
-        if tool and tool.lower() in ['selenium', 'playwright']:
-            return tool.lower()
-    except Exception:
-        pass
-    return 'selenium'  # Default to selenium for backward compatibility
-
-
 # --------------------------------
-# Fixture - driver  - it will provide the driver object (Selenium only)
-# --------------------------------
-@pytest.fixture()
-def driver(prop):
-    """
-    Selenium WebDriver fixture.
-    Only initialized if test.ui.automation.tool = selenium
-    """
-    automation_tool = get_automation_tool(prop)
-    if automation_tool != 'selenium':
-        pytest.skip(f"Skipping Selenium fixture - automation tool is set to '{automation_tool}'")
-    
-    from collab.ui.utils.browser import Browser
-    
-    # get WebDrivers
-    logger.info('Initializing Selenium browser.')
-    driver = Browser.get_driver(
-        {"browser": prop.common.get("browser", 'test.browser'),
-         "environment": prop.common.get("browser", 'test.environment'),
-         "headless": prop.common.get("browser", "test.browser.headless")})
-
-    driver.implicitly_wait(prop.common.get("waits", 'test.wait.default'))
-
-    logger.info("Initializing application")
-
-    # #load base url
-    # driver.get(prop.environment_prop["test.baseURI1.homepage"].data)
-    yield driver
-
-    logger.info('Quiting browser.')
-    driver.quit()
-    logger.info("Ending application.")
-    del driver
-
-
-# --------------------------------
-# Fixture - page - Playwright page object (Playwright only)
+# Fixture - page - Playwright page object
 # --------------------------------
 @pytest.fixture()
 def page(prop):
     """
-    Playwright Page fixture.
-    Only initialized if test.ui.automation.tool = playwright
+    Playwright Page fixture for UI automation.
     """
-    automation_tool = get_automation_tool(prop)
-    if automation_tool != 'playwright':
-        pytest.skip(f"Skipping Playwright fixture - automation tool is set to '{automation_tool}'")
-    
     from collab.ui.utils.playwright_browser import PlaywrightBrowser
     
     logger.info('Initializing Playwright browser.')
@@ -127,28 +71,22 @@ def pytest_runtest_makereport(item, call):
 
 
 # --------------------------------
-# Fixture - Screen shot Taking (Unified for Selenium and Playwright)
+# Fixture - Screen shot Taking (Playwright)
 # --------------------------------
 @pytest.fixture(scope="function", autouse=True)
 def take_screenshot_as_per_status(request, prop):
     """
-    Automatically take screenshots based on test status.
-    Works with both Selenium and Playwright based on configuration.
+    Automatically take screenshots based on test status using Playwright.
     Note: Screenshots are taken before browser/page teardown.
     """
-    automation_tool = get_automation_tool(prop)
-    
     yield
     
-    # After test execution, try to get fixture references for screenshots
-    driver_ref = None
+    # After test execution, try to get fixture reference for screenshots
     page_ref = None
     
     try:
-        if automation_tool == 'playwright' and 'page' in request.fixturenames:
+        if 'page' in request.fixturenames:
             page_ref = request.getfixturevalue('page')
-        elif automation_tool == 'selenium' and 'driver' in request.fixturenames:
-            driver_ref = request.getfixturevalue('driver')
     except Exception:
         pass  # Fixtures may have been torn down already
     
@@ -168,22 +106,12 @@ def take_screenshot_as_per_status(request, prop):
             directory = prop.common.get("screenshots", "test.screenshot.directory") + status + "/"
             
             try:
-                if automation_tool == 'playwright':
-                    # Use Playwright screenshot
-                    page = page_ref if page_ref else request.getfixturevalue('page')
-                    screenshot_name = "screenshot_pw_" + request.node.name + "_" + status + "_" + time_string + ".png"
-                    if not os.path.exists(directory):
-                        os.makedirs(directory)
-                    page.screenshot(path=directory + screenshot_name, full_page=True)
-                    logger.info(f"Screenshot saved: {directory + screenshot_name}")
-                else:
-                    # Use Selenium screenshot
-                    driver = driver_ref if driver_ref else request.getfixturevalue('driver')
-                    screenshot_name = "screenshot_" + request.node.name + "_" + status + "_" + time_string + ".png"
-                    if not os.path.exists(directory):
-                        os.makedirs(directory)
-                    driver.save_screenshot(directory + screenshot_name)
-                    logger.info(f"Screenshot saved: {directory + screenshot_name}")
+                page = page_ref if page_ref else request.getfixturevalue('page')
+                screenshot_name = "screenshot_pw_" + request.node.name + "_" + status + "_" + time_string + ".png"
+                if not os.path.exists(directory):
+                    os.makedirs(directory)
+                page.screenshot(path=directory + screenshot_name, full_page=True)
+                logger.info(f"Screenshot saved: {directory + screenshot_name}")
             except Exception as e:
                 logger.warning(f"Could not take screenshot: {e}")
 
@@ -194,21 +122,11 @@ def take_screenshot_as_per_status(request, prop):
             directory = prop.common.get("screenshots", "test.screenshot.directory") + "/"
             
             try:
-                if automation_tool == 'playwright':
-                    # Use Playwright screenshot
-                    page = page_ref if page_ref else request.getfixturevalue('page')
-                    screenshot_name = "screenshot_pw_" + request.node.name + "_" + status + "_" + time_string + ".png"
-                    if not os.path.exists(directory):
-                        os.makedirs(directory)
-                    page.screenshot(path=directory + screenshot_name, full_page=True)
-                    logger.info(f"Screenshot saved: {directory + screenshot_name}")
-                else:
-                    # Use Selenium screenshot
-                    driver = driver_ref if driver_ref else request.getfixturevalue('driver')
-                    screenshot_name = "screenshot_" + request.node.name + "_" + status + "_" + time_string + ".png"
-                    if not os.path.exists(directory):
-                        os.makedirs(directory)
-                    driver.save_screenshot(directory + screenshot_name)
-                    logger.info(f"Screenshot saved: {directory + screenshot_name}")
+                page = page_ref if page_ref else request.getfixturevalue('page')
+                screenshot_name = "screenshot_pw_" + request.node.name + "_" + status + "_" + time_string + ".png"
+                if not os.path.exists(directory):
+                    os.makedirs(directory)
+                page.screenshot(path=directory + screenshot_name, full_page=True)
+                logger.info(f"Screenshot saved: {directory + screenshot_name}")
             except Exception as e:
                 logger.warning(f"Could not take screenshot: {e}")
