@@ -41,6 +41,8 @@ class LocatorPlaywright:
         - name: Name attribute (converted to CSS selector)
         - class_name: Class name (converted to CSS selector)
         - tag_name: Tag name (converted to CSS selector)
+        - shadow: Shadow DOM piercing selector (format: "host >> element")
+        - pierce: CSS piercing selector for shadow DOM
         
         Args:
             locator_string (str): Locator in format "type|value"
@@ -105,6 +107,12 @@ class LocatorPlaywright:
         elif locator_type == "partial_link_text":
             # Partial link text
             return self.page.locator(f"a:text-matches('{locator_value}', 'i')")
+            
+        elif locator_type == "shadow" or locator_type == "pierce":
+            # Shadow DOM piercing selector
+            # Format: "shadowHost >> shadowElement" or CSS piercing syntax
+            # Playwright automatically handles shadow DOM with >> syntax
+            return self.page.locator(locator_value)
             
         else:
             raise Exception(f"Invalid locator type: {locator_type}")

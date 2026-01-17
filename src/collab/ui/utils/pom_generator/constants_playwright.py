@@ -175,6 +175,7 @@ class ConstantPlaywright:
     PASS = "pass"
     ACTION_POM_DIR_NAME = "pw_actions"
     VERIFICATION_POM_DIR_NAME = "pw_verifications"
+    COMBINED_POM_DIR_NAME = "pw_pages"  # Single directory for combined POMs
 
     BASE_CLASS_NAME = 'BasePagePlaywright'
     BASE_CLASS_PATH = "from collab.ui.base.base_page_playwright import BasePagePlaywright" + SINGLE_NEW_LINE
@@ -205,9 +206,10 @@ class ConstantPlaywright:
     JSON_POM_KEYS = ["pageName", "operation", "parentClassName", "childClassNames", "locators"]
     JSON_LOCATOR_KEYS = ["elementName", "elementType", "locatorIdentifierType", "locatorIdentifierValue",
                          "elementActionMethods", "elementVerificationMethods"]
-    # Playwright supports more selector types
+    # Playwright supports more selector types including shadow DOM
     JSON_LOCATOR_IDENTIFIER_TYPES = ['id', 'name', 'class_name', 'tag_name', 'xpath', 'css_selector',
-                                      'link_text', 'partial_link_text', 'text', 'role', 'data-testid', 'testid']
+                                      'link_text', 'partial_link_text', 'text', 'role', 'data-testid', 'testid',
+                                      'shadow', 'pierce']
 
     # Function template
     DEF_STR = Template(

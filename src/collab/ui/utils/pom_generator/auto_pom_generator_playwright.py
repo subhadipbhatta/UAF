@@ -256,7 +256,7 @@ class POMGeneratorPlaywright:
             if self.validate_pom(pom_json_obj) and write:
                 self.process_a_pom(pom_json_obj, py_builder_obj, write)
             count += 1
-        msg = "--- Processing completed for {} Playwright pom object(s) for Actions and Verification classes. --- ".format(
+        msg = "--- Processing completed for {} Playwright POM object(s) with combined Actions and Verifications. --- ".format(
             count)
         logger.info(msg)
 
@@ -277,50 +277,35 @@ class POMGeneratorPlaywright:
             return False
 
     def process_a_pom(self, pom_json_obj, py_builder_obj, write=False, print_pom=False):
-        """Process a single POM and generate action and verification classes"""
-        # getting class names
-        action_class_name = pom_json_obj.get_page_name()
-        verification_class_name = action_class_name + constant.BASE_CLASS_NAME_POSTFIX_TEXT
+        """Process a single POM and generate a combined class with actions and verifications"""
+        # getting class name
+        class_name = pom_json_obj.get_page_name()
 
-        # Creating action module schema
-        py_builder_obj.create_new_module(action_class_name)
-        py_builder_obj = self.process_import_and_class_initialization(pom_json_obj, py_builder_obj, action_class_name)
+        # Creating combined module schema with both actions and verifications
+        py_builder_obj.create_new_module(class_name)
+        py_builder_obj = self.process_import_and_class_initialization(pom_json_obj, py_builder_obj, class_name)
         py_builder_obj = self.process_class_vars(pom_json_obj, py_builder_obj)
-        py_builder_obj = self.process_class_constructor(pom_json_obj, py_builder_obj, action_class_name)
+        py_builder_obj = self.process_class_constructor(pom_json_obj, py_builder_obj, class_name)
+        
+        # Add action methods
         py_builder_obj = self.process_class_action_methods(pom_json_obj, py_builder_obj)
+        
+        # Add verification methods to same class
+        py_builder_obj = self.process_class_verification_methods(pom_json_obj, py_builder_obj, class_name)
 
-        # Creating Verification module schema
-        py_builder_obj.create_new_module(verification_class_name)
-        py_builder_obj = self.process_import_and_class_initialization(pom_json_obj, py_builder_obj,
-                                                                      verification_class_name, "verification")
-        py_builder_obj = self.process_class_constructor(pom_json_obj, py_builder_obj, verification_class_name,
-                                                        "verification")
-        py_builder_obj = self.process_class_verification_methods(pom_json_obj, py_builder_obj, verification_class_name)
-
-        # Saving POM file
+        # Saving combined POM file
         if write:
-            self.py_pom_writer(action_class_name, os.path.join(self.output_dir_path, constant.ACTION_POM_DIR_NAME),
-                               py_builder_obj)
-            self.py_pom_writer(verification_class_name,
-                               os.path.join(self.output_dir_path, constant.VERIFICATION_POM_DIR_NAME),
+            self.py_pom_writer(class_name, os.path.join(self.output_dir_path, constant.COMBINED_POM_DIR_NAME),
                                py_builder_obj)
 
         # Printing POM data
         if print_pom:
-            self.print_pom(action_class_name, py_builder_obj)
-            self.print_pom(verification_class_name, py_builder_obj)
+            self.print_pom(class_name, py_builder_obj)
 
     def process_import_and_class_initialization(self, pom_obj, py_builder_obj, class_name, type_of_class="action"):
-        """Process import statements and class initialization"""
-        if type_of_class == "action":
-            parent_class_name = pom_obj.get_parent_class_name()
-            class_initialization_content = constant.BASE_CLASS_PATH + constant.DOUBLE_NEW_LINE
-        else:
-            parent_class_name = pom_obj.get_page_name()
-            class_initialization_content = constant.BASE_CLASS_PATH_FOR_VERIFICATION.substitute(
-                project_folder_name=self.project_folder_name,
-                pom_dir_name=self.pom_dir_name,
-                page_name=parent_class_name) + constant.DOUBLE_NEW_LINE
+        """Process import statements and class initialization for combined class"""
+        parent_class_name = pom_obj.get_parent_class_name()
+        class_initialization_content = constant.BASE_CLASS_PATH + constant.DOUBLE_NEW_LINE
 
         class_initialization_content += constant.CLASS_INITIALIZATION_STATEMENT.substitute(class_name=class_name,
                                                                                            parent_class_name=parent_class_name) + constant.SINGLE_NEW_LINE
