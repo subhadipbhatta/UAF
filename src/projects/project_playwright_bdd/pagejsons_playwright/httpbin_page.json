@@ -1,0 +1,146 @@
+[
+  {
+    "pageName": "HTTPBinFormsPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "customer_name_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "name",
+        "locatorIdentifierValue": "custname",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+      },
+      {
+        "elementName": "telephone_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "name",
+        "locatorIdentifierValue": "custtel",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "email_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "name",
+        "locatorIdentifierValue": "custemail",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "size_small_radio",
+        "elementType": "RadioButton",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "input[name='size'][value='small']",
+        "elementActionMethods": "click,isChecked,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsChecked"
+      },
+      {
+        "elementName": "size_medium_radio",
+        "elementType": "RadioButton",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "input[name='size'][value='medium']",
+        "elementActionMethods": "click,isChecked,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsChecked"
+      },
+      {
+        "elementName": "size_large_radio",
+        "elementType": "RadioButton",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "input[name='size'][value='large']",
+        "elementActionMethods": "click,isChecked,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsChecked"
+      },
+      {
+        "elementName": "topping_bacon_checkbox",
+        "elementType": "CheckBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "input[name='topping'][value='bacon']",
+        "elementActionMethods": "click,check,uncheck,isChecked",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsChecked"
+      },
+      {
+        "elementName": "topping_cheese_checkbox",
+        "elementType": "CheckBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "input[name='topping'][value='cheese']",
+        "elementActionMethods": "click,check,uncheck,isChecked",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsChecked"
+      },
+      {
+        "elementName": "topping_onion_checkbox",
+        "elementType": "CheckBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "input[name='topping'][value='onion']",
+        "elementActionMethods": "click,check,uncheck,isChecked",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsChecked"
+      },
+      {
+        "elementName": "topping_mushroom_checkbox",
+        "elementType": "CheckBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "input[name='topping'][value='mushroom']",
+        "elementActionMethods": "click,check,uncheck,isChecked",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsChecked"
+      },
+      {
+        "elementName": "delivery_time_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "name",
+        "locatorIdentifierValue": "delivery",
+        "elementActionMethods": "setText,getValue,clearText",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "delivery_instructions_field",
+        "elementType": "TextArea",
+        "locatorIdentifierType": "name",
+        "locatorIdentifierValue": "comments",
+        "elementActionMethods": "setText,getValue,clearText",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "submit_order_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "button:has-text('Submit order')",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "page_title",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "h1",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      }
+    ]
+  },
+  {
+    "pageName": "HTTPBinHomePage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "page_title",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "h2.title",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "version_label",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": ".version",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      }
+    ]
+  }
+]

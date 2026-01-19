@@ -42,17 +42,15 @@ def api_client_initialized(playwright_api_client, logger):
     return True
 
 
-@given('I have user data:', target_fixture='user_data')
-def prepare_user_data(test_data, logger):
+@given(parsers.parse('I have user data with name "{name}" email "{email}" and username "{username}"'), target_fixture='user_data')
+def prepare_user_data_params(test_data, logger, name, email, username):
     """
-    Prepare user data from table.
+    Prepare user data from parameters.
     """
-    # In actual test, datatable will be passed by pytest-bdd
-    # For now, create sample data
     user_data = {
-        'name': 'John Doe',
-        'email': 'john.doe@example.com',
-        'username': 'johndoe'
+        'name': name,
+        'email': email,
+        'username': username
     }
     test_data['user_data'] = user_data
     logger.info(f"User data prepared: {user_data}")
@@ -75,14 +73,14 @@ def verify_user_exists(playwright_api_client, prop, user_id, logger):
     logger.info(f"User {user_id} verified")
 
 
-@given('I have updated user data:', target_fixture='updated_user_data')
-def prepare_updated_user_data(test_data, logger):
+@given(parsers.parse('I have updated user data with name "{name}" and email "{email}"'), target_fixture='updated_user_data')
+def prepare_updated_user_data_params(test_data, logger, name, email):
     """
-    Prepare updated user data from table.
+    Prepare updated user data from parameters.
     """
     updated_data = {
-        'name': 'Jane Smith Updated',
-        'email': 'jane.updated@example.com'
+        'name': name,
+        'email': email
     }
     test_data['updated_user_data'] = updated_data
     logger.info(f"Updated user data prepared: {updated_data}")
@@ -211,10 +209,10 @@ def send_delete_request(playwright_api_client, prop, endpoint, test_data, logger
     logger.info(f"DELETE request completed with status: {response.response.status}")
 
 
-@when(parsers.parse('I send a GET request to "{endpoint}" with query parameters:'))
-def send_get_with_params(playwright_api_client, prop, endpoint, test_data, logger, datatable):
+@when(parsers.parse('I send a GET request to "{endpoint}" with name parameter "{param_value}"'))
+def send_get_with_name_param(playwright_api_client, prop, endpoint, test_data, logger, param_value):
     """
-    Send GET request with query parameters from datatable.
+    Send GET request with name query parameter.
     """
     try:
         base_url = prop.environment.get("urls", "test.baseURI3.jsonplaceholder")
@@ -222,11 +220,7 @@ def send_get_with_params(playwright_api_client, prop, endpoint, test_data, logge
     except:
         full_url = f"https://jsonplaceholder.typicode.com{endpoint}"
     
-    # Parse query parameters from datatable
-    params = {}
-    if datatable:
-        for row in datatable[1:]:  # Skip header row
-            params[row[0]] = row[1]
+    params = {'name': param_value}
     
     logger.info(f"Sending GET request to: {full_url} with params: {params}")
     

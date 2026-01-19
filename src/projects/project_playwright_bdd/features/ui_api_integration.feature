@@ -7,6 +7,7 @@ Feature: UI and API Integration Testing
     Given the application is running
     And the API client is initialized
 
+  @skip @requires_user_management_app
   Scenario: Verify UI displays API data correctly
     Given I fetch user data from API for user id 1
     When I navigate to the user profile page for that user
@@ -14,6 +15,7 @@ Feature: UI and API Integration Testing
     And the UI should display the user email from API
     And the UI should display all user details matching API response
 
+  @skip @requires_user_management_app
   Scenario: Create user via API and verify in UI
     Given I create a new user via API with name "UI Test User" and email "uitest@example.com"
     And the user creation is successful
@@ -22,6 +24,7 @@ Feature: UI and API Integration Testing
     Then the user should appear in the search results
     And the user details should match the API created data
 
+  @skip @requires_user_management_app
   Scenario: Update user in UI and verify via API
     Given the user is logged in as "testuser"
     And I navigate to the user profile edit page
@@ -31,6 +34,7 @@ Feature: UI and API Integration Testing
     And I verify via API that the user name is "Updated Name"
     And the API response should have the updated timestamp
 
+  @skip @requires_user_management_app
   Scenario: Delete user via API and verify in UI
     Given I create a test user via API with name "Delete Test User"
     And I fetch the created user id
@@ -47,20 +51,18 @@ Feature: UI and API Integration Testing
     Then I should be able to access the dashboard without additional login
     And the dashboard should display user-specific data
 
+  @skip @requires_user_management_app
   Scenario: Submit form in UI and validate data via API
     Given the user is logged in as "testuser"
     When I navigate to the data submission form
-    And I fill in the form with:
-      | field       | value                    |
-      | title       | Test Submission          |
-      | description | This is a test entry     |
-      | category    | Testing                  |
+    And I fill in the form with title "Test Submission" description "This is a test entry" and category "Testing"
     And I submit the form
     Then the UI should show submission confirmation
     And I fetch the submitted data via API
     And the API should return the submitted data
     And all form fields should match in the API response
 
+  @skip @requires_user_management_app
   Scenario: Verify API data updates reflect in UI real-time
     Given the user is logged in and viewing the dashboard
     And I note the current data count on dashboard
@@ -69,6 +71,7 @@ Feature: UI and API Integration Testing
     Then the data count should be increased by 3
     And the new entries should be visible on the dashboard
 
+  @skip @requires_user_management_app
   Scenario: Handle API errors gracefully in UI
     Given the user is logged in as "testuser"
     When I simulate an API failure by providing invalid endpoint
@@ -77,6 +80,7 @@ Feature: UI and API Integration Testing
     And the UI should provide options to retry or go back
     And no uncaught errors should appear in the console
 
+  @skip @requires_user_management_app
   Scenario: Parallel UI and API operations
     Given I am performing data operations
     When I create 5 users via API in parallel
@@ -85,6 +89,7 @@ Feature: UI and API Integration Testing
     And the data consistency should be maintained
     And no race conditions should occur
 
+  @skip @requires_user_management_app
   Scenario Outline: Cross-verify CRUD operations between UI and API
     Given the user is logged in as "testuser"
     When I <action> a resource with name "<resource_name>" via <method>

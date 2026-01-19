@@ -211,10 +211,18 @@ def playwright_api_context(playwright_manager, prop, logger):
     except Exception as e:
         logger.warning(f"Could not load API base URL from config: {e}")
     
+    # Add proper headers to avoid 403 errors from APIs
+    extra_headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+    }
+    
     # Create API context using PlaywrightManager
     api_context = playwright_manager.create_api_context(
         name="default",
         base_url=base_url,
+        extra_http_headers=extra_headers,
         ignore_https_errors=True,
         timeout=30000
     )

@@ -21,11 +21,7 @@ Feature: User Management API
     And the user should have a valid email format
 
   Scenario: Create a new user
-    Given I have user data:
-      | field    | value                |
-      | name     | John Doe             |
-      | email    | john.doe@example.com |
-      | username | johndoe              |
+    Given I have user data with name "John Doe" email "john.doe@example.com" and username "johndoe"
     When I send a POST request to "/users" endpoint with the user data
     Then the response status code should be 201
     And the response should contain the created user
@@ -34,10 +30,7 @@ Feature: User Management API
 
   Scenario: Update an existing user
     Given a user with id 1 exists
-    And I have updated user data:
-      | field | value                  |
-      | name  | Jane Smith Updated     |
-      | email | jane.updated@example.com |
+    And I have updated user data with name "Jane Smith Updated" and email "jane.updated@example.com"
     When I send a PUT request to "/users/1" endpoint with the updated data
     Then the response status code should be 200
     And the response should contain the updated user
@@ -60,9 +53,7 @@ Feature: User Management API
     Then the response status code should be 404
 
   Scenario: Search users with query parameters
-    When I send a GET request to "/users" with query parameters:
-      | parameter | value     |
-      | name      | Leanne    |
+    When I send a GET request to "/users" with name parameter "Leanne"
     Then the response status code should be 200
     And the response should contain filtered users
     And all returned users should have name containing "Leanne"
