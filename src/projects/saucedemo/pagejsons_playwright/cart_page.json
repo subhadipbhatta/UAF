@@ -1,0 +1,66 @@
+[
+  {
+    "pageName": "CartPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "checkout_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='checkout']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "continue_shopping_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='continue-shopping']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "remove_backpack_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='remove-sauce-labs-backpack']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "remove_bike_light_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='remove-sauce-labs-bike-light']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "cart_item",
+        "elementType": "Div",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "div.cart_item",
+        "elementActionMethods": "getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "page_title",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "span.title",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "cart_quantity",
+        "elementType": "Div",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "div.cart_quantity",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      }
+    ]
+  }
+]

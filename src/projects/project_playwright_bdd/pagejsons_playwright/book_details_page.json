@@ -1,0 +1,154 @@
+[
+  {
+    "pageName": "BookDetailsPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "book_title",
+        "elementType": "Label",
+        "locatorIdentifierType": "id",
+        "locatorIdentifierValue": "title-wrapper",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "book_title_value",
+        "elementType": "Label",
+        "locatorIdentifierType": "id",
+        "locatorIdentifierValue": "userName-value",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "isbn_label",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#ISBN-wrapper .text-right",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "isbn_value",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#ISBN-wrapper #userName-value",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "author_label",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#author-wrapper .text-right",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "author_value",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#author-wrapper #userName-value",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "publisher_label",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#publisher-wrapper .text-right",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "publisher_value",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#publisher-wrapper #userName-value",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "total_pages_label",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#pages-wrapper .text-right",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "total_pages_value",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#pages-wrapper #userName-value",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "description_label",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#description-wrapper .text-right",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "description_value",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#description-wrapper #userName-value",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "website_label",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#website-wrapper .text-right",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "website_value",
+        "elementType": "Link",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#website-wrapper #userName-value a",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "book_image",
+        "elementType": "Image",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "#ISBN-wrapper img",
+        "elementActionMethods": "getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "back_to_book_store_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "xpath",
+        "locatorIdentifierValue": "//button[text()='Back To Book Store']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "add_to_collection_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "xpath",
+        "locatorIdentifierValue": "//button[text()='Add To Your Collection']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "login_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "id",
+        "locatorIdentifierValue": "login",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      }
+    ]
+  }
+]

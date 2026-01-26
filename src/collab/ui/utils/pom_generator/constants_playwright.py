@@ -218,3 +218,13 @@ class ConstantPlaywright:
     COMM_STR = Template(
         DOUBLE_TAB +
         "# This is the function to perform ${action} on web element ${element_name}" + SINGLE_NEW_LINE)
+
+    # Custom Methods Preservation Markers
+    CUSTOM_METHODS_START_MARKER = "    # ===== CUSTOM METHODS START - DO NOT REMOVE THIS LINE ====="
+    CUSTOM_METHODS_END_MARKER = "    # ===== CUSTOM METHODS END - DO NOT REMOVE THIS LINE ====="
+    CUSTOM_METHODS_SECTION_TEMPLATE = Template('''
+${start_marker}
+    # Add your custom methods below this line. They will be preserved during POM regeneration.
+${custom_methods}
+${end_marker}
+''')

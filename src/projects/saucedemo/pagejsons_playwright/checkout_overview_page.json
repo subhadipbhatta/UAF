@@ -1,0 +1,74 @@
+[
+  {
+    "pageName": "CheckoutOverviewPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "finish_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='finish']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "cancel_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='cancel']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "page_title",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "span.title",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "item_total",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "div.summary_subtotal_label",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "tax",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "div.summary_tax_label",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "total",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "div.summary_total_label",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "payment_info",
+        "elementType": "Div",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "div.summary_value_label",
+        "elementActionMethods": "getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "cart_item",
+        "elementType": "Div",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "div.cart_item",
+        "elementActionMethods": "getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      }
+    ]
+  }
+]

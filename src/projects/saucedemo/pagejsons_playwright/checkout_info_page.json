@@ -1,0 +1,66 @@
+[
+  {
+    "pageName": "CheckoutInfoPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "first_name_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='firstName']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+      },
+      {
+        "elementName": "last_name_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='lastName']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+      },
+      {
+        "elementName": "postal_code_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='postalCode']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+      },
+      {
+        "elementName": "continue_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='continue']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "cancel_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='cancel']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "page_title",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "span.title",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "error_message",
+        "elementType": "Div",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='error']",
+        "elementActionMethods": "getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      }
+    ]
+  }
+]

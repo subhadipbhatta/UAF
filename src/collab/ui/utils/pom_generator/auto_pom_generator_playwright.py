@@ -2,6 +2,13 @@
 Automatic Page Object Model (POM) Generator for Playwright
 This module generates Playwright Page Object classes from JSON definitions.
 Based on auto_pom_generator.py but adapted for Playwright automation.
+
+CUSTOM METHODS PRESERVATION:
+This generator preserves custom methods added between the special markers:
+    # ===== CUSTOM METHODS START - DO NOT REMOVE THIS LINE =====
+    # ===== CUSTOM METHODS END - DO NOT REMOVE THIS LINE =====
+
+Any methods added between these markers will be retained during POM regeneration.
 """
 import os
 import sys
@@ -9,7 +16,8 @@ import json
 import pathlib
 import configparser
 import logging
-from typing import TextIO, List, Any
+import re
+from typing import TextIO, List, Any, Optional, Tuple
 
 from constants_playwright import ConstantPlaywright as constant
 
@@ -455,18 +463,115 @@ class POMGeneratorPlaywright:
             dump: Any = json.load(json_input_file)
             return dump
 
+    def extract_custom_methods(self, file_path: str) -> Tuple[str, bool]:
+        """
+        Extract custom methods from an existing page object file.
+        
+        Custom methods are identified by the markers:
+            # ===== CUSTOM METHODS START - DO NOT REMOVE THIS LINE =====
+            ... custom methods ...
+            # ===== CUSTOM METHODS END - DO NOT REMOVE THIS LINE =====
+        
+        Args:
+            file_path: Path to the existing page object file
+            
+        Returns:
+            Tuple of (custom_methods_content, has_custom_methods)
+        """
+        if not os.path.exists(file_path):
+            return "", False
+            
+        try:
+            with open(file_path, 'r') as f:
+                content = f.read()
+                
+            # Look for custom methods section between markers
+            start_marker = constant.CUSTOM_METHODS_START_MARKER.strip()
+            end_marker = constant.CUSTOM_METHODS_END_MARKER.strip()
+            
+            # Use regex to find content between markers
+            pattern = re.escape(start_marker) + r'(.*?)' + re.escape(end_marker)
+            match = re.search(pattern, content, re.DOTALL)
+            
+            if match:
+                custom_content = match.group(1)
+                # Clean up the custom content - remove the template comment if it's the only thing
+                lines = custom_content.strip().split('\n')
+                non_template_lines = [
+                    line for line in lines 
+                    if line.strip() and 
+                    'Add your custom methods below this line' not in line
+                ]
+                
+                if non_template_lines:
+                    # There are actual custom methods
+                    custom_methods = '\n'.join(non_template_lines)
+                    logger.info(f"Found custom methods in {file_path}")
+                    return custom_methods, True
+                    
+            return "", False
+            
+        except Exception as e:
+            logger.warning(f"Could not extract custom methods from {file_path}: {e}")
+            return "", False
+
+    def generate_custom_methods_section(self, custom_methods: str = "") -> str:
+        """
+        Generate the custom methods section with markers.
+        
+        Args:
+            custom_methods: Existing custom methods to preserve, or empty string
+            
+        Returns:
+            The formatted custom methods section
+        """
+        if custom_methods:
+            # Ensure proper indentation for custom methods
+            custom_methods_formatted = custom_methods
+        else:
+            # Default placeholder comment
+            custom_methods_formatted = "    # Add your custom methods below this line. They will be preserved during POM regeneration."
+        
+        section = f"\n{constant.CUSTOM_METHODS_START_MARKER}\n{custom_methods_formatted}\n{constant.CUSTOM_METHODS_END_MARKER}\n"
+        return section
+
     def py_pom_writer(self, file_name: str, file_dir_path: str, py_builder_obj: PyModuleBuilder) -> None:
-        """Write POM file to disk"""
+        """
+        Write POM file to disk, preserving any custom methods.
+        
+        This method:
+        1. Checks if the file already exists
+        2. Extracts any custom methods from the existing file
+        3. Writes the new generated content
+        4. Appends the custom methods section (preserved or new)
+        """
         file_to_save = os.path.join(file_dir_path, file_name + ".py")
 
         try:
             pathlib.Path(file_dir_path).mkdir(parents=True, exist_ok=True)
+            
+            # Extract custom methods from existing file if it exists
+            custom_methods, has_custom = self.extract_custom_methods(file_to_save)
+            
+            if has_custom:
+                logger.info(f"Preserving custom methods from existing file: {file_to_save}")
+            
+            # Write the new content
             with open(file_to_save, "w") as fl_to_wr:
                 for value in py_builder_obj.py_modules[file_name].get_module_content():
                     fl_to_wr.write(value)
+                
+                # Add custom methods section
+                custom_section = self.generate_custom_methods_section(custom_methods)
+                fl_to_wr.write(custom_section)
+                
                 fl_to_wr.write(constant.SINGLE_NEW_LINE)
-                msg = "-- Playwright Pom processed and created : {}:--".format(file_to_save)
-                logger.info(msg)
+                
+            msg = "-- Playwright Pom processed and created : {}:--".format(file_to_save)
+            if has_custom:
+                msg += " (custom methods preserved)"
+            logger.info(msg)
+            
         except Exception as error:
             logger.error(error)
 

@@ -1,0 +1,193 @@
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - conftest.py:211 - ================================================================================
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - conftest.py:212 - SCENARIO STARTED: Complete checkout with multiple items
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - conftest.py:213 - Feature: SauceDemo Complete Checkout Flow
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - conftest.py:214 - ================================================================================
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:72 - Verifying application is running
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - conftest.py:39 - ================================================================================
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - conftest.py:40 - SAUCEDEMO BDD TEST SESSION STARTED
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - conftest.py:41 - ================================================================================
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - conftest.py:57 - Loading configuration properties
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - conftest.py:59 - Configuration loaded successfully
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - conftest.py:72 - Initializing Playwright browser via PlaywrightManager
+2026-01-25 19:09:55 - [INFO] - SAUCEDEMO_BDD - conftest.py:89 - Browser config - browser: chromium, headless: false, slow_mo: 500
+2026-01-25 19:09:56 - [INFO] - SAUCEDEMO_BDD - conftest.py:117 - Playwright browser initialized
+2026-01-25 19:09:56 - [DEBUG] - SAUCEDEMO_BDD - conftest.py:139 - Getting page from browser context
+2026-01-25 19:09:56 - [DEBUG] - SAUCEDEMO_BDD - conftest.py:174 - Creating BasePagePlaywright instance
+2026-01-25 19:09:56 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:80 - Navigating to: https://www.saucedemo.com
+2026-01-25 19:10:00 - [ERROR] - SAUCEDEMO_BDD - conftest.py:198 - ================================================================================
+2026-01-25 19:10:00 - [ERROR] - SAUCEDEMO_BDD - conftest.py:199 - STEP FAILED: Given the user is on the SauceDemo login page
+2026-01-25 19:10:00 - [ERROR] - SAUCEDEMO_BDD - conftest.py:200 - Feature: SauceDemo Complete Checkout Flow
+2026-01-25 19:10:00 - [ERROR] - SAUCEDEMO_BDD - conftest.py:201 - Scenario: Complete checkout with multiple items
+2026-01-25 19:10:00 - [ERROR] - SAUCEDEMO_BDD - conftest.py:202 - Error: Login page not loaded correctly
+assert False
+ +  where False = is_present_tb_username_field()
+ +    where is_present_tb_username_field = <projects.saucedemo.pageobjects.pw_pages.LoginPage.LoginPage object at 0x000002A32B386A90>.is_present_tb_username_field
+2026-01-25 19:10:00 - [ERROR] - SAUCEDEMO_BDD - conftest.py:203 - ================================================================================
+2026-01-25 19:10:00 - [INFO] - SAUCEDEMO_BDD - conftest.py:222 - ================================================================================
+2026-01-25 19:10:00 - [INFO] - SAUCEDEMO_BDD - conftest.py:223 - SCENARIO COMPLETED: Complete checkout with multiple items
+2026-01-25 19:10:00 - [INFO] - SAUCEDEMO_BDD - conftest.py:224 - ================================================================================
+2026-01-25 19:10:00 - [INFO] - SAUCEDEMO_BDD - conftest.py:121 - Closing Playwright browser
+2026-01-25 19:10:00 - [INFO] - SAUCEDEMO_BDD - conftest.py:128 - Playwright browser closed
+2026-01-25 19:10:00 - [INFO] - SAUCEDEMO_BDD - conftest.py:43 - ================================================================================
+2026-01-25 19:10:00 - [INFO] - SAUCEDEMO_BDD - conftest.py:44 - SAUCEDEMO BDD TEST SESSION COMPLETED
+2026-01-25 19:10:00 - [INFO] - SAUCEDEMO_BDD - conftest.py:45 - ================================================================================
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:211 - ================================================================================
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:212 - SCENARIO STARTED: Complete checkout with multiple items
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:213 - Feature: SauceDemo Complete Checkout Flow
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:214 - ================================================================================
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:72 - Verifying application is running
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:39 - ================================================================================
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:40 - SAUCEDEMO BDD TEST SESSION STARTED
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:41 - ================================================================================
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:57 - Loading configuration properties
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:59 - Configuration loaded successfully
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:72 - Initializing Playwright browser via PlaywrightManager
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:89 - Browser config - browser: chromium, headless: false, slow_mo: 500
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - conftest.py:117 - Playwright browser initialized
+2026-01-25 19:12:15 - [DEBUG] - SAUCEDEMO_BDD - conftest.py:139 - Getting page from browser context
+2026-01-25 19:12:15 - [DEBUG] - SAUCEDEMO_BDD - conftest.py:174 - Creating BasePagePlaywright instance
+2026-01-25 19:12:15 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:80 - Navigating to: https://www.saucedemo.com
+2026-01-25 19:12:20 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:86 - Login page loaded successfully
+2026-01-25 19:12:20 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:99 - Logging in with username: standard_user
+2026-01-25 19:12:21 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:104 - Login submitted
+2026-01-25 19:12:21 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:183 - Verifying inventory page is displayed
+2026-01-25 19:12:21 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:186 - Inventory page verified
+2026-01-25 19:12:21 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:110 - Adding Sauce Labs Backpack to cart
+2026-01-25 19:12:23 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:113 - Backpack added to cart
+2026-01-25 19:12:23 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:119 - Adding Sauce Labs Bike Light to cart
+2026-01-25 19:12:24 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:122 - Bike Light added to cart
+2026-01-25 19:12:24 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:192 - Verifying cart shows 2 items
+2026-01-25 19:12:24 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:196 - Cart badge shows 2 items
+2026-01-25 19:12:24 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:128 - Navigating to shopping cart
+2026-01-25 19:12:25 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:131 - Navigated to cart page
+2026-01-25 19:12:25 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:202 - Verifying cart contains Sauce Labs Backpack
+2026-01-25 19:12:25 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:205 - Backpack found in cart
+2026-01-25 19:12:25 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:211 - Verifying cart contains Sauce Labs Bike Light
+2026-01-25 19:12:25 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:214 - Bike Light found in cart
+2026-01-25 19:12:25 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:137 - Proceeding to checkout
+2026-01-25 19:12:25 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:140 - On checkout info page
+2026-01-25 19:12:25 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:151 - Entering checkout info: John Doe, 12345
+2026-01-25 19:12:27 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:155 - Checkout information entered
+2026-01-25 19:12:27 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:161 - Continuing to overview page
+2026-01-25 19:12:27 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:164 - On checkout overview page
+2026-01-25 19:12:27 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:220 - Verifying order summary is displayed
+2026-01-25 19:12:27 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:222 - Order summary displayed
+2026-01-25 19:12:27 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:228 - Verifying item total is $39.98
+2026-01-25 19:12:27 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:231 - Item total verified: Item total: $39.98
+2026-01-25 19:12:27 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:170 - Finishing checkout
+2026-01-25 19:12:28 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:173 - Checkout completed
+2026-01-25 19:12:28 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:237 - Verifying confirmation message: Thank you for your order!
+2026-01-25 19:12:28 - [INFO] - SAUCEDEMO_BDD - test_saucedemo_checkout_steps.py:241 - Confirmation message verified: Thank you for your order!
+2026-01-25 19:12:28 - [INFO] - SAUCEDEMO_BDD - conftest.py:222 - ================================================================================
+2026-01-25 19:12:28 - [INFO] - SAUCEDEMO_BDD - conftest.py:223 - SCENARIO COMPLETED: Complete checkout with multiple items
+2026-01-25 19:12:28 - [INFO] - SAUCEDEMO_BDD - conftest.py:224 - ================================================================================
+2026-01-25 19:12:28 - [INFO] - SAUCEDEMO_BDD - conftest.py:121 - Closing Playwright browser
+2026-01-25 19:12:28 - [INFO] - SAUCEDEMO_BDD - conftest.py:128 - Playwright browser closed
+2026-01-25 19:12:28 - [INFO] - SAUCEDEMO_BDD - conftest.py:43 - ================================================================================
+2026-01-25 19:12:28 - [INFO] - SAUCEDEMO_BDD - conftest.py:44 - SAUCEDEMO BDD TEST SESSION COMPLETED
+2026-01-25 19:12:28 - [INFO] - SAUCEDEMO_BDD - conftest.py:45 - ================================================================================
+2026-01-25 20:29:26 - [INFO] - SAUCEDEMO_BDD - conftest.py:211 - ================================================================================
+2026-01-25 20:29:26 - [INFO] - SAUCEDEMO_BDD - conftest.py:212 - SCENARIO STARTED: Remove item from cart and verify cart is updated
+2026-01-25 20:29:26 - [INFO] - SAUCEDEMO_BDD - conftest.py:213 - Feature: Cart Item Removal
+2026-01-25 20:29:26 - [INFO] - SAUCEDEMO_BDD - conftest.py:214 - ================================================================================
+2026-01-25 20:29:26 - [INFO] - SAUCEDEMO_BDD - conftest.py:39 - ================================================================================
+2026-01-25 20:29:26 - [INFO] - SAUCEDEMO_BDD - conftest.py:40 - SAUCEDEMO BDD TEST SESSION STARTED
+2026-01-25 20:29:26 - [INFO] - SAUCEDEMO_BDD - conftest.py:41 - ================================================================================
+2026-01-25 20:29:26 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:51 - Verifying application is running
+2026-01-25 20:29:27 - [INFO] - SAUCEDEMO_BDD - conftest.py:57 - Loading configuration properties
+2026-01-25 20:29:27 - [INFO] - SAUCEDEMO_BDD - conftest.py:59 - Configuration loaded successfully
+2026-01-25 20:29:27 - [INFO] - SAUCEDEMO_BDD - conftest.py:72 - Initializing Playwright browser via PlaywrightManager
+2026-01-25 20:29:27 - [INFO] - SAUCEDEMO_BDD - conftest.py:89 - Browser config - browser: chromium, headless: false, slow_mo: 500
+2026-01-25 20:29:27 - [INFO] - SAUCEDEMO_BDD - conftest.py:117 - Playwright browser initialized
+2026-01-25 20:29:27 - [DEBUG] - SAUCEDEMO_BDD - conftest.py:139 - Getting page from browser context
+2026-01-25 20:29:27 - [DEBUG] - SAUCEDEMO_BDD - conftest.py:174 - Creating BasePagePlaywright instance
+2026-01-25 20:29:27 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:60 - Navigating to: https://www.saucedemo.com
+2026-01-25 20:29:32 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:68 - Logging in with username: standard_user
+2026-01-25 20:29:34 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:76 - User logged in successfully and on inventory page
+2026-01-25 20:29:34 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:86 - Adding item to cart
+2026-01-25 20:29:34 - [ERROR] - SAUCEDEMO_BDD - conftest.py:198 - ================================================================================
+2026-01-25 20:29:34 - [ERROR] - SAUCEDEMO_BDD - conftest.py:199 - STEP FAILED: When the user adds an item to the cart
+2026-01-25 20:29:34 - [ERROR] - SAUCEDEMO_BDD - conftest.py:200 - Feature: Cart Item Removal
+2026-01-25 20:29:34 - [ERROR] - SAUCEDEMO_BDD - conftest.py:201 - Scenario: Remove item from cart and verify cart is updated
+2026-01-25 20:29:34 - [ERROR] - SAUCEDEMO_BDD - conftest.py:202 - Error: 'InventoryPage' object has no attribute 'click_btn_add_to_cart_sauce_labs_backpack'
+2026-01-25 20:29:34 - [ERROR] - SAUCEDEMO_BDD - conftest.py:203 - ================================================================================
+2026-01-25 20:29:34 - [INFO] - SAUCEDEMO_BDD - conftest.py:222 - ================================================================================
+2026-01-25 20:29:34 - [INFO] - SAUCEDEMO_BDD - conftest.py:223 - SCENARIO COMPLETED: Remove item from cart and verify cart is updated
+2026-01-25 20:29:34 - [INFO] - SAUCEDEMO_BDD - conftest.py:224 - ================================================================================
+2026-01-25 20:29:34 - [INFO] - SAUCEDEMO_BDD - conftest.py:121 - Closing Playwright browser
+2026-01-25 20:29:34 - [INFO] - SAUCEDEMO_BDD - conftest.py:128 - Playwright browser closed
+2026-01-25 20:29:34 - [INFO] - SAUCEDEMO_BDD - conftest.py:43 - ================================================================================
+2026-01-25 20:29:34 - [INFO] - SAUCEDEMO_BDD - conftest.py:44 - SAUCEDEMO BDD TEST SESSION COMPLETED
+2026-01-25 20:29:34 - [INFO] - SAUCEDEMO_BDD - conftest.py:45 - ================================================================================
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - conftest.py:211 - ================================================================================
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - conftest.py:212 - SCENARIO STARTED: Remove item from cart and verify cart is updated
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - conftest.py:213 - Feature: Cart Item Removal
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - conftest.py:214 - ================================================================================
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - conftest.py:39 - ================================================================================
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - conftest.py:40 - SAUCEDEMO BDD TEST SESSION STARTED
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - conftest.py:41 - ================================================================================
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:51 - Verifying application is running
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - conftest.py:57 - Loading configuration properties
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - conftest.py:59 - Configuration loaded successfully
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - conftest.py:72 - Initializing Playwright browser via PlaywrightManager
+2026-01-25 20:30:04 - [INFO] - SAUCEDEMO_BDD - conftest.py:89 - Browser config - browser: chromium, headless: false, slow_mo: 500
+2026-01-25 20:30:05 - [INFO] - SAUCEDEMO_BDD - conftest.py:117 - Playwright browser initialized
+2026-01-25 20:30:05 - [DEBUG] - SAUCEDEMO_BDD - conftest.py:139 - Getting page from browser context
+2026-01-25 20:30:05 - [DEBUG] - SAUCEDEMO_BDD - conftest.py:174 - Creating BasePagePlaywright instance
+2026-01-25 20:30:05 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:60 - Navigating to: https://www.saucedemo.com
+2026-01-25 20:30:09 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:68 - Logging in with username: standard_user
+2026-01-25 20:30:11 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:76 - User logged in successfully and on inventory page
+2026-01-25 20:30:11 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:86 - Adding item to cart
+2026-01-25 20:30:12 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:89 - Item added to cart
+2026-01-25 20:30:12 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:95 - Navigating to cart page
+2026-01-25 20:30:12 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:102 - Cart page loaded successfully
+2026-01-25 20:30:12 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:108 - Removing item from cart
+2026-01-25 20:30:13 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:111 - Item removed from cart
+2026-01-25 20:30:13 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:121 - Verifying cart is empty
+2026-01-25 20:30:13 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:127 - Cart is empty - no cart items found
+2026-01-25 20:30:13 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:133 - Verifying empty cart state
+2026-01-25 20:30:13 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:139 - Empty cart state confirmed - Continue Shopping button is visible
+2026-01-25 20:30:13 - [INFO] - SAUCEDEMO_BDD - conftest.py:222 - ================================================================================
+2026-01-25 20:30:13 - [INFO] - SAUCEDEMO_BDD - conftest.py:223 - SCENARIO COMPLETED: Remove item from cart and verify cart is updated
+2026-01-25 20:30:13 - [INFO] - SAUCEDEMO_BDD - conftest.py:224 - ================================================================================
+2026-01-25 20:30:13 - [INFO] - SAUCEDEMO_BDD - conftest.py:121 - Closing Playwright browser
+2026-01-25 20:30:14 - [INFO] - SAUCEDEMO_BDD - conftest.py:128 - Playwright browser closed
+2026-01-25 20:30:14 - [INFO] - SAUCEDEMO_BDD - conftest.py:43 - ================================================================================
+2026-01-25 20:30:14 - [INFO] - SAUCEDEMO_BDD - conftest.py:44 - SAUCEDEMO BDD TEST SESSION COMPLETED
+2026-01-25 20:30:14 - [INFO] - SAUCEDEMO_BDD - conftest.py:45 - ================================================================================
+2026-01-26 17:31:37 - [INFO] - SAUCEDEMO_BDD - conftest.py:211 - ================================================================================
+2026-01-26 17:31:37 - [INFO] - SAUCEDEMO_BDD - conftest.py:212 - SCENARIO STARTED: Remove item from cart and verify cart is updated
+2026-01-26 17:31:37 - [INFO] - SAUCEDEMO_BDD - conftest.py:213 - Feature: Cart Item Removal
+2026-01-26 17:31:37 - [INFO] - SAUCEDEMO_BDD - conftest.py:214 - ================================================================================
+2026-01-26 17:31:37 - [INFO] - SAUCEDEMO_BDD - conftest.py:39 - ================================================================================
+2026-01-26 17:31:37 - [INFO] - SAUCEDEMO_BDD - conftest.py:40 - SAUCEDEMO BDD TEST SESSION STARTED
+2026-01-26 17:31:37 - [INFO] - SAUCEDEMO_BDD - conftest.py:41 - ================================================================================
+2026-01-26 17:31:37 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:51 - Verifying application is running
+2026-01-26 17:31:38 - [INFO] - SAUCEDEMO_BDD - conftest.py:57 - Loading configuration properties
+2026-01-26 17:31:38 - [INFO] - SAUCEDEMO_BDD - conftest.py:59 - Configuration loaded successfully
+2026-01-26 17:31:38 - [INFO] - SAUCEDEMO_BDD - conftest.py:72 - Initializing Playwright browser via PlaywrightManager
+2026-01-26 17:31:38 - [INFO] - SAUCEDEMO_BDD - conftest.py:89 - Browser config - browser: chromium, headless: false, slow_mo: 500
+2026-01-26 17:31:38 - [INFO] - SAUCEDEMO_BDD - conftest.py:117 - Playwright browser initialized
+2026-01-26 17:31:38 - [DEBUG] - SAUCEDEMO_BDD - conftest.py:139 - Getting page from browser context
+2026-01-26 17:31:38 - [DEBUG] - SAUCEDEMO_BDD - conftest.py:174 - Creating BasePagePlaywright instance
+2026-01-26 17:31:38 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:60 - Navigating to: https://www.saucedemo.com
+2026-01-26 17:31:43 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:68 - Logging in with username: standard_user
+2026-01-26 17:31:45 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:76 - User logged in successfully and on inventory page
+2026-01-26 17:31:45 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:86 - Adding item to cart
+2026-01-26 17:31:46 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:89 - Item added to cart
+2026-01-26 17:31:46 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:95 - Navigating to cart page
+2026-01-26 17:31:46 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:102 - Cart page loaded successfully
+2026-01-26 17:31:46 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:108 - Removing item from cart
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:111 - Item removed from cart
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:121 - Verifying cart is empty
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:127 - Cart is empty - no cart items found
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:133 - Verifying empty cart state
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - test_cart_removal_steps.py:139 - Empty cart state confirmed - Continue Shopping button is visible
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - conftest.py:222 - ================================================================================
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - conftest.py:223 - SCENARIO COMPLETED: Remove item from cart and verify cart is updated
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - conftest.py:224 - ================================================================================
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - conftest.py:121 - Closing Playwright browser
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - conftest.py:128 - Playwright browser closed
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - conftest.py:43 - ================================================================================
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - conftest.py:44 - SAUCEDEMO BDD TEST SESSION COMPLETED
+2026-01-26 17:31:48 - [INFO] - SAUCEDEMO_BDD - conftest.py:45 - ================================================================================

@@ -1,0 +1,4 @@
+25/01/26 07:59:05 PM: INFO: get_json_data_dump: Line:454 ######## C:\Users\PawanKumarSingh\demo\hcsc_simplified\src\projects\saucedemo11\pagejsons_playwright\login_page.json Reading Playwright Json Files Data ########
+25/01/26 07:59:05 PM: INFO: validate_pom: Line:267 -------------------- No Error occurred, Successfully validated Playwright POM : LoginPage -----------------------
+25/01/26 07:59:05 PM: INFO: py_pom_writer: Line:469 -- Playwright Pom processed and created : C:\Users\PawanKumarSingh\demo\hcsc_simplified\src\projects\saucedemo11\pageobjects\pw_pages\LoginPage.py:--
+25/01/26 07:59:05 PM: INFO: process_all_poms: Line:261 --- Processing completed for 1 Playwright POM object(s) with combined Actions and Verifications. --- 

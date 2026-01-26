@@ -19,7 +19,7 @@
         "locatorIdentifierType": "id",
         "locatorIdentifierValue": "password",
         "elementActionMethods": "setText,getValue,clearText,getAttribute",
-        "elementVerificationMethods": "verifyIsElementPresent"
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
       },
       {
         "elementName": "login_button",

@@ -1,0 +1,29 @@
+2026-01-22 20:13:17 - [INFO] - COLLAB - playwright_manager.py:79 - PlaywrightManager instance created
+2026-01-22 20:13:17 - [INFO] - COLLAB - playwright_manager.py:110 - Starting Playwright instance
+2026-01-22 20:13:18 - [INFO] - COLLAB - playwright_manager.py:110 - Starting Playwright instance
+2026-01-22 20:13:19 - [INFO] - COLLAB - playwright_manager.py:110 - Starting Playwright instance
+2026-01-25 18:51:16 - [INFO] - BDD_TEST - conftest.py:370 - ================================================================================
+2026-01-25 18:51:16 - [INFO] - BDD_TEST - conftest.py:371 - SCENARIO STARTED: Verify books table is displayed with at least 5 books
+2026-01-25 18:51:16 - [INFO] - BDD_TEST - conftest.py:372 - Feature: DemoQA BookStore
+2026-01-25 18:51:16 - [INFO] - BDD_TEST - conftest.py:373 - ================================================================================
+2026-01-25 18:51:16 - [INFO] - BDD_TEST - conftest.py:46 - ================================================================================
+2026-01-25 18:51:16 - [INFO] - BDD_TEST - conftest.py:47 - BDD TEST SESSION STARTED
+2026-01-25 18:51:16 - [INFO] - BDD_TEST - conftest.py:48 - ================================================================================
+2026-01-25 18:51:16 - [INFO] - BDD_TEST - test_bookstore_steps.py:51 - Verifying application is running
+2026-01-25 18:51:17 - [INFO] - BDD_TEST - conftest.py:64 - Loading configuration properties
+2026-01-25 18:51:17 - [ERROR] - BDD_TEST - conftest.py:357 - ================================================================================
+2026-01-25 18:51:17 - [ERROR] - BDD_TEST - conftest.py:358 - STEP FAILED: Given the user is on the BookStore page
+2026-01-25 18:51:17 - [ERROR] - BDD_TEST - conftest.py:359 - Feature: DemoQA BookStore
+2026-01-25 18:51:17 - [ERROR] - BDD_TEST - conftest.py:360 - Scenario: Verify books table is displayed with at least 5 books
+2026-01-25 18:51:17 - [ERROR] - BDD_TEST - conftest.py:361 - Error: File not found: C:\Users\PawanKumarSingh\demo\hcsc_simplified\src\configuration\environments\qa.ini
+2026-01-25 18:51:17 - [ERROR] - BDD_TEST - conftest.py:362 - ================================================================================
+2026-01-25 18:51:17 - [INFO] - BDD_TEST - conftest.py:381 - ================================================================================
+2026-01-25 18:51:17 - [INFO] - BDD_TEST - conftest.py:382 - SCENARIO COMPLETED: Verify books table is displayed with at least 5 books
+2026-01-25 18:51:17 - [INFO] - BDD_TEST - conftest.py:383 - ================================================================================
+2026-01-25 18:51:17 - [INFO] - BDD_TEST - conftest.py:50 - ================================================================================
+2026-01-25 18:51:17 - [INFO] - BDD_TEST - conftest.py:51 - BDD TEST SESSION COMPLETED
+2026-01-25 18:51:17 - [INFO] - BDD_TEST - conftest.py:52 - ================================================================================
+2026-01-25 20:28:42 - [INFO] - SAUCEDEMO_BDD - conftest.py:211 - ================================================================================
+2026-01-25 20:28:42 - [INFO] - SAUCEDEMO_BDD - conftest.py:212 - SCENARIO STARTED: Remove item from cart and verify cart is updated
+2026-01-25 20:28:42 - [INFO] - SAUCEDEMO_BDD - conftest.py:213 - Feature: Cart Item Removal
+2026-01-25 20:28:42 - [INFO] - SAUCEDEMO_BDD - conftest.py:214 - ================================================================================

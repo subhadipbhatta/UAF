@@ -1,0 +1,50 @@
+[
+  {
+    "pageName": "LoginPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "username_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='username']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+      },
+      {
+        "elementName": "password_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='password']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+      },
+      {
+        "elementName": "login_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='login-button']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "error_message",
+        "elementType": "Div",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "[data-test='error']",
+        "elementActionMethods": "getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "login_logo",
+        "elementType": "Div",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": ".login_logo",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      }
+    ]
+  }
+]

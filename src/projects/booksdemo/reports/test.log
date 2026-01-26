@@ -1,0 +1,123 @@
+2026-01-25 19:24:20 - [INFO] - BOOKSTORE_BDD - conftest.py:146 - ================================================================================
+2026-01-25 19:24:20 - [INFO] - BOOKSTORE_BDD - conftest.py:147 - SCENARIO STARTED: Search for JavaScript books and verify filtered results
+2026-01-25 19:24:20 - [INFO] - BOOKSTORE_BDD - conftest.py:148 - Feature: DemoQA BookStore Search and Navigation
+2026-01-25 19:24:20 - [INFO] - BOOKSTORE_BDD - conftest.py:149 - ================================================================================
+2026-01-25 19:24:20 - [INFO] - BOOKSTORE_BDD - conftest.py:27 - ================================================================================
+2026-01-25 19:24:20 - [INFO] - BOOKSTORE_BDD - conftest.py:28 - BOOKSTORE BDD TEST SESSION STARTED
+2026-01-25 19:24:20 - [INFO] - BOOKSTORE_BDD - conftest.py:29 - ================================================================================
+2026-01-25 19:24:20 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:37 - Verifying application is running
+2026-01-25 19:24:21 - [INFO] - BOOKSTORE_BDD - conftest.py:39 - Loading configuration properties
+2026-01-25 19:24:21 - [INFO] - BOOKSTORE_BDD - conftest.py:41 - Configuration loaded successfully
+2026-01-25 19:24:21 - [INFO] - BOOKSTORE_BDD - conftest.py:48 - Initializing Playwright browser via PlaywrightManager
+2026-01-25 19:24:21 - [INFO] - BOOKSTORE_BDD - conftest.py:89 - Playwright browser initialized
+2026-01-25 19:24:21 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:46 - Navigating to: https://demoqa.com/books
+2026-01-25 19:24:58 - [ERROR] - BOOKSTORE_BDD - conftest.py:135 - ================================================================================
+2026-01-25 19:24:58 - [ERROR] - BOOKSTORE_BDD - conftest.py:136 - STEP FAILED: Given the user is on the BookStore page
+2026-01-25 19:24:58 - [ERROR] - BOOKSTORE_BDD - conftest.py:137 - Feature: DemoQA BookStore Search and Navigation
+2026-01-25 19:24:58 - [ERROR] - BOOKSTORE_BDD - conftest.py:138 - Scenario: Search for JavaScript books and verify filtered results
+2026-01-25 19:24:58 - [ERROR] - BOOKSTORE_BDD - conftest.py:139 - Error: Timeout 30000ms exceeded.
+2026-01-25 19:24:58 - [ERROR] - BOOKSTORE_BDD - conftest.py:140 - ================================================================================
+2026-01-25 19:24:58 - [INFO] - BOOKSTORE_BDD - conftest.py:155 - ================================================================================
+2026-01-25 19:24:58 - [INFO] - BOOKSTORE_BDD - conftest.py:156 - SCENARIO COMPLETED: Search for JavaScript books and verify filtered results
+2026-01-25 19:24:58 - [INFO] - BOOKSTORE_BDD - conftest.py:157 - ================================================================================
+2026-01-25 19:24:58 - [INFO] - BOOKSTORE_BDD - conftest.py:93 - Closing Playwright browser
+2026-01-25 19:24:58 - [INFO] - BOOKSTORE_BDD - conftest.py:31 - ================================================================================
+2026-01-25 19:24:58 - [INFO] - BOOKSTORE_BDD - conftest.py:32 - BOOKSTORE BDD TEST SESSION COMPLETED
+2026-01-25 19:24:58 - [INFO] - BOOKSTORE_BDD - conftest.py:33 - ================================================================================
+2026-01-25 19:25:13 - [INFO] - BOOKSTORE_BDD - conftest.py:146 - ================================================================================
+2026-01-25 19:25:13 - [INFO] - BOOKSTORE_BDD - conftest.py:147 - SCENARIO STARTED: Search for JavaScript books and verify filtered results
+2026-01-25 19:25:13 - [INFO] - BOOKSTORE_BDD - conftest.py:148 - Feature: DemoQA BookStore Search and Navigation
+2026-01-25 19:25:13 - [INFO] - BOOKSTORE_BDD - conftest.py:149 - ================================================================================
+2026-01-25 19:25:13 - [INFO] - BOOKSTORE_BDD - conftest.py:27 - ================================================================================
+2026-01-25 19:25:13 - [INFO] - BOOKSTORE_BDD - conftest.py:28 - BOOKSTORE BDD TEST SESSION STARTED
+2026-01-25 19:25:13 - [INFO] - BOOKSTORE_BDD - conftest.py:29 - ================================================================================
+2026-01-25 19:25:13 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:37 - Verifying application is running
+2026-01-25 19:25:13 - [INFO] - BOOKSTORE_BDD - conftest.py:39 - Loading configuration properties
+2026-01-25 19:25:13 - [INFO] - BOOKSTORE_BDD - conftest.py:41 - Configuration loaded successfully
+2026-01-25 19:25:13 - [INFO] - BOOKSTORE_BDD - conftest.py:48 - Initializing Playwright browser via PlaywrightManager
+2026-01-25 19:25:14 - [INFO] - BOOKSTORE_BDD - conftest.py:89 - Playwright browser initialized
+2026-01-25 19:25:14 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:46 - Navigating to: https://demoqa.com/books
+2026-01-25 19:25:18 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:54 - BookStore page loaded successfully
+2026-01-25 19:25:18 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:64 - Verifying all books are displayed
+2026-01-25 19:25:48 - [ERROR] - BOOKSTORE_BDD - conftest.py:135 - ================================================================================
+2026-01-25 19:25:48 - [ERROR] - BOOKSTORE_BDD - conftest.py:136 - STEP FAILED: Then the user should see all books displayed in the table
+2026-01-25 19:25:48 - [ERROR] - BOOKSTORE_BDD - conftest.py:137 - Feature: DemoQA BookStore Search and Navigation
+2026-01-25 19:25:48 - [ERROR] - BOOKSTORE_BDD - conftest.py:138 - Scenario: Search for JavaScript books and verify filtered results
+2026-01-25 19:25:48 - [ERROR] - BOOKSTORE_BDD - conftest.py:139 - Error: Timeout 30000ms exceeded.
+=========================== logs ===========================
+"load" event fired
+============================================================
+2026-01-25 19:25:48 - [ERROR] - BOOKSTORE_BDD - conftest.py:140 - ================================================================================
+2026-01-25 19:25:48 - [INFO] - BOOKSTORE_BDD - conftest.py:155 - ================================================================================
+2026-01-25 19:25:48 - [INFO] - BOOKSTORE_BDD - conftest.py:156 - SCENARIO COMPLETED: Search for JavaScript books and verify filtered results
+2026-01-25 19:25:48 - [INFO] - BOOKSTORE_BDD - conftest.py:157 - ================================================================================
+2026-01-25 19:25:48 - [INFO] - BOOKSTORE_BDD - conftest.py:93 - Closing Playwright browser
+2026-01-25 19:25:48 - [INFO] - BOOKSTORE_BDD - conftest.py:31 - ================================================================================
+2026-01-25 19:25:48 - [INFO] - BOOKSTORE_BDD - conftest.py:32 - BOOKSTORE BDD TEST SESSION COMPLETED
+2026-01-25 19:25:48 - [INFO] - BOOKSTORE_BDD - conftest.py:33 - ================================================================================
+2026-01-25 19:26:07 - [INFO] - BOOKSTORE_BDD - conftest.py:146 - ================================================================================
+2026-01-25 19:26:07 - [INFO] - BOOKSTORE_BDD - conftest.py:147 - SCENARIO STARTED: Search for JavaScript books and verify filtered results
+2026-01-25 19:26:07 - [INFO] - BOOKSTORE_BDD - conftest.py:148 - Feature: DemoQA BookStore Search and Navigation
+2026-01-25 19:26:07 - [INFO] - BOOKSTORE_BDD - conftest.py:149 - ================================================================================
+2026-01-25 19:26:07 - [INFO] - BOOKSTORE_BDD - conftest.py:27 - ================================================================================
+2026-01-25 19:26:07 - [INFO] - BOOKSTORE_BDD - conftest.py:28 - BOOKSTORE BDD TEST SESSION STARTED
+2026-01-25 19:26:07 - [INFO] - BOOKSTORE_BDD - conftest.py:29 - ================================================================================
+2026-01-25 19:26:07 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:37 - Verifying application is running
+2026-01-25 19:26:08 - [INFO] - BOOKSTORE_BDD - conftest.py:39 - Loading configuration properties
+2026-01-25 19:26:08 - [INFO] - BOOKSTORE_BDD - conftest.py:41 - Configuration loaded successfully
+2026-01-25 19:26:08 - [INFO] - BOOKSTORE_BDD - conftest.py:48 - Initializing Playwright browser via PlaywrightManager
+2026-01-25 19:26:08 - [INFO] - BOOKSTORE_BDD - conftest.py:89 - Playwright browser initialized
+2026-01-25 19:26:08 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:46 - Navigating to: https://demoqa.com/books
+2026-01-25 19:26:12 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:54 - BookStore page loaded successfully
+2026-01-25 19:26:12 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:64 - Verifying all books are displayed
+2026-01-25 19:26:14 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:77 - Found 8 books in the table
+2026-01-25 19:26:14 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:90 - Searching for: JavaScript
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:118 - Verifying results contain: JavaScript
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:124 - Found 4 filtered results
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:140 - Verifying 4 JavaScript books are displayed
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:147 - Found 4 JavaScript books
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:102 - Clearing search box
+2026-01-25 19:26:16 - [ERROR] - BOOKSTORE_BDD - conftest.py:135 - ================================================================================
+2026-01-25 19:26:16 - [ERROR] - BOOKSTORE_BDD - conftest.py:136 - STEP FAILED: When the user clears the search box
+2026-01-25 19:26:16 - [ERROR] - BOOKSTORE_BDD - conftest.py:137 - Feature: DemoQA BookStore Search and Navigation
+2026-01-25 19:26:16 - [ERROR] - BOOKSTORE_BDD - conftest.py:138 - Scenario: Search for JavaScript books and verify filtered results
+2026-01-25 19:26:16 - [ERROR] - BOOKSTORE_BDD - conftest.py:139 - Error: 'BookStorePage' object has no attribute 'clear_text_tb_search_box'
+2026-01-25 19:26:16 - [ERROR] - BOOKSTORE_BDD - conftest.py:140 - ================================================================================
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - conftest.py:155 - ================================================================================
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - conftest.py:156 - SCENARIO COMPLETED: Search for JavaScript books and verify filtered results
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - conftest.py:157 - ================================================================================
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - conftest.py:93 - Closing Playwright browser
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - conftest.py:31 - ================================================================================
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - conftest.py:32 - BOOKSTORE BDD TEST SESSION COMPLETED
+2026-01-25 19:26:16 - [INFO] - BOOKSTORE_BDD - conftest.py:33 - ================================================================================
+2026-01-25 19:26:39 - [INFO] - BOOKSTORE_BDD - conftest.py:146 - ================================================================================
+2026-01-25 19:26:39 - [INFO] - BOOKSTORE_BDD - conftest.py:147 - SCENARIO STARTED: Search for JavaScript books and verify filtered results
+2026-01-25 19:26:39 - [INFO] - BOOKSTORE_BDD - conftest.py:148 - Feature: DemoQA BookStore Search and Navigation
+2026-01-25 19:26:39 - [INFO] - BOOKSTORE_BDD - conftest.py:149 - ================================================================================
+2026-01-25 19:26:39 - [INFO] - BOOKSTORE_BDD - conftest.py:27 - ================================================================================
+2026-01-25 19:26:39 - [INFO] - BOOKSTORE_BDD - conftest.py:28 - BOOKSTORE BDD TEST SESSION STARTED
+2026-01-25 19:26:39 - [INFO] - BOOKSTORE_BDD - conftest.py:29 - ================================================================================
+2026-01-25 19:26:39 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:37 - Verifying application is running
+2026-01-25 19:26:40 - [INFO] - BOOKSTORE_BDD - conftest.py:39 - Loading configuration properties
+2026-01-25 19:26:40 - [INFO] - BOOKSTORE_BDD - conftest.py:41 - Configuration loaded successfully
+2026-01-25 19:26:40 - [INFO] - BOOKSTORE_BDD - conftest.py:48 - Initializing Playwright browser via PlaywrightManager
+2026-01-25 19:26:40 - [INFO] - BOOKSTORE_BDD - conftest.py:89 - Playwright browser initialized
+2026-01-25 19:26:40 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:46 - Navigating to: https://demoqa.com/books
+2026-01-25 19:26:44 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:54 - BookStore page loaded successfully
+2026-01-25 19:26:44 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:64 - Verifying all books are displayed
+2026-01-25 19:26:46 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:77 - Found 8 books in the table
+2026-01-25 19:26:46 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:90 - Searching for: JavaScript
+2026-01-25 19:26:48 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:118 - Verifying results contain: JavaScript
+2026-01-25 19:26:48 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:124 - Found 4 filtered results
+2026-01-25 19:26:48 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:140 - Verifying 4 JavaScript books are displayed
+2026-01-25 19:26:48 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:147 - Found 4 JavaScript books
+2026-01-25 19:26:48 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:102 - Clearing search box
+2026-01-25 19:26:49 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:155 - Verifying all 8 books are displayed again
+2026-01-25 19:26:51 - [INFO] - BOOKSTORE_BDD - test_bookstore_steps.py:165 - Found 8 books after clearing search
+2026-01-25 19:26:51 - [INFO] - BOOKSTORE_BDD - conftest.py:155 - ================================================================================
+2026-01-25 19:26:51 - [INFO] - BOOKSTORE_BDD - conftest.py:156 - SCENARIO COMPLETED: Search for JavaScript books and verify filtered results
+2026-01-25 19:26:51 - [INFO] - BOOKSTORE_BDD - conftest.py:157 - ================================================================================
+2026-01-25 19:26:51 - [INFO] - BOOKSTORE_BDD - conftest.py:93 - Closing Playwright browser
+2026-01-25 19:26:52 - [INFO] - BOOKSTORE_BDD - conftest.py:31 - ================================================================================
+2026-01-25 19:26:52 - [INFO] - BOOKSTORE_BDD - conftest.py:32 - BOOKSTORE BDD TEST SESSION COMPLETED
+2026-01-25 19:26:52 - [INFO] - BOOKSTORE_BDD - conftest.py:33 - ================================================================================
