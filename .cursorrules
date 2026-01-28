@@ -1,0 +1,41 @@
+# Cursor Rules
+
+This repository uses shared instructions for both GitHub Copilot and Cursor IDE.
+
+**Primary Instructions Location:**
+See `.github/copilot-instructions.md` for complete instructions.
+
+**For Cursor IDE:**
+Cursor automatically reads `.github/copilot-instructions.md`. If you need Cursor-specific rules, they can be added below.
+
+**For GitHub Copilot:**
+Copilot automatically reads `.github/copilot-instructions.md` when working in this repository.
+
+---
+
+## Quick Reference
+
+The instructions are modularized for better maintainability:
+
+**Main Entry Point:**
+- `.github/copilot-instructions.md` - Index and quick start guide
+
+**Modular Instruction Files** (located in `.github/instructions/`):
+- `01-overview.md` - Overview, role, and user inputs
+- `02-workflow.md` - Workflow pipeline and context management
+- `03-project-setup.md` - Project creation and configuration
+- `04-e2e-browsing.md` - E2E browsing steps and OTP handling
+- `05-page-json.md` - Page JSON creation and validation
+- `06-page-objects.md` - Page object update rules
+- `07-bdd-generation.md` - Feature files and step definitions
+- `08-examples.md` - Complete workflow examples
+- `09-reference.md` - Framework rules and quick reference
+
+**Topics Covered:**
+- Playwright MCP Server Test Generation
+- BDD Test Automation using pytest-bdd
+- Page Object Model (POM) design patterns
+- E2E test scenario design
+- Framework-compliant code generation
+
+Refer to `.github/copilot-instructions.md` for the module index and navigation guide.
