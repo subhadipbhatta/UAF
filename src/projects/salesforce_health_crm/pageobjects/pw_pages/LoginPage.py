@@ -17,6 +17,8 @@ class LoginPage(BasePagePlaywright):
 
     def get_value_tb_username_field(self):
         # This is the function to perform getValue on web element tb_username_field
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.tb_username_field, timeout=30000)
         return self.do.get_value(self.tb_username_field)
 
     def clear_value_tb_username_field(self):
@@ -26,6 +28,8 @@ class LoginPage(BasePagePlaywright):
 
     def get_attribute_tb_username_field(self, attribute):
         # This is the function to perform getAttribute on web element tb_username_field
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.tb_username_field, timeout=30000)
         return self.do.get_attribute(self.tb_username_field, attribute)
 
     def input_text_tb_password_field(self, text):
@@ -35,6 +39,8 @@ class LoginPage(BasePagePlaywright):
 
     def get_value_tb_password_field(self):
         # This is the function to perform getValue on web element tb_password_field
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.tb_password_field, timeout=30000)
         return self.do.get_value(self.tb_password_field)
 
     def clear_value_tb_password_field(self):
@@ -44,6 +50,8 @@ class LoginPage(BasePagePlaywright):
 
     def get_attribute_tb_password_field(self, attribute):
         # This is the function to perform getAttribute on web element tb_password_field
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.tb_password_field, timeout=30000)
         return self.do.get_attribute(self.tb_password_field, attribute)
 
     def click_btn_login_button(self):
@@ -53,56 +61,63 @@ class LoginPage(BasePagePlaywright):
 
     def get_text_btn_login_button(self):
         # This is the function to perform getText on web element btn_login_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_login_button, timeout=30000)
         return self.do.get_text(self.btn_login_button)
 
     def get_attribute_btn_login_button(self, attribute):
         # This is the function to perform getAttribute on web element btn_login_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_login_button, timeout=30000)
         return self.do.get_attribute(self.btn_login_button, attribute)
 
     def select_option_chk_remember_me_checkbox(self):
         # This is the function to perform check on web element chk_remember_me_checkbox
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.chk_remember_me_checkbox, timeout=30000)
         self.do.select_option(self.chk_remember_me_checkbox)
         return self
 
-    def deselect_option_chk_remember_me_checkbox(self):
-        # This is the function to perform unCheck on web element chk_remember_me_checkbox
-        self.do.deselect_option(self.chk_remember_me_checkbox)
-        return self
-
-    def is_option_selected_chk_remember_me_checkbox(self):
-        # This is the function to perform isChecked on web element chk_remember_me_checkbox
-        return self.do.is_option_selected(self.chk_remember_me_checkbox)
-
-    def get_attribute_chk_remember_me_checkbox(self, attribute):
-        # This is the function to perform getAttribute on web element chk_remember_me_checkbox
-        return self.do.get_attribute(self.chk_remember_me_checkbox, attribute)
-
     def is_present_tb_username_field(self):
         # This is the function to perform verifyIsElementPresent on web element tb_username_field
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.tb_username_field, timeout=30000)
         return self.verify.is_present(self.tb_username_field)
 
     def is_value_tb_username_field(self, value):
         # This is the function to perform verifyElementValue on web element tb_username_field
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.tb_username_field, timeout=30000)
         return self.verify.is_value(self.tb_username_field, value)
 
     def is_present_tb_password_field(self):
         # This is the function to perform verifyIsElementPresent on web element tb_password_field
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.tb_password_field, timeout=30000)
         return self.verify.is_present(self.tb_password_field)
 
     def is_value_tb_password_field(self, value):
         # This is the function to perform verifyElementValue on web element tb_password_field
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.tb_password_field, timeout=30000)
         return self.verify.is_value(self.tb_password_field, value)
 
     def is_present_btn_login_button(self):
         # This is the function to perform verifyIsElementPresent on web element btn_login_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_login_button, timeout=30000)
         return self.verify.is_present(self.btn_login_button)
 
     def is_text_btn_login_button(self, text):
         # This is the function to perform verifyElementText on web element btn_login_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_login_button, timeout=30000)
         return self.verify.is_text(self.btn_login_button, text)
 
     def is_present_chk_remember_me_checkbox(self):
         # This is the function to perform verifyIsElementPresent on web element chk_remember_me_checkbox
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.chk_remember_me_checkbox, timeout=30000)
         return self.verify.is_present(self.chk_remember_me_checkbox)
 
 

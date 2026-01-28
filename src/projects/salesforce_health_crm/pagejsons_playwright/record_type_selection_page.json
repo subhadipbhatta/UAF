@@ -1,0 +1,75 @@
+[
+  {
+    "pageName": "RecordTypeSelectionPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "household_radio",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "radio[name='Household Represents a Household']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "business_radio",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "radio[name='Business Represents a business or an organization']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "person_account_radio",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "radio[name='Person Account']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "next_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Next']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "cancel_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Cancel']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      }
+    ]
+  }
+]

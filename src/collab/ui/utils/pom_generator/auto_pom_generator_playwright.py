@@ -431,8 +431,15 @@ class POMGeneratorPlaywright:
                     method_content += constant.COMM_STR.substitute(action=action_method, element_name=element_name)
                     
                     # Add wait action if specified
+                    # Skip explicit wait for actions that have built-in auto-waiting (click, fill, etc.)
+                    # to avoid double-scrolling and improve performance
+                    actions_with_auto_wait = ['click', 'double_click', 'input_text', 'clear_value', 
+                                             'drop_down_select_item_by_text', 'check', 'uncheck']
+                    
                     wait_action = pom_obj.get_wait_action_of_locator(locator)
-                    if wait_action and wait_action.get(constant.WAIT_ACTION_TYPE) != constant.WAIT_ACTION_NONE:
+                    if (wait_action and 
+                        wait_action.get(constant.WAIT_ACTION_TYPE) != constant.WAIT_ACTION_NONE and
+                        method_name not in actions_with_auto_wait):
                         wait_type = wait_action.get(constant.WAIT_ACTION_TYPE, constant.WAIT_ACTION_VISIBLE)
                         wait_timeout = wait_action.get(constant.WAIT_ACTION_TIMEOUT, constant.DEFAULT_WAIT_TIMEOUT)
                         wait_state = wait_action.get(constant.WAIT_ACTION_STATE, constant.WAIT_STATE_VISIBLE)
@@ -550,7 +557,8 @@ class POMGeneratorPlaywright:
                                                                                      parameters=parameters + dynamic_param) + constant.SINGLE_NEW_LINE
                     method_content += constant.COMM_STR.substitute(action=verification_method, element_name=element_name)
                     
-                    # Add wait action if specified (for verification methods, wait is often useful)
+                    # Add wait action if specified
+                    # Note: Verification methods need explicit waits to ensure elements are present before checking
                     wait_action = pom_obj.get_wait_action_of_locator(locator)
                     if wait_action and wait_action.get(constant.WAIT_ACTION_TYPE) != constant.WAIT_ACTION_NONE:
                         wait_type = wait_action.get(constant.WAIT_ACTION_TYPE, constant.WAIT_ACTION_VISIBLE)

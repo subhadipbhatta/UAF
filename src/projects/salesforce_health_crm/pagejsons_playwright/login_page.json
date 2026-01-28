@@ -11,7 +11,12 @@
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "textbox[name='Username']",
         "elementActionMethods": "setText,getValue,clearText,getAttribute",
-        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
       },
       {
         "elementName": "password_field",
@@ -19,7 +24,12 @@
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "textbox[name='Password']",
         "elementActionMethods": "setText,getValue,clearText,getAttribute",
-        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
       },
       {
         "elementName": "login_button",
@@ -27,15 +37,25 @@
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "button[name='Log In']",
         "elementActionMethods": "click,getText,getAttribute",
-        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
       },
       {
         "elementName": "remember_me_checkbox",
         "elementType": "CheckBox",
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "checkbox[name='Remember me']",
-        "elementActionMethods": "check,unCheck,isChecked,getAttribute",
-        "elementVerificationMethods": "verifyIsElementPresent"
+        "elementActionMethods": "check",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
       }
     ]
   }

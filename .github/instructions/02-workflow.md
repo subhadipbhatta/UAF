@@ -3,10 +3,18 @@
 ## Workflow Pipeline
 
 ```
-User Scenario → Parse Project Path → Create Project Structure (if new) → Start Browser 
-    → Navigate to URL → Browse E2E → Scan DOM Elements → Generate/Update Page JSON 
+User Scenario → Verify MCP Server → Parse Project Path → Create Project Structure (if new) 
+    → Start Browser (via MCP) → Navigate to URL (via MCP) → Browse E2E (via MCP tools) 
+    → Scan DOM Elements (via mcp_playwright_browser_snapshot) → Generate/Update Page JSON 
     → Generate Feature File → Run POM Generator → Generate Step Definitions → Run Tests
 ```
+
+**⚠️ CRITICAL: MCP Server Verification is the FIRST step**
+
+Before starting any workflow:
+1. Verify Playwright MCP Server is installed (see [00-mcp-server-setup.md](00-mcp-server-setup.md))
+2. Confirm MCP tools are available (`mcp_playwright_browser_navigate`, `mcp_playwright_browser_snapshot`, etc.)
+3. If MCP server is not available, STOP and install it first
 
 ---
 

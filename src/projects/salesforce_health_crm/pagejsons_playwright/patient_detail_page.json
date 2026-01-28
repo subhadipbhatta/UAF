@@ -6,81 +6,38 @@
     "childClassNames": "NA",
     "locators": [
       {
-        "elementName": "patient_card_heading",
+        "elementName": "account_name_heading",
         "elementType": "Label",
-        "locatorIdentifierType": "text",
-        "locatorIdentifierValue": "Patient Card",
-        "elementActionMethods": "getText",
-        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
-      },
-      {
-        "elementName": "patient_name_label",
-        "elementType": "Label",
-        "locatorIdentifierType": "text",
-        "locatorIdentifierValue": "John Doe",
-        "elementActionMethods": "getText",
-        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
-      },
-      {
-        "elementName": "phone_label",
-        "elementType": "Label",
-        "locatorIdentifierType": "text",
-        "locatorIdentifierValue": "Phone",
-        "elementActionMethods": "getText",
-        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
-      },
-      {
-        "elementName": "email_link",
-        "elementType": "Link",
         "locatorIdentifierType": "role",
-        "locatorIdentifierValue": "link[name='john.doe@example.com']",
-        "elementActionMethods": "click,getText",
-        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
-      },
-      {
-        "elementName": "account_name_label",
-        "elementType": "Label",
-        "locatorIdentifierType": "text",
-        "locatorIdentifierValue": "Account Name",
+        "locatorIdentifierValue": "heading[name='Account John Doe'][level='1']",
         "elementActionMethods": "getText",
-        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
-      },
-      {
-        "elementName": "more_tabs_button",
-        "elementType": "Button",
-        "locatorIdentifierType": "role",
-        "locatorIdentifierValue": "button[name='More Tabs']",
-        "elementActionMethods": "click,getText,getAttribute",
         "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
-        "locatorChain": "first",
         "waitAction": {
           "type": "wait_for_visible",
-          "timeout": 10000,
+          "timeout": 30000,
           "state": "visible"
         }
       },
       {
-        "elementName": "care_plan_menu_item",
+        "elementName": "show_more_actions_button",
         "elementType": "Button",
         "locatorIdentifierType": "role",
-        "locatorIdentifierValue": "menuitem[name='Care Plan']",
-        "elementActionMethods": "click,getText",
-        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
-        "locatorChain": "first",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 20000,
-          "state": "visible"
-        }
-      },
-      {
-        "elementName": "patient_card_text",
-        "elementType": "Label",
-        "locatorIdentifierType": "text",
-        "locatorIdentifierValue": "Patient Card",
-        "elementActionMethods": "getText",
+        "locatorIdentifierValue": "button[name='Show more actions']",
+        "elementActionMethods": "click,getAttribute",
         "elementVerificationMethods": "verifyIsElementPresent",
-        "locatorChain": "first",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "related_tab",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "tab[name='Related']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
         "waitAction": {
           "type": "wait_for_visible",
           "timeout": 30000,
@@ -92,8 +49,13 @@
         "elementType": "Button",
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "tab[name='Details']",
-        "elementActionMethods": "click,getText,getAttribute",
-        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
       }
     ]
   }

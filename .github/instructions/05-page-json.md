@@ -84,13 +84,69 @@ element_with_wait = create_element(
 
 ## Creating Page JSON Files
 
+**⚠️ CRITICAL: MCP Server Required**
+
+**Before creating any Page JSON files, you MUST:**
+1. Have Playwright MCP Server installed and verified (see [00-mcp-server-setup.md](00-mcp-server-setup.md))
+2. Navigate to the page using `mcp_playwright_browser_navigate()`
+3. Take a snapshot using `mcp_playwright_browser_snapshot()` to capture element details
+4. Extract element information ONLY from the snapshot output
+
+**❌ NEVER create Page JSON files without:**
+- Actually visiting the page via MCP server
+- Taking a snapshot via `mcp_playwright_browser_snapshot()`
+- Verifying elements exist in the snapshot
+
 **Location**: `<PROJECT_PATH>/pagejsons_playwright/`
 
 ### Critical Rules:
 1. **ONLY create JSONs for pages you actually navigated to** - Do NOT create JSONs for pages you didn't visit
-2. **Get element references from snapshots** - Every element in JSON must come from an actual `mcp_playwright_browser_snapshot()` output
+2. **Get element references from snapshots** - Every element in JSON must come from an actual `mcp_playwright_browser_snapshot()` output (MCP tool - REQUIRED)
 3. **Element names from snapshot text** - Use the element's visible text or data attributes to create snake_case names
 4. **Selectors from accessibility snapshot** - Element selectors (`data-test`, `id`, `css_selector`) are shown in the snapshot
+5. **Use stable Salesforce locators** - Prefer `role` locators with `name` attribute (see [Salesforce Locator Strategies](12-salesforce-locator-strategies.md))
+6. **Always add waitAction** - Never rely on `networkidle`; use element-based waits configured in JSON
+7. **Add locatorChain for multiple matches** - Use `"locatorChain": "first"` when multiple elements match (common in Salesforce)
+
+### ⚠️ CRITICAL: Element-Based Waits for Salesforce
+
+**Salesforce Lightning applications have continuous background network activity (long polling, real-time updates).** Using `networkidle` waits will cause timeouts.
+
+**✅ ALWAYS configure `waitAction` in page JSON:**
+```json
+{
+  "elementName": "page_heading",
+  "waitAction": {
+    "type": "wait_for_visible",
+    "timeout": 30000,
+    "state": "visible"
+  }
+}
+```
+
+**❌ NEVER use in step definitions:**
+```python
+page.wait_for_load_state('networkidle', timeout=30000)  # Will timeout in Salesforce
+```
+
+**✅ ALWAYS use page object methods (wait handled automatically):**
+```python
+accounts_list_page.is_present_lb_accounts_heading()  # Includes waitAction from JSON
+```
+
+### Stable Salesforce Locator Quick Guide
+
+**Priority Order:**
+1. **Role-based**: `"role|button[name='New']"` - Most stable, preferred
+2. **CSS with has-text**: `"css_selector|span:has-text('Accounts')"` - For headings
+3. **Text locators**: `"text|Patient Card"` - For simple text
+4. **Data attributes**: `"data-testid|..."` or `"css_selector|[data-test='...']"` - When available
+
+**Always add:**
+- `waitAction` - Never use `networkidle`
+- `locatorChain: "first"` - When multiple elements match
+
+**See [Salesforce Locator Strategies](12-salesforce-locator-strategies.md) for complete detailed guidance.**
 
 ### Required JSON Format (Framework Standard)
 
@@ -463,6 +519,46 @@ Always use `isDynamic: true` and `dynamicParameter` when:
   "dynamicParameter": "patient_name"
 }
 ```
+
+## Salesforce-Specific Locator Guidelines
+
+### Preferred Locator Types for Salesforce
+
+**Priority Order:**
+1. **Role-based** (`role|button[name='New']`) - Most stable, preferred for buttons, links, form fields
+2. **CSS with has-text** (`css_selector|span:has-text('Accounts')`) - For headings and labels
+3. **Text locators** (`text|Patient Card`) - For simple text content
+4. **Data attributes** (`data-testid|...` or `css_selector|[data-test='...']`) - When available
+
+**Avoid:**
+- CSS classes (e.g., `.slds-button`) - Salesforce changes classes frequently
+- XPath with positions (e.g., `//button[1]`) - Fragile, breaks when DOM order changes
+- Complex CSS selectors - Too fragile for Salesforce's dynamic DOM
+
+**See [Salesforce Locator Strategies](12-salesforce-locator-strategies.md) for detailed guidance.**
+
+### Element-Based Wait Strategy
+
+**⚠️ CRITICAL: Never use `networkidle` waits in Salesforce**
+
+Salesforce Lightning has continuous background network activity. Always use element-based waits:
+
+```json
+{
+  "elementName": "page_heading",
+  "waitAction": {
+    "type": "wait_for_visible",
+    "timeout": 30000,
+    "state": "visible"
+  }
+}
+```
+
+**Common wait patterns:**
+- After navigation → Wait for page heading or key button
+- After search → Wait for search results link
+- After click → Wait for dialog heading or next page element
+- After form submit → Wait for loading spinner to disappear (`wait_for_hidden`)
 
 ### Element Type to Action Methods Mapping
 

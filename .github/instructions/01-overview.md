@@ -4,15 +4,43 @@
 
 This document provides instructions for using the Playwright MCP Server to generate complete BDD test automation artifacts from user scenarios through E2E browsing.
 
+## ⚠️ CRITICAL: Playwright MCP Server is MANDATORY
+
+**Before starting any test generation, you MUST install and configure the Playwright MCP Server.** See **[00-mcp-server-setup.md](00-mcp-server-setup.md)** for complete installation and verification instructions.
+
+**The Playwright MCP Server MUST be installed, configured, and verified before proceeding with E2E browsing.**
+
 ## ⚠️ CRITICAL: Mandatory E2E Browsing with No Shortcuts
 
 **All Page JSON files MUST be generated from actual E2E browsing using the Playwright MCP Server.** There are NO shortcuts, assumptions, or pre-generated templates. Every page visited, every element captured, and every JSON file created must be based on real browser interaction and DOM scanning using:
 
-- `mcp_playwright_browser_navigate()` - Navigate to pages
-- `mcp_playwright_browser_fill_form()` - Enter data
-- `mcp_playwright_browser_click()` - Click elements
-- `mcp_playwright_browser_snapshot()` - Capture page structure and elements
-- `mcp_playwright_browser_wait_for()` - Wait for page loads
+- `mcp_playwright_browser_navigate()` - Navigate to pages (MCP tool - REQUIRED)
+- `mcp_playwright_browser_fill_form()` - Enter data (MCP tool - REQUIRED)
+- `mcp_playwright_browser_click()` - Click elements (MCP tool - REQUIRED)
+- `mcp_playwright_browser_snapshot()` - Capture page structure and elements (MCP tool - REQUIRED)
+- **⚠️ NEVER use `networkidle` waits** - Use element-based waits configured in JSON (see [Salesforce Locator Strategies](instructions/12-salesforce-locator-strategies.md))
+
+**❌ NEVER create Page JSON files without:**
+- Verifying MCP server is installed and available
+- Actually navigating to pages using MCP tools
+- Taking snapshots using `mcp_playwright_browser_snapshot()`
+- Interacting with elements using MCP tools
+
+**✅ ALWAYS:**
+- Verify MCP server availability before starting
+- Use ONLY MCP server tools for browsing
+- Take snapshots on every page before creating JSON
+- Extract element details from snapshot output only
+
+## ⚠️ CRITICAL: Element-Based Waits for Salesforce
+
+**For Salesforce Lightning applications:**
+- **NEVER use** `page.wait_for_load_state('networkidle')` - Salesforce has continuous background network activity
+- **ALWAYS use** element-based waits configured in page JSON with `waitAction`
+- **ALWAYS use** stable locators: prefer `role` locators with `name` attribute
+- **ALWAYS add** `locatorChain: "first"` when multiple elements match
+
+See [Salesforce Locator Strategies](instructions/12-salesforce-locator-strategies.md) for complete guidance.
 
 ---
 

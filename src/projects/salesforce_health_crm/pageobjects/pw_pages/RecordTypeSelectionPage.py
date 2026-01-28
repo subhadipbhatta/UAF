@@ -1,0 +1,109 @@
+from collab.ui.base.base_page_playwright import BasePagePlaywright
+
+
+class RecordTypeSelectionPage(BasePagePlaywright):
+    btn_household_radio = "role|radio[name='Household Represents a Household']"
+    btn_business_radio = "role|radio[name='Business Represents a business or an organization']"
+    btn_person_account_radio = "role|radio[name='Person Account']"
+    btn_next_button = "role|button[name='Next']"
+    btn_cancel_button = "role|button[name='Cancel']"
+
+    def __init__(self, page):
+        super(RecordTypeSelectionPage, self).__init__(page)
+
+    def click_btn_household_radio(self):
+        # This is the function to perform click on web element btn_household_radio
+        self.do.click(self.btn_household_radio)
+        return self
+
+    def click_btn_business_radio(self):
+        # This is the function to perform click on web element btn_business_radio
+        self.do.click(self.btn_business_radio)
+        return self
+
+    def click_btn_person_account_radio(self):
+        # This is the function to perform click on web element btn_person_account_radio
+        self.do.click(self.btn_person_account_radio)
+        return self
+
+    def click_btn_next_button(self):
+        # This is the function to perform click on web element btn_next_button
+        self.do.click(self.btn_next_button)
+        return self
+
+    def get_text_btn_next_button(self):
+        # This is the function to perform getText on web element btn_next_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_next_button, timeout=30000)
+        return self.do.get_text(self.btn_next_button)
+
+    def get_attribute_btn_next_button(self, attribute):
+        # This is the function to perform getAttribute on web element btn_next_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_next_button, timeout=30000)
+        return self.do.get_attribute(self.btn_next_button, attribute)
+
+    def click_btn_cancel_button(self):
+        # This is the function to perform click on web element btn_cancel_button
+        self.do.click(self.btn_cancel_button)
+        return self
+
+    def get_text_btn_cancel_button(self):
+        # This is the function to perform getText on web element btn_cancel_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_cancel_button, timeout=30000)
+        return self.do.get_text(self.btn_cancel_button)
+
+    def get_attribute_btn_cancel_button(self, attribute):
+        # This is the function to perform getAttribute on web element btn_cancel_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_cancel_button, timeout=30000)
+        return self.do.get_attribute(self.btn_cancel_button, attribute)
+
+    def is_present_btn_household_radio(self):
+        # This is the function to perform verifyIsElementPresent on web element btn_household_radio
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_household_radio, timeout=30000)
+        return self.verify.is_present(self.btn_household_radio)
+
+    def is_present_btn_business_radio(self):
+        # This is the function to perform verifyIsElementPresent on web element btn_business_radio
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_business_radio, timeout=30000)
+        return self.verify.is_present(self.btn_business_radio)
+
+    def is_present_btn_person_account_radio(self):
+        # This is the function to perform verifyIsElementPresent on web element btn_person_account_radio
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_person_account_radio, timeout=30000)
+        return self.verify.is_present(self.btn_person_account_radio)
+
+    def is_present_btn_next_button(self):
+        # This is the function to perform verifyIsElementPresent on web element btn_next_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_next_button, timeout=30000)
+        return self.verify.is_present(self.btn_next_button)
+
+    def is_text_btn_next_button(self, text):
+        # This is the function to perform verifyElementText on web element btn_next_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_next_button, timeout=30000)
+        return self.verify.is_text(self.btn_next_button, text)
+
+    def is_present_btn_cancel_button(self):
+        # This is the function to perform verifyIsElementPresent on web element btn_cancel_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_cancel_button, timeout=30000)
+        return self.verify.is_present(self.btn_cancel_button)
+
+    def is_text_btn_cancel_button(self, text):
+        # This is the function to perform verifyElementText on web element btn_cancel_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_cancel_button, timeout=30000)
+        return self.verify.is_text(self.btn_cancel_button, text)
+
+
+    # ===== CUSTOM METHODS START - DO NOT REMOVE THIS LINE =====
+    # Add your custom methods below this line. They will be preserved during POM regeneration.
+    # ===== CUSTOM METHODS END - DO NOT REMOVE THIS LINE =====
+

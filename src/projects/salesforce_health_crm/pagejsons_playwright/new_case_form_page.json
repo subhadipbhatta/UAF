@@ -1,0 +1,118 @@
+[
+  {
+    "pageName": "NewCaseFormPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "account_name_field",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Account Name']",
+        "elementActionMethods": "selectByText,getAllSelectedTexts",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "contact_name_field",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Contact Name']",
+        "elementActionMethods": "selectByText,getAllSelectedTexts",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "status_dropdown",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Status']",
+        "elementActionMethods": "selectByText,getAllSelectedTexts",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "case_origin_dropdown",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Case Origin']",
+        "elementActionMethods": "selectByText,getAllSelectedTexts",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "priority_dropdown",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Priority']",
+        "elementActionMethods": "selectByText,getAllSelectedTexts",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "type_dropdown",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Type']",
+        "elementActionMethods": "selectByText,getAllSelectedTexts",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "case_reason_dropdown",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Case Reason']",
+        "elementActionMethods": "selectByText,getAllSelectedTexts",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "subject_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Subject']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "description_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Description']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "internal_comments_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Internal Comments']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "save_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Save']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "cancel_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Cancel']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      }
+    ]
+  }
+]

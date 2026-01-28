@@ -96,19 +96,20 @@ class BaseActionsPlaywright:
         return text
 
     @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
-    def click(self, locator_string):
+    def click(self, locator_string, force=False):
         """
         Click on an element.
         
         Args:
             locator_string (str): Locator in format "type|value"
+            force (bool): Skip actionability checks including auto-scroll (default: False)
             
         Returns:
             self: For method chaining
         """
         locator = self.locate.get_locator(locator_string)
-        locator.click()
-        logger.debug(f"Clicked element: {locator_string}")
+        locator.click(force=force)
+        logger.debug(f"Clicked element: {locator_string} (force={force})")
         return self
 
     @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)

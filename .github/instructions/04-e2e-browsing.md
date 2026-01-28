@@ -1,10 +1,37 @@
 # E2E Browsing Instructions
 
-## CRITICAL: E2E Browsing is Mandatory
+## ⚠️ CRITICAL: MCP Server is MANDATORY
+
+**Before starting E2E browsing, you MUST verify the Playwright MCP Server is installed and configured.** See **[00-mcp-server-setup.md](00-mcp-server-setup.md)** for installation and verification steps.
 
 **All Page JSON files MUST be generated from actual E2E browsing using the Playwright MCP Server.** There are NO shortcuts or assumptions. Every page visited, every element captured, and every JSON file created must be based on real browser interaction and DOM scanning.
 
+**❌ NEVER create Page JSON files without:**
+- Actually navigating to the page using `mcp_playwright_browser_navigate()`
+- Taking a snapshot using `mcp_playwright_browser_snapshot()`
+- Interacting with elements using MCP tools (`mcp_playwright_browser_click()`, `mcp_playwright_browser_fill_form()`, etc.)
+
+**✅ ALWAYS use Playwright MCP Server tools:**
+- `mcp_playwright_browser_navigate()` - Navigate to pages
+- `mcp_playwright_browser_click()` - Click elements
+- `mcp_playwright_browser_fill_form()` - Fill form fields
+- `mcp_playwright_browser_snapshot()` - Capture page structure (REQUIRED for JSON creation)
+- `mcp_playwright_browser_wait()` - Wait for conditions
+- Other MCP tools as needed
+
+## Step 0: Verify MCP Server is Available
+
+**Before starting E2E browsing, verify MCP server tools are available:**
+
+1. Check that MCP tools like `mcp_playwright_browser_navigate` are accessible
+2. If tools are not available, follow **[00-mcp-server-setup.md](00-mcp-server-setup.md)** to install and configure
+3. Restart Cursor/VS Code if MCP server was just installed
+
+**If MCP server is not available, STOP and install it before proceeding.**
+
 ## Step 1: Start Browser Session
+
+Use the Playwright MCP tools to launch a browser:
 
 Use the Playwright MCP tools to launch a browser:
 
@@ -22,14 +49,44 @@ Navigate through the application step-by-step following EXACTLY what the user sp
    - Use `mcp_playwright_browser_navigate()` to go to pages
    - Use `mcp_playwright_browser_fill_form()` to enter data
    - Use `mcp_playwright_browser_click()` to interact with buttons/links
-   - Use `mcp_playwright_browser_wait_for()` if needed for page loads
-   - Wait for `networkidle` after each navigation
+   - **⚠️ NEVER use `networkidle` waits** - Salesforce Lightning has continuous background network activity
+   - **✅ ALWAYS wait for specific elements** - Identify key elements that appear after navigation/actions
+   - Use `mcp_playwright_browser_snapshot()` to identify stable locators for wait elements
 
 2. **On each page visited**:
    - Take a snapshot: `mcp_playwright_browser_snapshot()` to see the full page structure
    - This shows ALL interactive elements currently visible
+   - **Identify stable locators** - Look for `role` attributes with `name` values (most stable for Salesforce)
+   - **Identify wait elements** - Note which elements appear after navigation/actions (use these for `waitAction` in JSON)
 
 3. **Record all pages visited** - you will create a Page JSON for EACH unique page
+
+### ⚠️ CRITICAL: Element-Based Waits for Salesforce
+
+**Salesforce Lightning applications use continuous background network activity (long polling, real-time updates).**
+
+**❌ NEVER use:**
+```python
+page.wait_for_load_state('networkidle', timeout=30000)  # Will timeout in Salesforce
+```
+
+**✅ ALWAYS use element-based waits in page JSON:**
+```json
+{
+  "elementName": "page_heading",
+  "waitAction": {
+    "type": "wait_for_visible",
+    "timeout": 30000,
+    "state": "visible"
+  }
+}
+```
+
+**Then in step definitions:**
+```python
+# Wait handled automatically by page object method
+accounts_list_page.is_present_lb_accounts_heading()  # Includes waitAction from JSON
+```
 
 ### Handling OTP (One-Time Password) Prompts
 
@@ -59,7 +116,7 @@ Agent: [Enters code and continues browsing]
 
 When generating step definitions for login flows that may require OTP/email verification:
 
-1. **Add a 20-second wait** after clicking the login button to allow manual OTP entry during test execution:
+1. **Add a timeout wait** after clicking the login button to allow manual OTP entry during test execution:
    ```python
    @when('the user clicks the login button')
    def click_login_button(page, login_page, logger):
@@ -67,12 +124,32 @@ When generating step definitions for login flows that may require OTP/email veri
        logger.info("Clicking login button")
        login_page.click_btn_login_button()
        
-       # Wait 20 seconds for manual OTP entry if required
+       # Wait for manual OTP entry if required (Salesforce verification)
        logger.info("Waiting 50 seconds for manual OTP/verification entry (if required)...")
        page.wait_for_timeout(50000)
        
-       page.wait_for_load_state('networkidle', timeout=60000)
-       logger.info("Waited for page to load after login")
+       # ⚠️ NEVER use networkidle - Use element-based wait from JSON
+       # Wait for App Launcher or key element that appears after login
+       # This should be configured in page JSON with waitAction
+       page.get_by_role("button", name="App Launcher").wait_for(state="visible", timeout=60000)
+       logger.info("Login completed - App Launcher visible")
+   ```
+
+2. **Better approach - Use page object method with waitAction:**
+   ```python
+   @when('the user clicks the login button')
+   def click_login_button(page, login_page, home_dashboard_page, logger):
+       """Click the login button."""
+       logger.info("Clicking login button")
+       login_page.click_btn_login_button()
+       
+       # Wait for manual OTP entry if required
+       logger.info("Waiting 50 seconds for manual OTP/verification entry (if required)...")
+       page.wait_for_timeout(50000)
+       
+       # Use page object method - waitAction handled in JSON
+       home_dashboard_page.is_present_btn_app_launcher()  # Includes waitAction from JSON
+       logger.info("Login completed")
    ```
 
 2. **Document the manual OTP step** in the test README or comments:
@@ -87,19 +164,32 @@ When generating step definitions for login flows that may require OTP/email veri
 
 ## Step 3: Scan DOM Elements on Each Page (Required for JSON Creation)
 
-**After navigating to each page**, immediately capture the element details:
+**After navigating to each page**, immediately capture the element details using MCP server:
 
 ```
 mcp_playwright_browser_snapshot()
 ```
+
+**⚠️ CRITICAL: You MUST use `mcp_playwright_browser_snapshot()` - DO NOT create JSON files without snapshots.**
 
 The snapshot output provides:
 - Element types (button, textbox, link, etc.)
 - Element references (ref IDs) for clicking/interacting
 - Element text and attributes
 - Complete DOM structure
+- Accessibility tree data (more reliable than screenshots)
 
-**These details are the source of truth for your Page JSON files.**
+**These details from the snapshot are the ONLY source of truth for your Page JSON files.**
+
+**❌ NEVER:**
+- Create JSON elements based on assumptions
+- Copy locators from other projects without verifying via snapshot
+- Use locators you haven't seen in a snapshot
+
+**✅ ALWAYS:**
+- Take a snapshot on every page before creating JSON
+- Extract element details directly from snapshot output
+- Verify element visibility and attributes in the snapshot before adding to JSON
 
 ### Identifying Elements That Need Wait Actions or Chaining
 

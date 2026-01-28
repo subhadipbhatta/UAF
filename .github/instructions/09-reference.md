@@ -109,24 +109,28 @@
 
 ---
 
-## MCP Tools Quick Reference
+## Playwright MCP Server Tools Quick Reference
 
-| Purpose | Tool Name |
-|---------|-----------|
-| Start Browser | `mcp_webgen_start_browser_session` |
-| Navigate | `mcp_webgen_navigate_to_url` |
-| Page Snapshot | `activate_page_capture_tools` → `mcp_playwright_browser_snapshot` |
-| Scan Elements | `mcp_webgen_scan_dom_elements` |
-| Click Element | `mcp_playwright_browser_click` |
-| Fill Form | `mcp_playwright_browser_fill_form` |
-| Take Screenshot | `mcp_webgen_take_screenshot` |
-| Generate Page JSON | `mcp_webgen_generate_page_model_json` |
-| Validate Page JSON | `mcp_webgen_validate_page_json` |
-| Run POM Generator | `mcp_webgen_run_pom_generator` |
-| Build BDD Scenario | `mcp_webgen_build_scenario` |
-| Generate Feature File | `mcp_webgen_generate_feature_file` |
-| Generate Step Defs | `mcp_webgen_generate_step_definitions` |
-| Stop Browser | `mcp_webgen_stop_browser_session` |
+**⚠️ CRITICAL: These tools are REQUIRED for all E2E browsing. See [00-mcp-server-setup.md](00-mcp-server-setup.md) for installation.**
+
+| Purpose | Tool Name | Description |
+|---------|-----------|-------------|
+| Navigate to URL | `mcp_playwright_browser_navigate(url)` | Navigate browser to a URL (starts browser if not running) |
+| Take Page Snapshot | `mcp_playwright_browser_snapshot()` | Capture accessibility tree and all page elements (REQUIRED for JSON creation) |
+| Click Element | `mcp_playwright_browser_click(ref)` | Click element by reference ID from snapshot |
+| Fill Form Field | `mcp_playwright_browser_fill_form(ref, value)` | Fill form field by reference ID |
+| Type Text | `mcp_playwright_browser_type(text)` | Type text at current focus |
+| Wait for Condition | `mcp_playwright_browser_wait(...)` | Wait for specific conditions |
+| Get Current URL | `mcp_playwright_browser_get_url()` | Get current page URL |
+| Go Back | `mcp_playwright_browser_go_back()` | Navigate back in browser history |
+| Go Forward | `mcp_playwright_browser_go_forward()` | Navigate forward in browser history |
+| Reload Page | `mcp_playwright_browser_reload()` | Reload current page |
+
+**Key Notes:**
+- **Browser starts automatically** on first `mcp_playwright_browser_navigate()` call
+- **Snapshots are REQUIRED** - Always use `mcp_playwright_browser_snapshot()` before creating Page JSON files
+- **Reference IDs** from snapshots are used for clicking/filling elements
+- **No manual browser management** - MCP server handles browser lifecycle
 
 ---
 
@@ -143,9 +147,9 @@
    - Keep all existing elements intact in a separate variable
 
 2. **Navigate and scan the current page state**
-   - Use E2E browsing (Playwright MCP tools) to navigate to the page again
-   - Take a fresh snapshot: `mcp_playwright_browser_snapshot()`
-   - Extract all currently visible elements from the snapshot
+   - Use Playwright MCP server tools to navigate to the page: `mcp_playwright_browser_navigate(url)`
+   - Take a fresh snapshot: `mcp_playwright_browser_snapshot()` (REQUIRED)
+   - Extract all currently visible elements from the snapshot output
 
 3. **Compare existing elements with scanned elements by `elementName`**
    - Create a set of existing element names: `{loc["elementName"] for loc in existing_json[0]["locators"]}`

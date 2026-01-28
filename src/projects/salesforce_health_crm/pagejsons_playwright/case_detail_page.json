@@ -1,0 +1,93 @@
+[
+  {
+    "pageName": "CaseDetailPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "case_heading_dynamic",
+        "elementType": "Label",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "heading[name='Case ${case_subject}'][level='1']",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "isDynamic": true,
+        "dynamicParameter": "case_subject",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "edit_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Edit']",
+        "elementActionMethods": "click,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "delete_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Delete']",
+        "elementActionMethods": "click,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "follow_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Follow']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "feed_tab",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "tab[name='Feed']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "related_tab",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "tab[name='Related']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "details_tab",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "tab[name='Details']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "edit_status_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Edit Status']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "edit_priority_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Edit Priority']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      }
+    ]
+  }
+]

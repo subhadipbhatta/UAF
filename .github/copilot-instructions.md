@@ -6,6 +6,7 @@
 
 The instructions have been modularized into the following files:
 
+0. **[00-mcp-server-setup.md](instructions/00-mcp-server-setup.md)** - ⚠️ **REQUIRED FIRST**: Playwright MCP Server installation and verification
 1. **[01-overview.md](instructions/01-overview.md)** - Overview, role, and required user inputs
 2. **[02-workflow.md](instructions/02-workflow.md)** - Workflow pipeline and context management
 3. **[03-project-setup.md](instructions/03-project-setup.md)** - Creating new projects and configuration files
@@ -17,33 +18,49 @@ The instructions have been modularized into the following files:
 9. **[09-reference.md](instructions/09-reference.md)** - Framework rules, locator reference, MCP tools, and update procedures
 10. **[10-test-debugging-and-fixing.md](instructions/10-test-debugging-and-fixing.md)** - Test debugging and fixing guide using framework practices
 11. **[11-json-driven-best-practices.md](instructions/11-json-driven-best-practices.md)** - JSON-driven approach best practices and patterns
+12. **[12-salesforce-locator-strategies.md](instructions/12-salesforce-locator-strategies.md)** - Salesforce-specific locator strategies and stable element patterns
 
 ---
 
 ## Quick Start
 
-For a complete understanding, read the modules in order (01-09). For specific topics, jump directly to the relevant module.
+For a complete understanding, read the modules in order (00-09). For specific topics, jump directly to the relevant module.
 
 ### Essential Reading Order
 
-1. Start with **[01-overview.md](instructions/01-overview.md)** to understand the role and requirements
-2. Review **[02-workflow.md](instructions/02-workflow.md)** for the complete workflow pipeline
-3. Follow **[04-e2e-browsing.md](instructions/04-e2e-browsing.md)** for E2E browsing instructions
-4. Use **[05-page-json.md](instructions/05-page-json.md)** for creating and validating page JSONs
-5. Reference **[07-bdd-generation.md](instructions/07-bdd-generation.md)** for BDD artifact generation
-6. Check **[08-examples.md](instructions/08-examples.md)** for complete examples
-7. Use **[09-reference.md](instructions/09-reference.md)** as a quick reference guide
-8. Consult **[10-test-debugging-and-fixing.md](instructions/10-test-debugging-and-fixing.md)** when fixing test failures
-9. Follow **[11-json-driven-best-practices.md](instructions/11-json-driven-best-practices.md)** for JSON-driven approach guidelines
+**⚠️ CRITICAL: Start here first!**
+
+0. **FIRST**: **[00-mcp-server-setup.md](instructions/00-mcp-server-setup.md)** - Install and verify Playwright MCP Server (MANDATORY before any browsing)
+
+Then continue with:
+
+1. **[01-overview.md](instructions/01-overview.md)** - Understand the role and requirements
+2. Review **[02-workflow.md](instructions/02-workflow.md)** - Complete workflow pipeline
+3. Follow **[04-e2e-browsing.md](instructions/04-e2e-browsing.md)** - E2E browsing instructions (requires MCP server)
+4. Use **[05-page-json.md](instructions/05-page-json.md)** - Create and validate page JSONs from snapshots
+5. Reference **[07-bdd-generation.md](instructions/07-bdd-generation.md)** - BDD artifact generation
+6. Check **[08-examples.md](instructions/08-examples.md)** - Complete examples
+7. Use **[09-reference.md](instructions/09-reference.md)** - Quick reference guide
+8. Consult **[10-test-debugging-and-fixing.md](instructions/10-test-debugging-and-fixing.md)** - When fixing test failures
+9. Follow **[11-json-driven-best-practices.md](instructions/11-json-driven-best-practices.md)** - JSON-driven approach guidelines
+10. Review **[12-salesforce-locator-strategies.md](instructions/12-salesforce-locator-strategies.md)** - When working with Salesforce applications
 
 ---
 
 ## Module Contents Summary
 
+### 00-mcp-server-setup.md ⚠️ REQUIRED FIRST
+- Playwright MCP Server installation steps
+- Configuration for Cursor/VS Code
+- Verification and troubleshooting
+- Prerequisites (Node.js 18+)
+- **MUST be completed before any E2E browsing**
+
 ### 01-overview.md
 - Overview and critical E2E browsing requirements
 - Role definition and responsibilities
 - Required user inputs and example prompts
+- MCP server requirement references
 
 ### 02-workflow.md
 - Complete workflow pipeline
@@ -101,6 +118,14 @@ For a complete understanding, read the modules in order (01-09). For specific to
 - Migration guide from hardcoded to JSON-driven
 - Common patterns and examples
 - Verification checklist
+
+### 12-salesforce-locator-strategies.md
+- Stable Salesforce locator strategies (role-based, CSS with has-text)
+- Element-based wait strategy (replacing networkidle)
+- Common Salesforce element patterns
+- Locator priority order
+- Avoiding unstable locators
+- Complete examples for Salesforce Health Cloud
 
 ---
 

@@ -1,0 +1,88 @@
+[
+  {
+    "pageName": "NewPatientFormPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "account_name_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Account Name']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "phone_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Phone']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "billing_street_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Billing Street']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "billing_city_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Billing City']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "save_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Save']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "cancel_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Cancel']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      }
+    ]
+  }
+]

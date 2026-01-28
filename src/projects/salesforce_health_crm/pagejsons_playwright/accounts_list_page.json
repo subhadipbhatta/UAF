@@ -11,47 +11,54 @@
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "button[name='New']",
         "elementActionMethods": "click,getText,getAttribute",
-        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
       },
       {
-        "elementName": "search_list_field",
+        "elementName": "search_box",
         "elementType": "TextBox",
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "searchbox[name='Search this list...']",
         "elementActionMethods": "setText,getValue,clearText,getAttribute",
-        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "account_link_dynamic",
+        "elementType": "Link",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "link[name='${account_name}']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "isDynamic": true,
+        "dynamicParameter": "account_name",
+        "locatorChain": "first",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
       },
       {
         "elementName": "refresh_button",
         "elementType": "Button",
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "button[name='Refresh']",
-        "elementActionMethods": "click,getText,getAttribute",
-        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
-      },
-      {
-        "elementName": "accounts_heading",
-        "elementType": "Label",
-        "locatorIdentifierType": "css_selector",
-        "locatorIdentifierValue": "span:has-text('Accounts')",
-        "elementActionMethods": "getText",
-        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
-      },
-      {
-        "elementName": "patient_link",
-        "elementType": "Link",
-        "locatorIdentifierType": "role",
-        "locatorIdentifierValue": "link[name='${patient_name}']",
-        "elementActionMethods": "click,getText",
-        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
-        "locatorChain": "first",
+        "elementActionMethods": "click,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent",
         "waitAction": {
           "type": "wait_for_visible",
           "timeout": 30000,
           "state": "visible"
-        },
-        "isDynamic": true,
-        "dynamicParameter": "patient_name"
+        }
       }
     ]
   }

@@ -182,9 +182,9 @@ def navigate_to_page(page, prop, base_page, <page_name>_page, logger):
     
     logger.info(f"Navigating to: {page_url}")
     base_page.open_url(page_url)
-    page.wait_for_load_state('networkidle')
-    
-    # Verify page loaded using page object
+    # ⚠️ NEVER use networkidle - Salesforce has continuous background network activity
+    # ✅ Use element-based wait configured in page JSON (waitAction)
+    # Verify page loaded using page object - waitAction handled automatically
     assert <page_name>_page.is_present_<element>(), "Page not loaded correctly"
     logger.info("Page loaded successfully")
 
@@ -204,8 +204,10 @@ def enter_field_value(<page_name>_page, value, logger):
 def click_button(page, <page_name>_page, logger):
     """Click button using page object."""
     logger.info("Clicking button")
+    # Wait handled automatically by waitAction in JSON - NO networkidle needed
     <page_name>_page.click_btn_<button_name>()
-    page.wait_for_load_state('networkidle')
+    # If navigation occurs, wait for next page element using page object method
+    # Example: next_page.is_present_lb_page_heading()
 
 
 # ================================

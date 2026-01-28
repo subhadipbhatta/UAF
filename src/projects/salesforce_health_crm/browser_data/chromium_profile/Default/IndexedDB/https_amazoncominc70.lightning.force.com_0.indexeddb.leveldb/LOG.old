@@ -1,0 +1,6 @@
+2026/01/28-16:40:07.280 6b44 Creating DB C:\Users\PawanKumarSingh\hc_agent\hcsc_simplified\src\projects\salesforce_health_crm\browser_data\chromium_profile\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb since it was missing.
+2026/01/28-16:40:07.288 6b44 Reusing MANIFEST C:\Users\PawanKumarSingh\hc_agent\hcsc_simplified\src\projects\salesforce_health_crm\browser_data\chromium_profile\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/01/28-16:40:08.028 930c Level-0 table #5: started
+2026/01/28-16:40:08.031 930c Level-0 table #5: 14041 bytes OK
+2026/01/28-16:40:08.036 930c Delete type=0 #3
+2026/01/28-16:40:08.036 6b44 Manual compaction at level-0 from '\x00\x07\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at (end)
