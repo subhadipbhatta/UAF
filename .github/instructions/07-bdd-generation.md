@@ -94,6 +94,34 @@ Project Path: <PROJECT_PATH>
 
 **Location**: `<PROJECT_PATH>/tests/step_defs/test_<feature_name>_steps.py`
 
+### ⚠️ CRITICAL: Always Use JSON-Driven Page Object Methods
+
+**NEVER use hardcoded Playwright locators in step definitions.** Always use page object methods generated from JSON files.
+
+**❌ WRONG - Hardcoded Locators:**
+```python
+@when('the user searches for patient "{patient_name}"')
+def search_for_patient(page, patient_name, logger):
+    page.get_by_role("link", name=patient_name).first.wait_for(state="visible", timeout=30000)
+    page.get_by_role("link", name=patient_name).first.click()
+```
+
+**✅ CORRECT - JSON-Driven Page Object Methods:**
+```python
+@when('the user searches for patient "{patient_name}"')
+def search_for_patient(page, accounts_list_page, patient_name, logger):
+    # Wait and click handled by waitAction and locatorChain in JSON
+    accounts_list_page.click_link_patient_link_dynamic(patient_name)
+```
+
+### Benefits of JSON-Driven Approach
+
+1. **Single Source of Truth**: Locators defined once in JSON, used everywhere
+2. **Automatic Wait Actions**: Wait actions configured in JSON are automatically applied
+3. **Locator Chaining**: Chaining (`.first`, `.nth`) handled in JSON, not hardcoded
+4. **Easy Maintenance**: Update JSON → Regenerate POM → All tests benefit
+5. **Consistency**: Same locator used across all actions and verifications
+
 ### Use MCP Tool or Generate Manually
 
 ```

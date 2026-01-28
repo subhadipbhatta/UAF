@@ -41,6 +41,15 @@ class ConstantPlaywright:
 
     PARENT_CLASS_NAME = 'parentClassName'
     CHILD_CLASS_NAMES = 'childClassNames'
+    
+    # Extended JSON keys for wait actions and locator chaining
+    LOCATOR_CHAIN = 'locatorChain'
+    WAIT_ACTION = 'waitAction'
+    IS_DYNAMIC = 'isDynamic'
+    DYNAMIC_PARAMETER = 'dynamicParameter'
+    WAIT_ACTION_TYPE = 'type'
+    WAIT_ACTION_TIMEOUT = 'timeout'
+    WAIT_ACTION_STATE = 'state'
 
     # element types - same as Selenium for consistency
     WEB_ELEMENT_TYPES = {
@@ -206,10 +215,33 @@ class ConstantPlaywright:
     JSON_POM_KEYS = ["pageName", "operation", "parentClassName", "childClassNames", "locators"]
     JSON_LOCATOR_KEYS = ["elementName", "elementType", "locatorIdentifierType", "locatorIdentifierValue",
                          "elementActionMethods", "elementVerificationMethods"]
+    # Extended JSON locator keys (optional fields for wait actions and chaining)
+    JSON_LOCATOR_EXTENDED_KEYS = ["locatorChain", "waitAction", "isDynamic", "dynamicParameter"]
     # Playwright supports more selector types including shadow DOM
     JSON_LOCATOR_IDENTIFIER_TYPES = ['id', 'name', 'class_name', 'tag_name', 'xpath', 'css_selector',
                                       'link_text', 'partial_link_text', 'text', 'role', 'data-testid', 'testid',
                                       'shadow', 'pierce']
+    
+    # Locator chaining types
+    LOCATOR_CHAIN_TYPES = ['first', 'last', 'nth']
+    LOCATOR_CHAIN_FIRST = 'first'
+    LOCATOR_CHAIN_LAST = 'last'
+    LOCATOR_CHAIN_NTH = 'nth'
+    
+    # Wait action types
+    WAIT_ACTION_TYPES = ['wait_for_visible', 'wait_for_hidden', 'wait_for_attached', 'wait_for_detached', 'none']
+    WAIT_ACTION_VISIBLE = 'wait_for_visible'
+    WAIT_ACTION_HIDDEN = 'wait_for_hidden'
+    WAIT_ACTION_ATTACHED = 'wait_for_attached'
+    WAIT_ACTION_DETACHED = 'wait_for_detached'
+    WAIT_ACTION_NONE = 'none'
+    DEFAULT_WAIT_TIMEOUT = 30000
+    
+    # Wait action states
+    WAIT_STATE_VISIBLE = 'visible'
+    WAIT_STATE_HIDDEN = 'hidden'
+    WAIT_STATE_ATTACHED = 'attached'
+    WAIT_STATE_DETACHED = 'detached'
 
     # Function template
     DEF_STR = Template(
@@ -228,3 +260,17 @@ ${start_marker}
 ${custom_methods}
 ${end_marker}
 ''')
+    
+    # Wait action code generation templates
+    WAIT_ACTION_TEMPLATE = Template(
+        DOUBLE_TAB + "# Wait for element to be ${state}" + SINGLE_NEW_LINE +
+        DOUBLE_TAB + "self.do.wait_for_${wait_type}(self.${element_name}${dynamic_format}, timeout=${timeout})" + SINGLE_NEW_LINE
+    )
+    
+    # Locator chain code templates
+    LOCATOR_CHAIN_FIRST_CODE = ".first"
+    LOCATOR_CHAIN_LAST_CODE = ".last"
+    LOCATOR_CHAIN_NTH_CODE_TEMPLATE = Template(".nth(${index})")
+    
+    # Dynamic parameter handling
+    DYNAMIC_PARAM_FORMAT_TEMPLATE = Template(".format(${params})")

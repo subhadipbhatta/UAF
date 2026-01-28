@@ -77,28 +77,36 @@ def playwright_browser_context(playwright_manager, prop, logger):
     headless = str(headless_mode).lower() == 'true'
     slow_mo_value = int(slow_mo) if slow_mo else 0
     
-    # Set user_data_dir for persistent browser profile
+    # Persistent profile (reuses cookies/localStorage between runs)
+    # NOTE: Playwright does NOT support `user_data_dir` on BrowserType.launch().
+    # To reuse a profile, you must use `launch_persistent_context(user_data_dir, ...)`.
     user_data_dir = os.path.join(PROJECT_DIR, "playwright_user_data")
     os.makedirs(user_data_dir, exist_ok=True)
-    browser = playwright_manager.launch_browser(
-        browser_type=browser_name or 'chromium',
-        headless=headless,
-        slow_mo=slow_mo_value,
-        name=f"browser_{id(logger)}",
-        user_data_dir=user_data_dir
-    )
-    
-    context_options = {}
+
+    browser_type_lower = (browser_name or "chromium").lower()
+    if browser_type_lower not in ("chromium", "chrome"):
+        raise ValueError(
+            f"Persistent user profile is only supported for Chromium/Chrome in this project fixture. "
+            f"Got browser={browser_name!r}."
+        )
+
+    launch_options = {
+        "headless": headless,
+        "slow_mo": slow_mo_value,
+    }
     if not headless:
-        context_options["viewport"] = None
-        context_options["no_viewport"] = True
-    
-    context = browser.new_context(**context_options)
+        launch_options["viewport"] = None
+        launch_options["args"] = ["--start-maximized"]
+
+    context = playwright_manager.playwright.chromium.launch_persistent_context(
+        user_data_dir=user_data_dir,
+        **launch_options,
+    )
     page = context.new_page()
     
     browser_context = {
         'playwright': playwright_manager.playwright,
-        'browser': browser,
+        'browser': context.browser,
         'context': context,
         'page': page
     }
@@ -109,8 +117,8 @@ def playwright_browser_context(playwright_manager, prop, logger):
     logger.info("Closing Playwright browser")
     try:
         page.close()
+        # Closing a persistent context closes the underlying browser.
         context.close()
-        browser.close()
     except Exception as e:
         logger.warning(f"Error closing browser resources: {e}")
 

@@ -32,10 +32,26 @@
       {
         "elementName": "accounts_heading",
         "elementType": "Label",
-        "locatorIdentifierType": "role",
-        "locatorIdentifierValue": "heading[name='Accounts']",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "span:has-text('Accounts')",
         "elementActionMethods": "getText",
         "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
+      },
+      {
+        "elementName": "patient_link",
+        "elementType": "Link",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "link[name='${patient_name}']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "locatorChain": "first",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        },
+        "isDynamic": true,
+        "dynamicParameter": "patient_name"
       }
     ]
   }

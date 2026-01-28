@@ -157,3 +157,33 @@ class LocatorPlaywright:
         """
         locator = self.get_locator(locator_string)
         return locator.nth(index)
+
+    def get_locator_with_chain(self, locator_string: str, chain: str = None, chain_index: int = None) -> PlaywrightLocator:
+        """
+        Get a locator with optional chaining applied (.first, .last, .nth).
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            chain (str): Chain type - "first", "last", or "nth" (optional)
+            chain_index (int): Index for nth chaining (required if chain="nth")
+            
+        Returns:
+            PlaywrightLocator: Playwright Locator with chaining applied
+            
+        Examples:
+            get_locator_with_chain("role|button", chain="first") -> returns .first
+            get_locator_with_chain("role|button", chain="nth", chain_index=2) -> returns .nth(2)
+        """
+        locator = self.get_locator(locator_string)
+        
+        if chain == "first":
+            return locator.first
+        elif chain == "last":
+            return locator.last
+        elif chain == "nth":
+            if chain_index is None:
+                raise ValueError("chain_index is required when chain='nth'")
+            return locator.nth(chain_index)
+        else:
+            # No chaining, return as-is
+            return locator

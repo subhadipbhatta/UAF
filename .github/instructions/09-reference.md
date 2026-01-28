@@ -45,6 +45,70 @@
 
 ---
 
+## Wait Actions and Locator Chaining Reference
+
+### Wait Action Types
+
+| Wait Type | Use Case | Example |
+|-----------|----------|---------|
+| `wait_for_visible` | Element must be visible before interaction | Buttons, links, form fields |
+| `wait_for_hidden` | Element must disappear before proceeding | Loading spinners, modals |
+| `wait_for_attached` | Element exists in DOM (may not be visible) | Elements in collapsed sections |
+| `wait_for_detached` | Element must be removed from DOM | Temporary notifications |
+
+### Locator Chain Types
+
+| Chain Type | Use Case | Example |
+|------------|----------|---------|
+| `first` | Multiple elements match, select first | Multiple "Save" buttons |
+| `last` | Select last matching element | Last item in a list |
+| `nth` | Select specific index (0-based) | Third item in a table |
+
+### Common Patterns
+
+**Pattern 1: Dynamic Search with Wait and Chaining**
+```json
+{
+  "elementName": "search_result",
+  "locatorIdentifierValue": "link[name='${search_term}']",
+  "locatorChain": "first",
+  "waitAction": {
+    "type": "wait_for_visible",
+    "timeout": 30000,
+    "state": "visible"
+  },
+  "isDynamic": true,
+  "dynamicParameter": "search_term"
+}
+```
+
+**Pattern 2: Loading Indicator**
+```json
+{
+  "elementName": "loading_spinner",
+  "waitAction": {
+    "type": "wait_for_hidden",
+    "timeout": 20000,
+    "state": "hidden"
+  }
+}
+```
+
+**Pattern 3: Strict Mode Violation Fix**
+```json
+{
+  "elementName": "action_button",
+  "locatorChain": "first",
+  "waitAction": {
+    "type": "wait_for_visible",
+    "timeout": 10000,
+    "state": "visible"
+  }
+}
+```
+
+---
+
 ## MCP Tools Quick Reference
 
 | Purpose | Tool Name |

@@ -1,2 +1,3 @@
-2026/01/27-16:43:34.071 f58 Creating DB C:\Users\PawanKumarSingh\hc_agent\hcsc_simplified\src\projects\salesforce_health_crm\playwright_user_data\Default\Service Worker\Database since it was missing.
-2026/01/27-16:43:34.085 f58 Reusing MANIFEST C:\Users\PawanKumarSingh\hc_agent\hcsc_simplified\src\projects\salesforce_health_crm\playwright_user_data\Default\Service Worker\Database/MANIFEST-000001
+2026/01/28-15:16:03.077 1d40 Reusing MANIFEST C:\Users\PawanKumarSingh\hc_agent\hcsc_simplified\src\projects\salesforce_health_crm\playwright_user_data\Default\Service Worker\Database/MANIFEST-000001
+2026/01/28-15:16:03.082 1d40 Recovering log #3
+2026/01/28-15:16:03.083 1d40 Reusing old log C:\Users\PawanKumarSingh\hc_agent\hcsc_simplified\src\projects\salesforce_health_crm\playwright_user_data\Default\Service Worker\Database/000003.log 

@@ -18,6 +18,17 @@ The POM generator now **automatically preserves custom methods** when regenerati
        self.click_btn_login_button()
        return self
    
+   def search_and_select_patient(self, patient_name: str):
+       """Custom method using wait actions and chaining from JSON."""
+       # These methods already include wait actions and chaining from page JSON
+       # All methods use class variables (self.link_patient_link_dynamic.format(patient_name))
+       # NO hardcoded f-strings or direct Playwright calls
+       self.input_text_tb_search_input(patient_name)
+       self.page.keyboard.press("Enter")
+       # Wait and click handled automatically - uses JSON-driven class variable
+       self.click_link_patient_link_dynamic(patient_name)  # Uses wait_for_visible + first chaining
+       return self
+   
    def login_as_standard_user(self):
        """Login with standard_user credentials."""
        return self.login_with_credentials("standard_user", "secret_sauce")

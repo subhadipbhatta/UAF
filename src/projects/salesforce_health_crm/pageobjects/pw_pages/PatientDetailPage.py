@@ -8,6 +8,8 @@ class PatientDetailPage(BasePagePlaywright):
     link_email_link = "role|link[name='john.doe@example.com']"
     lb_account_name_label = "text|Account Name"
     btn_more_tabs_button = "role|button[name='More Tabs']"
+    btn_care_plan_menu_item = "role|menuitem[name='Care Plan']"
+    lb_patient_card_text = "text|Patient Card"
     btn_details_tab = "role|tab[name='Details']"
 
     def __init__(self, page):
@@ -40,16 +42,42 @@ class PatientDetailPage(BasePagePlaywright):
 
     def click_btn_more_tabs_button(self):
         # This is the function to perform click on web element btn_more_tabs_button
-        self.do.click(self.btn_more_tabs_button)
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_more_tabs_button, timeout=10000)
+        self.do.click_first(self.btn_more_tabs_button)
         return self
 
     def get_text_btn_more_tabs_button(self):
         # This is the function to perform getText on web element btn_more_tabs_button
-        return self.do.get_text(self.btn_more_tabs_button)
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_more_tabs_button, timeout=10000)
+        return self.do.get_text_first(self.btn_more_tabs_button)
 
     def get_attribute_btn_more_tabs_button(self, attribute):
         # This is the function to perform getAttribute on web element btn_more_tabs_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_more_tabs_button, timeout=10000)
+        # Using first locator chaining
         return self.do.get_attribute(self.btn_more_tabs_button, attribute)
+
+    def click_btn_care_plan_menu_item(self):
+        # This is the function to perform click on web element btn_care_plan_menu_item
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_care_plan_menu_item, timeout=20000)
+        self.do.click_first(self.btn_care_plan_menu_item)
+        return self
+
+    def get_text_btn_care_plan_menu_item(self):
+        # This is the function to perform getText on web element btn_care_plan_menu_item
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_care_plan_menu_item, timeout=20000)
+        return self.do.get_text_first(self.btn_care_plan_menu_item)
+
+    def get_text_lb_patient_card_text(self):
+        # This is the function to perform getText on web element lb_patient_card_text
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.lb_patient_card_text, timeout=30000)
+        return self.do.get_text_first(self.lb_patient_card_text)
 
     def click_btn_details_tab(self):
         # This is the function to perform click on web element btn_details_tab
@@ -106,11 +134,38 @@ class PatientDetailPage(BasePagePlaywright):
 
     def is_present_btn_more_tabs_button(self):
         # This is the function to perform verifyIsElementPresent on web element btn_more_tabs_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_more_tabs_button, timeout=10000)
+        # Using first locator chaining
         return self.verify.is_present(self.btn_more_tabs_button)
 
     def is_text_btn_more_tabs_button(self, text):
         # This is the function to perform verifyElementText on web element btn_more_tabs_button
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_more_tabs_button, timeout=10000)
+        # Using first locator chaining
         return self.verify.is_text(self.btn_more_tabs_button, text)
+
+    def is_present_btn_care_plan_menu_item(self):
+        # This is the function to perform verifyIsElementPresent on web element btn_care_plan_menu_item
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_care_plan_menu_item, timeout=20000)
+        # Using first locator chaining
+        return self.verify.is_present(self.btn_care_plan_menu_item)
+
+    def is_text_btn_care_plan_menu_item(self, text):
+        # This is the function to perform verifyElementText on web element btn_care_plan_menu_item
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.btn_care_plan_menu_item, timeout=20000)
+        # Using first locator chaining
+        return self.verify.is_text(self.btn_care_plan_menu_item, text)
+
+    def is_present_lb_patient_card_text(self):
+        # This is the function to perform verifyIsElementPresent on web element lb_patient_card_text
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.lb_patient_card_text, timeout=30000)
+        # Using first locator chaining
+        return self.verify.is_present(self.lb_patient_card_text)
 
     def is_present_btn_details_tab(self):
         # This is the function to perform verifyIsElementPresent on web element btn_details_tab

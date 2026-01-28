@@ -5,7 +5,8 @@ class AccountsListPage(BasePagePlaywright):
     btn_new_button = "role|button[name='New']"
     tb_search_list_field = "role|searchbox[name='Search this list...']"
     btn_refresh_button = "role|button[name='Refresh']"
-    lb_accounts_heading = "role|heading[name='Accounts']"
+    lb_accounts_heading = "css_selector|span:has-text('Accounts')"
+    link_patient_link_dynamic = "role|link[name='{}']"
 
     def __init__(self, page):
         super(AccountsListPage, self).__init__(page)
@@ -58,6 +59,19 @@ class AccountsListPage(BasePagePlaywright):
         # This is the function to perform getText on web element lb_accounts_heading
         return self.do.get_text(self.lb_accounts_heading)
 
+    def click_link_patient_link_dynamic(self, patient_name):
+        # This is the function to perform click on web element link_patient_link_dynamic
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.link_patient_link_dynamic.format(patient_name), timeout=30000)
+        self.do.click_first(self.link_patient_link_dynamic.format(patient_name))
+        return self
+
+    def get_text_link_patient_link_dynamic(self, patient_name):
+        # This is the function to perform getText on web element link_patient_link_dynamic
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.link_patient_link_dynamic.format(patient_name), timeout=30000)
+        return self.do.get_text_first(self.link_patient_link_dynamic.format(patient_name))
+
     def is_present_btn_new_button(self):
         # This is the function to perform verifyIsElementPresent on web element btn_new_button
         return self.verify.is_present(self.btn_new_button)
@@ -89,6 +103,20 @@ class AccountsListPage(BasePagePlaywright):
     def is_present_lb_accounts_heading(self):
         # This is the function to perform verifyIsElementPresent on web element lb_accounts_heading
         return self.verify.is_present(self.lb_accounts_heading)
+
+    def is_present_link_patient_link_dynamic(self, patient_name):
+        # This is the function to perform verifyIsElementPresent on web element link_patient_link_dynamic
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.link_patient_link_dynamic.format(patient_name), timeout=30000)
+        # Using first locator chaining
+        return self.verify.is_present(self.link_patient_link_dynamic.format(patient_name))
+
+    def is_text_link_patient_link_dynamic(self, text, patient_name):
+        # This is the function to perform verifyElementText on web element link_patient_link_dynamic
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.link_patient_link_dynamic.format(patient_name), timeout=30000)
+        # Using first locator chaining
+        return self.verify.is_text(self.link_patient_link_dynamic.format(patient_name), text)
 
 
     # ===== CUSTOM METHODS START - DO NOT REMOVE THIS LINE =====

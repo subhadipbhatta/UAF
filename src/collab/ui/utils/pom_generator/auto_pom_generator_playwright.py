@@ -142,6 +142,25 @@ class POMJsonParser:
     def get_element_verification_methods_of_locator(self, locator_json):
         return locator_json[constant.ELEMENT_VERFICATION_METHODS].split(",")
 
+    def get_locator_chain_of_locator(self, locator_json):
+        """Get locator chain type (first, last, nth) or None."""
+        return locator_json.get(constant.LOCATOR_CHAIN)
+
+    def get_wait_action_of_locator(self, locator_json):
+        """Get wait action dictionary or None."""
+        return locator_json.get(constant.WAIT_ACTION)
+
+    def is_dynamic_locator(self, locator_json):
+        """Check if locator has dynamic parameters."""
+        return locator_json.get(constant.IS_DYNAMIC, False)
+
+    def get_dynamic_parameters_of_locator(self, locator_json):
+        """Get dynamic parameter names as a list."""
+        param_str = locator_json.get(constant.DYNAMIC_PARAMETER, "")
+        if param_str:
+            return [p.strip() for p in param_str.split(",")]
+        return []
+
     def validate_json_and_get_errors(self):
         errors = []
 
@@ -321,7 +340,7 @@ class POMGeneratorPlaywright:
         return py_builder_obj
 
     def process_class_vars(self, pom_obj, py_builder_obj):
-        """Process class variable initialization"""
+        """Process class variable initialization with support for dynamic parameters"""
         class_name = pom_obj.get_page_name()
         locators = pom_obj.get_locators()
 
@@ -329,9 +348,22 @@ class POMGeneratorPlaywright:
         for item in locators:
             locator_value = item[constant.LOCATOR_IDENTIFIER_VALUE]
             locator_name_post_fix = ""
-            if constant.DYNAMIC_VAR_REPLACER in locator_value:
+            
+            # Check for dynamic locator (new way via isDynamic field)
+            is_dynamic = item.get(constant.IS_DYNAMIC, False)
+            if is_dynamic:
+                # Replace ${param} placeholders with {} for .format()
+                dynamic_params = item.get(constant.DYNAMIC_PARAMETER, "")
+                if dynamic_params:
+                    param_list = [p.strip() for p in dynamic_params.split(",")]
+                    for param in param_list:
+                        locator_value = locator_value.replace(f"${{{param}}}", "{}")
+                locator_name_post_fix = constant.DYNAMIC_VAR_POSTFIX
+            elif constant.DYNAMIC_VAR_REPLACER in locator_value:
+                # Legacy dynamic support (%s)
                 locator_value = locator_value.replace(constant.DYNAMIC_VAR_REPLACER, "{}")
                 locator_name_post_fix = constant.DYNAMIC_VAR_POSTFIX
+            
             variable_n = constant.WEB_ELEMENT_TYPES[item[constant.ELEMENT_TYPE]] + "_" + item[
                 constant.ELEMENT_NAME] + locator_name_post_fix
             variable_v = item[constant.LOCATOR_IDENTIFIER_TYPE] + constant.LOCATOR_TYPE_VALUE_SEPARATOR + locator_value
@@ -358,7 +390,7 @@ class POMGeneratorPlaywright:
         return py_builder_obj
 
     def process_class_action_methods(self, pom_obj, py_builder_obj):
-        """Process class action methods"""
+        """Process class action methods with support for wait actions and locator chaining"""
         class_name = pom_obj.get_page_name()
 
         for locator in pom_obj.get_locators():
@@ -372,43 +404,120 @@ class POMGeneratorPlaywright:
                         parameters = ", " + parameters
                     element_name = constant.WEB_ELEMENT_TYPES[locator[constant.ELEMENT_TYPE]] + "_" + locator[
                         constant.ELEMENT_NAME]
+                    
+                    # Handle dynamic parameters
                     dynamic_param = ""
                     dynamic_format = ""
-                    if constant.DYNAMIC_VAR_REPLACER in locator[constant.LOCATOR_IDENTIFIER_VALUE]:
+                    is_dynamic = pom_obj.is_dynamic_locator(locator)
+                    dynamic_params_list = pom_obj.get_dynamic_parameters_of_locator(locator)
+                    
+                    if is_dynamic and dynamic_params_list:
+                        # Build dynamic parameter string for method signature
+                        dynamic_param = ", " + ", ".join(dynamic_params_list)
+                        # Build format string for locator value substitution
+                        format_params = ", ".join([f"{p}={p}" for p in dynamic_params_list])
+                        dynamic_format = f".format({format_params})"
+                        element_name += constant.DYNAMIC_VAR_POSTFIX
+                    elif constant.DYNAMIC_VAR_REPLACER in locator[constant.LOCATOR_IDENTIFIER_VALUE]:
+                        # Legacy dynamic support
                         dynamic_param = constant.DYNAMIC_NTH_PARAMETER
                         dynamic_format = constant.DYNAMIC_VAR_FORMAT
                         element_name += constant.DYNAMIC_VAR_POSTFIX
+                    
+                    # Build method signature
                     method_content = constant.CLASS_METHOD_INITIALIZATION.substitute(method_name=method_name,
                                                                                      element_name=element_name,
                                                                                      parameters=parameters + dynamic_param) + constant.SINGLE_NEW_LINE
                     method_content += constant.COMM_STR.substitute(action=action_method, element_name=element_name)
+                    
+                    # Add wait action if specified
+                    wait_action = pom_obj.get_wait_action_of_locator(locator)
+                    if wait_action and wait_action.get(constant.WAIT_ACTION_TYPE) != constant.WAIT_ACTION_NONE:
+                        wait_type = wait_action.get(constant.WAIT_ACTION_TYPE, constant.WAIT_ACTION_VISIBLE)
+                        wait_timeout = wait_action.get(constant.WAIT_ACTION_TIMEOUT, constant.DEFAULT_WAIT_TIMEOUT)
+                        wait_state = wait_action.get(constant.WAIT_ACTION_STATE, constant.WAIT_STATE_VISIBLE)
+                        
+                        # Extract wait type (e.g., "wait_for_visible" -> "visible")
+                        wait_type_short = wait_type.replace("wait_for_", "")
+                        
+                        # Build wait action call
+                        # For dynamic locators, we need to format the locator string
+                        if is_dynamic and dynamic_params_list:
+                            # Build formatted locator string for wait
+                            format_params_str = ", ".join(dynamic_params_list)
+                            wait_locator_ref = f"self.{element_name}.format({format_params_str})"
+                        else:
+                            wait_locator_ref = f"self.{element_name}"
+                        method_content += constant.DOUBLE_TAB + f"# Wait for element to be {wait_state}" + constant.SINGLE_NEW_LINE
+                        method_content += constant.DOUBLE_TAB + f"self.do.wait_for_{wait_type_short}({wait_locator_ref}, timeout={wait_timeout})" + constant.SINGLE_NEW_LINE
+                    
+                    # Handle locator chaining
+                    locator_chain = pom_obj.get_locator_chain_of_locator(locator)
+                    use_chain_method = False
+                    chain_method_suffix = ""
+                    
+                    if locator_chain == constant.LOCATOR_CHAIN_FIRST:
+                        use_chain_method = True
+                        chain_method_suffix = "_first"
+                    elif locator_chain == constant.LOCATOR_CHAIN_NTH:
+                        # For nth, we'll use first for now (can be enhanced later with index parameter)
+                        use_chain_method = True
+                        chain_method_suffix = "_first"
+                        method_content += constant.DOUBLE_TAB + f"# Note: nth chaining - using first element" + constant.SINGLE_NEW_LINE
+                    
+                    # Build action method call
                     method_return_type = constant.METHOD_RETURN_MAP[action_method]
-                    if "return" in method_return_type:
-                        method_content += constant.CLASS_METHOD_CALL_STATEMENT.substitute(return_option="return ",
-                                                                                          associated_obj="do",
-                                                                                          method_name=method_name,
-                                                                                          element_name=element_name + dynamic_format,
-                                                                                          parameters=parameters) + constant.SINGLE_NEW_LINE
-                    elif "self" in method_return_type:
-                        method_content += constant.CLASS_METHOD_CALL_STATEMENT.substitute(return_option="",
-                                                                                          associated_obj="do",
-                                                                                          method_name=method_name,
-                                                                                          element_name=element_name + dynamic_format,
-                                                                                          parameters=parameters) + constant.SINGLE_NEW_LINE
-                        method_content += constant.CLASS_METHOD_RETURN_STATEMENT.substitute(
-                            return_obj="self") + constant.SINGLE_NEW_LINE
-                    elif "blank" in method_return_type:
-                        method_content += constant.CLASS_METHOD_CALL_STATEMENT_NO_PARAM.substitute(return_option="",
-                                                                                          associated_obj="do",
-                                                                                          method_name=method_name) + constant.SINGLE_NEW_LINE
-                        method_content += constant.CLASS_METHOD_RETURN_STATEMENT.substitute(
-                            return_obj="self") + constant.SINGLE_NEW_LINE
+                    locator_ref = element_name + dynamic_format
+                    
+                    # Use chaining method if specified
+                    if use_chain_method and method_name in ["click", "get_text"]:
+                        # Use specialized chaining methods for click and get_text
+                        chain_method_name = method_name + chain_method_suffix
+                        # Build locator reference with proper formatting for dynamic locators
+                        # Note: locator_ref already includes dynamic_format if needed, so we use element_name directly
+                        if is_dynamic and dynamic_params_list:
+                            format_params_str = ", ".join(dynamic_params_list)
+                            chain_locator_ref = f"self.{element_name}.format({format_params_str})"
+                        else:
+                            chain_locator_ref = f"self.{element_name}"
+                        
+                        if "return" in method_return_type:
+                            method_content += constant.DOUBLE_TAB + f"return self.do.{chain_method_name}({chain_locator_ref})" + constant.SINGLE_NEW_LINE
+                        elif "self" in method_return_type:
+                            method_content += constant.DOUBLE_TAB + f"self.do.{chain_method_name}({chain_locator_ref})" + constant.SINGLE_NEW_LINE
+                            method_content += constant.CLASS_METHOD_RETURN_STATEMENT.substitute(
+                                return_obj="self") + constant.SINGLE_NEW_LINE
+                    else:
+                        # Standard method call (chaining handled via comment for other methods)
+                        if locator_chain:
+                            method_content += constant.DOUBLE_TAB + f"# Using {locator_chain} locator chaining" + constant.SINGLE_NEW_LINE
+                        
+                        if "return" in method_return_type:
+                            method_content += constant.CLASS_METHOD_CALL_STATEMENT.substitute(return_option="return ",
+                                                                                              associated_obj="do",
+                                                                                              method_name=method_name,
+                                                                                              element_name=locator_ref,
+                                                                                              parameters=parameters) + constant.SINGLE_NEW_LINE
+                        elif "self" in method_return_type:
+                            method_content += constant.CLASS_METHOD_CALL_STATEMENT.substitute(return_option="",
+                                                                                              associated_obj="do",
+                                                                                              method_name=method_name,
+                                                                                              element_name=locator_ref,
+                                                                                              parameters=parameters) + constant.SINGLE_NEW_LINE
+                            method_content += constant.CLASS_METHOD_RETURN_STATEMENT.substitute(
+                                return_obj="self") + constant.SINGLE_NEW_LINE
+                        elif "blank" in method_return_type:
+                            method_content += constant.CLASS_METHOD_CALL_STATEMENT_NO_PARAM.substitute(return_option="",
+                                                                                              associated_obj="do",
+                                                                                              method_name=method_name) + constant.SINGLE_NEW_LINE
+                            method_content += constant.CLASS_METHOD_RETURN_STATEMENT.substitute(
+                                return_obj="self") + constant.SINGLE_NEW_LINE
                     method_content += constant.SINGLE_NEW_LINE
                     py_builder_obj.add_class_methods_content(class_name, method_content)
         return py_builder_obj
 
     def process_class_verification_methods(self, pom_obj, py_builder_obj, class_name):
-        """Process class verification methods"""
+        """Process class verification methods with support for wait actions and locator chaining"""
         for locator in pom_obj.get_locators():
             for verification_method in pom_obj.get_element_verification_methods_of_locator(locator):
                 if verification_method != "":
@@ -420,18 +529,58 @@ class POMGeneratorPlaywright:
                         parameters = ", " + parameters
                     element_name = constant.WEB_ELEMENT_TYPES[locator[constant.ELEMENT_TYPE]] + "_" + locator[
                         constant.ELEMENT_NAME]
-                    if constant.DYNAMIC_VAR_REPLACER in locator[constant.LOCATOR_IDENTIFIER_VALUE]:
+                    
+                    # Handle dynamic parameters
+                    dynamic_param = ""
+                    dynamic_format = ""
+                    is_dynamic = pom_obj.is_dynamic_locator(locator)
+                    dynamic_params_list = pom_obj.get_dynamic_parameters_of_locator(locator)
+                    
+                    if is_dynamic and dynamic_params_list:
+                        dynamic_param = ", " + ", ".join(dynamic_params_list)
+                        format_params = ", ".join([f"{p}={p}" for p in dynamic_params_list])
+                        dynamic_format = f".format({format_params})"
+                        element_name += constant.DYNAMIC_VAR_POSTFIX
+                    elif constant.DYNAMIC_VAR_REPLACER in locator[constant.LOCATOR_IDENTIFIER_VALUE]:
                         parameters += constant.DYNAMIC_NTH_PARAMETER
                         element_name += constant.DYNAMIC_VAR_POSTFIX
+                    
                     method_content = constant.CLASS_METHOD_INITIALIZATION.substitute(method_name=method_name,
                                                                                      element_name=element_name,
-                                                                                     parameters=parameters) + constant.SINGLE_NEW_LINE
+                                                                                     parameters=parameters + dynamic_param) + constant.SINGLE_NEW_LINE
                     method_content += constant.COMM_STR.substitute(action=verification_method, element_name=element_name)
-                    method_content += constant.CLASS_METHOD_CALL_STATEMENT.substitute(return_option="return ",
-                                                                                      associated_obj="verify",
-                                                                                      method_name=method_name,
-                                                                                      element_name=element_name,
-                                                                                      parameters=parameters) + constant.SINGLE_NEW_LINE
+                    
+                    # Add wait action if specified (for verification methods, wait is often useful)
+                    wait_action = pom_obj.get_wait_action_of_locator(locator)
+                    if wait_action and wait_action.get(constant.WAIT_ACTION_TYPE) != constant.WAIT_ACTION_NONE:
+                        wait_type = wait_action.get(constant.WAIT_ACTION_TYPE, constant.WAIT_ACTION_VISIBLE)
+                        wait_timeout = wait_action.get(constant.WAIT_ACTION_TIMEOUT, constant.DEFAULT_WAIT_TIMEOUT)
+                        wait_state = wait_action.get(constant.WAIT_ACTION_STATE, constant.WAIT_STATE_VISIBLE)
+                        wait_type_short = wait_type.replace("wait_for_", "")
+                        
+                        # Build wait locator reference with proper formatting for dynamic locators
+                        if is_dynamic and dynamic_params_list:
+                            format_params_str = ", ".join(dynamic_params_list)
+                            wait_locator_ref = f"self.{element_name}.format({format_params_str})"
+                        else:
+                            wait_locator_ref = f"self.{element_name}"
+                        
+                        method_content += constant.DOUBLE_TAB + f"# Wait for element to be {wait_state}" + constant.SINGLE_NEW_LINE
+                        method_content += constant.DOUBLE_TAB + f"self.do.wait_for_{wait_type_short}({wait_locator_ref}, timeout={wait_timeout})" + constant.SINGLE_NEW_LINE
+                    
+                    # Handle locator chaining
+                    locator_chain = pom_obj.get_locator_chain_of_locator(locator)
+                    if locator_chain:
+                        method_content += constant.DOUBLE_TAB + f"# Using {locator_chain} locator chaining" + constant.SINGLE_NEW_LINE
+                    
+                    # Build locator reference for verification - use element_name directly for dynamic locators
+                    if is_dynamic and dynamic_params_list:
+                        format_params_str = ", ".join(dynamic_params_list)
+                        verify_locator_ref = f"self.{element_name}.format({format_params_str})"
+                    else:
+                        verify_locator_ref = f"self.{element_name}"
+                    
+                    method_content += constant.DOUBLE_TAB + f"return self.verify.{method_name}({verify_locator_ref}{parameters})" + constant.SINGLE_NEW_LINE
                     method_content += constant.SINGLE_NEW_LINE
                     py_builder_obj.add_class_methods_content(class_name, method_content)
         return py_builder_obj

@@ -216,6 +216,44 @@ class PageJsonManager:
             if invalid:
                 errors.append(f"Invalid verification methods for {element_type} '{element_name}': {invalid}")
         
+        # Validate locatorChain (optional)
+        locator_chain = element.get("locatorChain")
+        if locator_chain is not None:
+            valid_chains = ["first", "last", "nth"]
+            if locator_chain not in valid_chains:
+                errors.append(f"Invalid locatorChain '{locator_chain}' for '{element_name}'. Must be one of: {valid_chains}")
+        
+        # Validate waitAction (optional)
+        wait_action = element.get("waitAction")
+        if wait_action is not None:
+            if not isinstance(wait_action, dict):
+                errors.append(f"waitAction for '{element_name}' must be a dictionary")
+            else:
+                wait_type = wait_action.get("type")
+                valid_wait_types = ["wait_for_visible", "wait_for_hidden", "wait_for_attached", "wait_for_detached", "none"]
+                if wait_type not in valid_wait_types:
+                    errors.append(f"Invalid waitAction.type '{wait_type}' for '{element_name}'. Must be one of: {valid_wait_types}")
+                
+                timeout = wait_action.get("timeout")
+                if timeout is not None:
+                    if not isinstance(timeout, int) or timeout <= 0:
+                        errors.append(f"waitAction.timeout for '{element_name}' must be a positive integer")
+                
+                state = wait_action.get("state")
+                if state is not None:
+                    valid_states = ["visible", "hidden", "attached", "detached"]
+                    if state not in valid_states:
+                        errors.append(f"Invalid waitAction.state '{state}' for '{element_name}'. Must be one of: {valid_states}")
+        
+        # Validate isDynamic and dynamicParameter (optional)
+        is_dynamic = element.get("isDynamic", False)
+        if is_dynamic:
+            dynamic_param = element.get("dynamicParameter")
+            if not dynamic_param:
+                errors.append(f"dynamicParameter is required when isDynamic=true for '{element_name}'")
+            elif not isinstance(dynamic_param, str):
+                errors.append(f"dynamicParameter for '{element_name}' must be a string")
+        
         return len(errors) == 0, errors
     
     def validate_elements(self, elements: List[Dict]) -> Tuple[List[Dict], List[Dict], List[str]]:
@@ -451,7 +489,11 @@ def create_element(
     locator_type: str,
     locator_value: str,
     action_methods: List[str] = None,
-    verification_methods: List[str] = None
+    verification_methods: List[str] = None,
+    locator_chain: Optional[str] = None,
+    wait_action: Optional[Dict] = None,
+    is_dynamic: bool = False,
+    dynamic_parameter: Optional[str] = None
 ) -> Dict:
     """
     Helper function to create an element definition.
@@ -463,6 +505,10 @@ def create_element(
         locator_value: The locator value
         action_methods: List of action methods (optional, will use defaults)
         verification_methods: List of verification methods (optional, will use defaults)
+        locator_chain: Optional chain type ("first", "last", "nth")
+        wait_action: Optional wait action dict with "type", "timeout", "state"
+        is_dynamic: Whether locator has dynamic parameters
+        dynamic_parameter: Parameter name(s) if dynamic (comma-separated for multiple)
         
     Returns:
         Element definition dictionary
@@ -473,7 +519,7 @@ def create_element(
     if verification_methods is None:
         verification_methods = list(PageJsonManager.ELEMENT_VERIFICATION_METHODS.get(element_type, []))
     
-    return {
+    element = {
         "elementName": name,
         "elementType": element_type,
         "locatorIdentifierType": locator_type,
@@ -481,6 +527,20 @@ def create_element(
         "elementActionMethods": ",".join(action_methods),
         "elementVerificationMethods": ",".join(verification_methods)
     }
+    
+    # Add optional fields if provided
+    if locator_chain is not None:
+        element["locatorChain"] = locator_chain
+    
+    if wait_action is not None:
+        element["waitAction"] = wait_action
+    
+    if is_dynamic:
+        element["isDynamic"] = True
+        if dynamic_parameter:
+            element["dynamicParameter"] = dynamic_parameter
+    
+    return element
 
 
 # CLI usage

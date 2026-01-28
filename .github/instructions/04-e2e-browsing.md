@@ -68,8 +68,8 @@ When generating step definitions for login flows that may require OTP/email veri
        login_page.click_btn_login_button()
        
        # Wait 20 seconds for manual OTP entry if required
-       logger.info("Waiting 20 seconds for manual OTP/verification entry (if required)...")
-       page.wait_for_timeout(20000)
+       logger.info("Waiting 50 seconds for manual OTP/verification entry (if required)...")
+       page.wait_for_timeout(50000)
        
        page.wait_for_load_state('networkidle', timeout=60000)
        logger.info("Waited for page to load after login")
@@ -100,3 +100,66 @@ The snapshot output provides:
 - Complete DOM structure
 
 **These details are the source of truth for your Page JSON files.**
+
+### Identifying Elements That Need Wait Actions or Chaining
+
+When creating Page JSON files from snapshots, pay attention to:
+
+1. **Elements that appear after delays** - If you notice elements loading after page navigation, add `waitAction`:
+   ```json
+   {
+     "waitAction": {
+       "type": "wait_for_visible",
+       "timeout": 30000,
+       "state": "visible"
+     }
+   }
+   ```
+
+2. **Multiple matching elements** - If the snapshot shows multiple elements with the same text/selector, add `locatorChain`:
+   ```json
+   {
+     "locatorChain": "first"
+   }
+   ```
+
+3. **Dynamic content** - If element text/attributes vary (e.g., patient names, IDs), use dynamic locators:
+   ```json
+   {
+     "locatorIdentifierValue": "link[name='${patient_name}']",
+     "isDynamic": true,
+     "dynamicParameter": "patient_name"
+   }
+   ```
+
+4. **Loading indicators** - Elements that disappear after loading should use `wait_for_hidden`:
+   ```json
+   {
+     "waitAction": {
+       "type": "wait_for_hidden",
+       "timeout": 15000,
+       "state": "hidden"
+     }
+   }
+   ```
+
+### Common Patterns During E2E Browsing
+
+**Pattern 1: Search and Select from Results**
+- After searching, wait for results to appear
+- Use `locatorChain: "first"` if multiple results match
+- Use dynamic locator if searching by name/text
+
+**Pattern 2: Form Submission**
+- Wait for submit button to be visible
+- After clicking, wait for loading spinner to disappear
+- Wait for success message or next page to load
+
+**Pattern 3: Navigation Menus**
+- Use `locatorChain: "first"` for menu items that appear multiple times
+- Wait for dropdown menus to be visible before interaction
+
+**Pattern 4: Data Tables**
+- Wait for table to be visible before accessing rows
+- Use dynamic locators for row-specific actions
+- Use `locatorChain: "first"` for column headers or action buttons

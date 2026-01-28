@@ -15,6 +15,8 @@ The instructions have been modularized into the following files:
 7. **[07-bdd-generation.md](instructions/07-bdd-generation.md)** - Feature file and step definitions generation
 8. **[08-examples.md](instructions/08-examples.md)** - Complete workflow examples
 9. **[09-reference.md](instructions/09-reference.md)** - Framework rules, locator reference, MCP tools, and update procedures
+10. **[10-test-debugging-and-fixing.md](instructions/10-test-debugging-and-fixing.md)** - Test debugging and fixing guide using framework practices
+11. **[11-json-driven-best-practices.md](instructions/11-json-driven-best-practices.md)** - JSON-driven approach best practices and patterns
 
 ---
 
@@ -31,6 +33,8 @@ For a complete understanding, read the modules in order (01-09). For specific to
 5. Reference **[07-bdd-generation.md](instructions/07-bdd-generation.md)** for BDD artifact generation
 6. Check **[08-examples.md](instructions/08-examples.md)** for complete examples
 7. Use **[09-reference.md](instructions/09-reference.md)** as a quick reference guide
+8. Consult **[10-test-debugging-and-fixing.md](instructions/10-test-debugging-and-fixing.md)** when fixing test failures
+9. Follow **[11-json-driven-best-practices.md](instructions/11-json-driven-best-practices.md)** for JSON-driven approach guidelines
 
 ---
 
@@ -83,6 +87,20 @@ For a complete understanding, read the modules in order (01-09). For specific to
 - Locator type reference
 - MCP tools quick reference
 - Page JSON update procedures
+
+### 10-test-debugging-and-fixing.md
+- Common test failure patterns and solutions
+- Systematic test fixing workflow
+- Wait actions and locator chaining fixes
+- Timeout guidelines and best practices
+- Error-to-fix mapping quick reference
+
+### 11-json-driven-best-practices.md
+- JSON-driven approach principles
+- Correct vs incorrect patterns
+- Migration guide from hardcoded to JSON-driven
+- Common patterns and examples
+- Verification checklist
 
 ---
 

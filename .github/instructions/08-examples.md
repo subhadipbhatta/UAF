@@ -1,5 +1,220 @@
 # Complete Examples
 
+## Examples Using Wait Actions and Locator Chaining
+
+### Example 1: Search and Select Patient (Dynamic Locator with Wait and Chaining)
+
+**Scenario:** Search for a patient by name and click the first matching result.
+
+**Page JSON:**
+```json
+[
+  {
+    "pageName": "PatientSearchPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "search_input",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "searchbox[name='Search patients...']",
+        "elementActionMethods": "setText,getValue,clearText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 10000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "patient_link",
+        "elementType": "Link",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "link[name='${patient_name}']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "locatorChain": "first",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        },
+        "isDynamic": true,
+        "dynamicParameter": "patient_name"
+      }
+    ]
+  }
+]
+```
+
+**Generated POM Method:**
+```python
+def click_link_patient_link(self, patient_name):
+    # Wait for element to be visible
+    self.do.wait_for_visible(self.link_patient_link_dynamic.format(patient_name), timeout=30000)
+    # Using first locator chaining
+    self.do.click_first(self.link_patient_link_dynamic.format(patient_name))
+    return self
+```
+
+**Step Definition Usage (✅ JSON-Driven Approach):**
+```python
+@when('the user searches for patient "{patient_name}" and clicks the first result')
+def search_and_select_patient(page, patient_search_page, patient_name, logger):
+    logger.info(f"Searching for patient: {patient_name}")
+    patient_search_page.input_text_tb_search_input(patient_name)
+    page.keyboard.press("Enter")
+    # Wait and click handled automatically by waitAction and locatorChain in JSON
+    # NO hardcoded locators - uses class variable: self.link_patient_link_dynamic.format(patient_name)
+    patient_search_page.click_link_patient_link_dynamic(patient_name)
+    logger.info(f"Clicked patient link: {patient_name}")
+```
+
+**❌ WRONG - Hardcoded Approach (DO NOT USE):**
+```python
+# ❌ NEVER do this - hardcoded locators break JSON-driven pattern
+page.get_by_role("link", name=patient_name).first.wait_for(state="visible", timeout=30000)
+page.get_by_role("link", name=patient_name).first.click()
+```
+
+### Example 2: Wait for Loading Spinner to Disappear
+
+**Scenario:** Click a button and wait for a loading spinner to disappear before proceeding.
+
+**Page JSON:**
+```json
+{
+  "elementName": "submit_button",
+  "elementType": "Button",
+  "locatorIdentifierType": "role",
+  "locatorIdentifierValue": "button[name='Submit']",
+  "elementActionMethods": "click",
+  "elementVerificationMethods": "verifyIsElementPresent",
+  "waitAction": {
+    "type": "wait_for_visible",
+    "timeout": 10000,
+    "state": "visible"
+  }
+},
+{
+  "elementName": "loading_spinner",
+  "elementType": "Div",
+  "locatorIdentifierType": "css_selector",
+  "locatorIdentifierValue": "[data-test='loading-indicator']",
+  "elementActionMethods": "getText",
+  "elementVerificationMethods": "verifyIsElementPresent",
+  "waitAction": {
+    "type": "wait_for_hidden",
+    "timeout": 20000,
+    "state": "hidden"
+  }
+}
+```
+
+**Generated POM Methods:**
+```python
+def click_btn_submit_button(self):
+    # Wait for element to be visible
+    self.do.wait_for_visible(self.btn_submit_button, timeout=10000)
+    self.do.click(self.btn_submit_button)
+    return self
+
+def get_text_div_loading_spinner(self):
+    # Wait for element to be hidden
+    self.do.wait_for_hidden(self.div_loading_spinner, timeout=20000)
+    return self.do.get_text(self.div_loading_spinner)
+```
+
+**Step Definition Usage:**
+```python
+@when('the user submits the form')
+def submit_form(page, form_page, logger):
+    logger.info("Clicking submit button")
+    form_page.click_btn_submit_button()
+    logger.info("Waiting for loading spinner to disappear")
+    form_page.get_text_div_loading_spinner()  # This waits for spinner to hide
+    logger.info("Form submitted successfully")
+```
+
+### Example 3: Multiple Buttons with Same Text (Strict Mode Violation)
+
+**Scenario:** Multiple "More Tabs" buttons exist on the page, need to click the first one.
+
+**Page JSON:**
+```json
+{
+  "elementName": "more_tabs_button",
+  "elementType": "Button",
+  "locatorIdentifierType": "role",
+  "locatorIdentifierValue": "button[name='More Tabs']",
+  "elementActionMethods": "click,getText,getAttribute",
+  "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+  "locatorChain": "first",
+  "waitAction": {
+    "type": "wait_for_visible",
+    "timeout": 10000,
+    "state": "visible"
+  }
+}
+```
+
+**Generated POM Method:**
+```python
+def click_btn_more_tabs_button(self):
+    # Wait for element to be visible
+    self.do.wait_for_visible(self.btn_more_tabs_button, timeout=10000)
+    # Using first locator chaining
+    self.do.click_first(self.btn_more_tabs_button)
+    return self
+```
+
+**Step Definition Usage:**
+```python
+@when('the user clicks the More Tabs button')
+def click_more_tabs(page, patient_detail_page, logger):
+    logger.info("Clicking More Tabs button")
+    patient_detail_page.click_btn_more_tabs_button()
+    # Wait for menu to appear
+    page.get_by_role("menuitem", name="Care Plan").first.wait_for(state="visible", timeout=20000)
+    logger.info("More Tabs menu opened")
+```
+
+### Example 4: Dynamic Table Row Selection
+
+**Scenario:** Select a row in a table based on dynamic content (e.g., account ID).
+
+**Page JSON:**
+```json
+{
+  "elementName": "account_row",
+  "elementType": "Div",
+  "locatorIdentifierType": "css_selector",
+  "locatorIdentifierValue": "[data-account-id='${account_id}']",
+  "elementActionMethods": "click,getText",
+  "elementVerificationMethods": "verifyIsElementPresent",
+  "locatorChain": "first",
+  "waitAction": {
+    "type": "wait_for_visible",
+    "timeout": 30000,
+    "state": "visible"
+  },
+  "isDynamic": true,
+  "dynamicParameter": "account_id"
+}
+```
+
+**Generated POM Method:**
+```python
+def click_div_account_row(self, account_id):
+    # Wait for element to be visible
+    self.do.wait_for_visible(self.div_account_row_dynamic.format(account_id), timeout=30000)
+    # Using first locator chaining
+    self.do.click_first(self.div_account_row_dynamic.format(account_id))
+    return self
+```
+
 ## Complete E2E Workflow Example
 
 ### User Request Example

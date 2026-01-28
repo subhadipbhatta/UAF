@@ -51,7 +51,41 @@
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "button[name='More Tabs']",
         "elementActionMethods": "click,getText,getAttribute",
-        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "locatorChain": "first",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 10000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "care_plan_menu_item",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "menuitem[name='Care Plan']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "locatorChain": "first",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 20000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "patient_card_text",
+        "elementType": "Label",
+        "locatorIdentifierType": "text",
+        "locatorIdentifierValue": "Patient Card",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
       },
       {
         "elementName": "details_tab",

@@ -555,3 +555,120 @@ class BaseActionsPlaywright:
         """
         logger.debug("Switched to parent frame")
         return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def wait_for_visible(self, locator_string, timeout: int = 30000):
+        """
+        Wait for an element to be visible.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            timeout (int): Timeout in milliseconds (default: 30000)
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.wait_for(state="visible", timeout=timeout)
+        logger.debug(f"Waited for element to be visible: {locator_string} (timeout: {timeout}ms)")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def wait_for_hidden(self, locator_string, timeout: int = 30000):
+        """
+        Wait for an element to be hidden.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            timeout (int): Timeout in milliseconds (default: 30000)
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.wait_for(state="hidden", timeout=timeout)
+        logger.debug(f"Waited for element to be hidden: {locator_string} (timeout: {timeout}ms)")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def wait_for_attached(self, locator_string, timeout: int = 30000):
+        """
+        Wait for an element to be attached to the DOM.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            timeout (int): Timeout in milliseconds (default: 30000)
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.wait_for(state="attached", timeout=timeout)
+        logger.debug(f"Waited for element to be attached: {locator_string} (timeout: {timeout}ms)")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def wait_for_detached(self, locator_string, timeout: int = 30000):
+        """
+        Wait for an element to be detached from the DOM.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            timeout (int): Timeout in milliseconds (default: 30000)
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.wait_for(state="detached", timeout=timeout)
+        logger.debug(f"Waited for element to be detached: {locator_string} (timeout: {timeout}ms)")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def click_first(self, locator_string):
+        """
+        Click the first element matching the locator.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator_with_chain(locator_string, chain="first")
+        locator.click()
+        logger.debug(f"Clicked first element: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def click_nth(self, locator_string, index: int):
+        """
+        Click the nth element matching the locator (0-indexed).
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            index (int): Zero-based index of the element
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator_with_chain(locator_string, chain="nth", chain_index=index)
+        locator.click()
+        logger.debug(f"Clicked nth element (index={index}): {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_text_first(self, locator_string):
+        """
+        Get text from the first element matching the locator.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            str: Text content of the first element
+        """
+        locator = self.locate.get_locator_with_chain(locator_string, chain="first")
+        text = locator.inner_text()
+        logger.debug(f"Got text '{text}' from first element: {locator_string}")
+        return text
