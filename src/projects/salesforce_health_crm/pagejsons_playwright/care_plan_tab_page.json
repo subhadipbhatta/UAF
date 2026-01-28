@@ -1,0 +1,50 @@
+[
+  {
+    "pageName": "CarePlanTabPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "care_plan_menu_item",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "menuitem[name='Care Plan']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "new_care_plan_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='New Care Plan']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "care_plan_status_combobox",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Care Plan Status']",
+        "elementActionMethods": "selectByValue,selectByText,getAllSelectedValues",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "refresh_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Refresh']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "care_plan_tab",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "tab[name='Care Plan']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      }
+    ]
+  }
+]

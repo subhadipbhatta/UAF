@@ -1,0 +1,90 @@
+[
+  {
+    "pageName": "CarePlanComponentsPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "select_care_plan_components_heading",
+        "elementType": "Label",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "heading[name='Select Care Plan Components']",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
+      },
+      {
+        "elementName": "care_plan_name_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Care Plan Name']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+      },
+      {
+        "elementName": "start_date_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Start Date']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+      },
+      {
+        "elementName": "end_date_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='End Date']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue"
+      },
+      {
+        "elementName": "start_date_picker_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Select Date']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "related_case_combobox",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Related Case']",
+        "elementActionMethods": "selectByValue,selectByText,getAllSelectedValues",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "related_clinical_service_request_combobox",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Related Clinical Service Request']",
+        "elementActionMethods": "selectByValue,selectByText,getAllSelectedValues",
+        "elementVerificationMethods": "verifyIsElementPresent"
+      },
+      {
+        "elementName": "previous_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Previous']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "save_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Save']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "care_plan_heading",
+        "elementType": "Label",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "heading[name='Care Plan']",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
+      }
+    ]
+  }
+]

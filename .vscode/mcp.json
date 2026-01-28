@@ -1,1 +1,19 @@
-
+{
+  "inputs": [],
+  "servers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--browser",
+        "chromium",
+        "--caps",
+        "tabs,pdf,history,wait,files,install"
+      ],
+      "env": { "PLAYWRIGHT_MCP_CAPS": "{\"browserAutomation\":true,\"launchOptions\":{\"headless\":false,\"args\":[\"--disable-save-password-bubble\",\"--disable-password-manager-reauthentication\",\"--disable-features=AutofillServerCommunication\"]}}"
+    }
+  },
+  
+      
+  }
+}

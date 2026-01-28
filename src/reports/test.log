@@ -27,3 +27,16 @@
 2026-01-25 20:28:42 - [INFO] - SAUCEDEMO_BDD - conftest.py:212 - SCENARIO STARTED: Remove item from cart and verify cart is updated
 2026-01-25 20:28:42 - [INFO] - SAUCEDEMO_BDD - conftest.py:213 - Feature: Cart Item Removal
 2026-01-25 20:28:42 - [INFO] - SAUCEDEMO_BDD - conftest.py:214 - ================================================================================
+2026-01-27 12:46:36 - [INFO] - BDD_TEST - conftest.py:143 - SCENARIO STARTED: Complete checkout with two products
+2026-01-27 12:46:36 - [INFO] - BDD_TEST - conftest.py:27 - ================================================================================
+2026-01-27 12:46:36 - [INFO] - BDD_TEST - conftest.py:28 - BDD TEST SESSION STARTED
+2026-01-27 12:46:36 - [INFO] - BDD_TEST - conftest.py:29 - ================================================================================
+2026-01-27 12:46:36 - [INFO] - BDD_TEST - test_saucedemo_checkout_steps.py:72 - Verifying application is running
+2026-01-27 12:46:36 - [INFO] - BDD_TEST - conftest.py:39 - Loading configuration properties
+2026-01-27 12:46:36 - [ERROR] - BDD_TEST - conftest.py:135 - STEP FAILED: Given the user is on the SauceDemo login page
+2026-01-27 12:46:36 - [ERROR] - BDD_TEST - conftest.py:136 - Feature: SauceDemo Complete Checkout Flow, Scenario: Complete checkout with two products
+2026-01-27 12:46:36 - [ERROR] - BDD_TEST - conftest.py:137 - Error: File not found: C:\Users\PawanKumarSingh\hc_agent\hcsc_simplified\src\configuration\environments\qa.ini
+2026-01-27 12:46:36 - [INFO] - BDD_TEST - conftest.py:149 - SCENARIO COMPLETED: Complete checkout with two products
+2026-01-27 12:46:37 - [INFO] - BDD_TEST - conftest.py:31 - ================================================================================
+2026-01-27 12:46:37 - [INFO] - BDD_TEST - conftest.py:32 - BDD TEST SESSION COMPLETED
+2026-01-27 12:46:37 - [INFO] - BDD_TEST - conftest.py:33 - ================================================================================

@@ -1,0 +1,384 @@
+2026-01-27 15:06:52 - [INFO] - BDD_TEST - conftest.py:155 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:06:52 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 15:06:52 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 15:06:52 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 15:06:52 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 15:06:52 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 15:06:52 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 15:06:52 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 15:06:53 - [INFO] - BDD_TEST - conftest.py:101 - Playwright browser initialized
+2026-01-27 15:06:53 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 15:06:58 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 15:06:58 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 15:07:02 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:115 - Waiting 20 seconds for manual OTP/verification entry (if required)...
+2026-01-27 15:07:22 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:119 - Logged in successfully
+2026-01-27 15:07:22 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:255 - Verifying user is logged in
+2026-01-27 15:07:22 - [ERROR] - BDD_TEST - conftest.py:147 - STEP FAILED: Then the user should be logged into Salesforce Health Cloud
+2026-01-27 15:07:22 - [ERROR] - BDD_TEST - conftest.py:148 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:07:22 - [ERROR] - BDD_TEST - conftest.py:149 - Error: Not logged in - App Launcher not visible
+assert False
+ +  where False = is_visible()
+ +    where is_visible = <Locator frame=<Frame name= url='https://amazoncominc70.my.salesforce.com/_ui/identity/verification/method/EmailVerificationFinishUi/e?vcsrf=PwOY6kjFThPMgcyYCHSCHlPTZs89D1QYYqC4vysgBVPSQm1SwwIvVhGvHb0BK3FdWMrxEcVPlG9ENmN8GM2T6k2jphyVqh79QuVXWkb6H19As90jZQWAWCSTXsF4OOcRIUfgMkrqikYjJvdxnfyQN_6OvuhT38F79aO57zhk2M4-7w69ZErhVRT90v042NFt5eW5iGnMrH9_IZPfVTr2orBaQvz7cP6KOse4TG_Kd5N3aFS2TG6ZeIbltn5mCYm3XAdYo2Qmm3GPx_Ug_M15ja2UD-ALw8xf1bvdjsFHzJ1f-NXai7VIIl-t6HiwxLf7sp--t9IIDuCijkLUEGwCm8DaHDgwJuGd11Xq4lJAx_Zj2lebazXWfbhAoeCCthswPR4SYUFQo-DtU1V9d3oYLAXgPHgMplHbQqB0JsU4iJS07Ggv2nHeire-jwjUB-ZPRZstfWysIBOtri4e1BKmI6ZVo-_irLfaWn7ZjSStYtLBHINz3N1B-9JTkgt09A0Y6-AhGvwuo4Gj0nz7LWmxPDe3xlnqCzVNlHB8cIIdmESnHazJ2UAf9sWKs7ToSA0yA_UZMnJNeE9MtrrxjwqfudyBqNB2yl7WCLYIgQwnQLqVMFIpvu1CPpw87Omnss1s7hO1QZzR5_6SDwUeWDXCRyrueDNdfIY8KCjG_z7xzhA%3D&vpol=ic&vflid=0&vfgrp=764143719&retURL=%2Fsecur%2Ffrontdoor.jsp%3Fallp%3D1%26cshc%3DN000009doP0N00000srhfe%26apv%3D1%26display%3Dpage%26ucs%3D1'> selector='internal:role=button[name="App Launcher"i]'>.is_visible
+ +      where <Locator frame=<Frame name= url='https://amazoncominc70.my.salesforce.com/_ui/identity/verification/method/EmailVerificationFinishUi/e?vcsrf=PwOY6kjFThPMgcyYCHSCHlPTZs89D1QYYqC4vysgBVPSQm1SwwIvVhGvHb0BK3FdWMrxEcVPlG9ENmN8GM2T6k2jphyVqh79QuVXWkb6H19As90jZQWAWCSTXsF4OOcRIUfgMkrqikYjJvdxnfyQN_6OvuhT38F79aO57zhk2M4-7w69ZErhVRT90v042NFt5eW5iGnMrH9_IZPfVTr2orBaQvz7cP6KOse4TG_Kd5N3aFS2TG6ZeIbltn5mCYm3XAdYo2Qmm3GPx_Ug_M15ja2UD-ALw8xf1bvdjsFHzJ1f-NXai7VIIl-t6HiwxLf7sp--t9IIDuCijkLUEGwCm8DaHDgwJuGd11Xq4lJAx_Zj2lebazXWfbhAoeCCthswPR4SYUFQo-DtU1V9d3oYLAXgPHgMplHbQqB0JsU4iJS07Ggv2nHeire-jwjUB-ZPRZstfWysIBOtri4e1BKmI6ZVo-_irLfaWn7ZjSStYtLBHINz3N1B-9JTkgt09A0Y6-AhGvwuo4Gj0nz7LWmxPDe3xlnqCzVNlHB8cIIdmESnHazJ2UAf9sWKs7ToSA0yA_UZMnJNeE9MtrrxjwqfudyBqNB2yl7WCLYIgQwnQLqVMFIpvu1CPpw87Omnss1s7hO1QZzR5_6SDwUeWDXCRyrueDNdfIY8KCjG_z7xzhA%3D&vpol=ic&vflid=0&vfgrp=764143719&retURL=%2Fsecur%2Ffrontdoor.jsp%3Fallp%3D1%26cshc%3DN000009doP0N00000srhfe%26apv%3D1%26display%3Dpage%26ucs%3D1'> selector='internal:role=button[name="App Launcher"i]'> = get_by_role('button', name='App Launcher')
+ +        where get_by_role = <Page url='https://amazoncominc70.my.salesforce.com/_ui/identity/verification/method/EmailVerificationFinishUi/e?vcsrf=PwOY6kjFThPMgcyYCHSCHlPTZs89D1QYYqC4vysgBVPSQm1SwwIvVhGvHb0BK3FdWMrxEcVPlG9ENmN8GM2T6k2jphyVqh79QuVXWkb6H19As90jZQWAWCSTXsF4OOcRIUfgMkrqikYjJvdxnfyQN_6OvuhT38F79aO57zhk2M4-7w69ZErhVRT90v042NFt5eW5iGnMrH9_IZPfVTr2orBaQvz7cP6KOse4TG_Kd5N3aFS2TG6ZeIbltn5mCYm3XAdYo2Qmm3GPx_Ug_M15ja2UD-ALw8xf1bvdjsFHzJ1f-NXai7VIIl-t6HiwxLf7sp--t9IIDuCijkLUEGwCm8DaHDgwJuGd11Xq4lJAx_Zj2lebazXWfbhAoeCCthswPR4SYUFQo-DtU1V9d3oYLAXgPHgMplHbQqB0JsU4iJS07Ggv2nHeire-jwjUB-ZPRZstfWysIBOtri4e1BKmI6ZVo-_irLfaWn7ZjSStYtLBHINz3N1B-9JTkgt09A0Y6-AhGvwuo4Gj0nz7LWmxPDe3xlnqCzVNlHB8cIIdmESnHazJ2UAf9sWKs7ToSA0yA_UZMnJNeE9MtrrxjwqfudyBqNB2yl7WCLYIgQwnQLqVMFIpvu1CPpw87Omnss1s7hO1QZzR5_6SDwUeWDXCRyrueDNdfIY8KCjG_z7xzhA%3D&vpol=ic&vflid=0&vfgrp=764143719&retURL=%2Fsecur%2Ffrontdoor.jsp%3Fallp%3D1%26cshc%3DN000009doP0N00000srhfe%26apv%3D1%26display%3Dpage%26ucs%3D1'>.get_by_role
+2026-01-27 15:07:22 - [INFO] - BDD_TEST - conftest.py:161 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:07:22 - [INFO] - BDD_TEST - conftest.py:105 - Closing Playwright browser
+2026-01-27 15:07:22 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 15:07:22 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 15:07:22 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 15:08:18 - [INFO] - BDD_TEST - conftest.py:155 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:08:18 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 15:08:18 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 15:08:18 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 15:08:18 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 15:08:18 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 15:08:18 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 15:08:18 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 15:08:18 - [INFO] - BDD_TEST - conftest.py:101 - Playwright browser initialized
+2026-01-27 15:08:18 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 15:08:24 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 15:08:24 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 15:08:28 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:115 - Waiting 50 seconds for manual OTP/verification entry (if required)...
+2026-01-27 15:10:18 - [ERROR] - BDD_TEST - conftest.py:147 - STEP FAILED: When the user logs in with username "amit_mittal-qpmg@force.com" and password "epam@1234"
+2026-01-27 15:10:18 - [ERROR] - BDD_TEST - conftest.py:148 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:10:18 - [ERROR] - BDD_TEST - conftest.py:149 - Error: Timeout 60000ms exceeded.
+2026-01-27 15:10:18 - [INFO] - BDD_TEST - conftest.py:161 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:10:18 - [INFO] - BDD_TEST - conftest.py:105 - Closing Playwright browser
+2026-01-27 15:10:18 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 15:10:18 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 15:10:18 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 15:10:43 - [INFO] - BDD_TEST - conftest.py:155 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:10:43 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 15:10:43 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 15:10:43 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 15:10:43 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 15:10:44 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 15:10:44 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 15:10:44 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 15:10:44 - [INFO] - BDD_TEST - conftest.py:101 - Playwright browser initialized
+2026-01-27 15:10:44 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 15:10:49 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 15:10:49 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 15:10:52 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:115 - Waiting 50 seconds for manual OTP/verification entry (if required)...
+2026-01-27 15:13:42 - [WARNING] - BDD_TEST - test_salesforce_health_crm_steps.py:122 - Page load timeout after OTP wait: Timeout 120000ms exceeded.
+2026-01-27 15:13:42 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:125 - Logged in successfully
+2026-01-27 15:13:42 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:261 - Verifying user is logged in
+2026-01-27 15:14:42 - [ERROR] - BDD_TEST - conftest.py:147 - STEP FAILED: Then the user should be logged into Salesforce Health Cloud
+2026-01-27 15:14:42 - [ERROR] - BDD_TEST - conftest.py:148 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:14:42 - [ERROR] - BDD_TEST - conftest.py:149 - Error: Timeout 60000ms exceeded.
+2026-01-27 15:14:42 - [INFO] - BDD_TEST - conftest.py:161 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:14:42 - [INFO] - BDD_TEST - conftest.py:105 - Closing Playwright browser
+2026-01-27 15:14:43 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 15:14:43 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 15:14:43 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 15:16:25 - [INFO] - BDD_TEST - conftest.py:155 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:16:25 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 15:16:25 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 15:16:25 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 15:16:25 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 15:16:26 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 15:16:26 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 15:16:26 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 15:16:26 - [INFO] - BDD_TEST - conftest.py:101 - Playwright browser initialized
+2026-01-27 15:16:26 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 15:16:32 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 15:16:32 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 15:16:36 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:115 - Waiting 50 seconds for manual OTP/verification entry (if required)...
+2026-01-27 15:17:26 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:125 - Logged in successfully
+2026-01-27 15:17:26 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:261 - Verifying user is logged in
+2026-01-27 15:18:26 - [ERROR] - BDD_TEST - conftest.py:147 - STEP FAILED: Then the user should be logged into Salesforce Health Cloud
+2026-01-27 15:18:26 - [ERROR] - BDD_TEST - conftest.py:148 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:18:26 - [ERROR] - BDD_TEST - conftest.py:149 - Error: Timeout 60000ms exceeded.
+2026-01-27 15:18:26 - [INFO] - BDD_TEST - conftest.py:161 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:18:26 - [INFO] - BDD_TEST - conftest.py:105 - Closing Playwright browser
+2026-01-27 15:18:26 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 15:18:26 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 15:18:26 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 15:23:56 - [INFO] - BDD_TEST - conftest.py:155 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:23:56 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 15:23:56 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 15:23:56 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 15:23:56 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 15:23:56 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 15:23:56 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 15:23:56 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 15:23:57 - [INFO] - BDD_TEST - conftest.py:101 - Playwright browser initialized
+2026-01-27 15:23:57 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 15:24:03 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 15:24:03 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 15:24:07 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:115 - Waiting 50 seconds for manual OTP/verification entry (if required)...
+2026-01-27 15:24:57 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:125 - Logged in successfully
+2026-01-27 15:24:57 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:266 - Verifying user is logged in
+2026-01-27 15:24:57 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:270 - User is logged in successfully
+2026-01-27 15:24:57 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:131 - Navigating to Accounts list
+2026-01-27 15:25:27 - [ERROR] - BDD_TEST - conftest.py:147 - STEP FAILED: When the user navigates to Accounts list
+2026-01-27 15:25:27 - [ERROR] - BDD_TEST - conftest.py:148 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:25:27 - [ERROR] - BDD_TEST - conftest.py:149 - Error: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("link", name="Accounts")
+
+2026-01-27 15:25:27 - [INFO] - BDD_TEST - conftest.py:161 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:25:27 - [INFO] - BDD_TEST - conftest.py:105 - Closing Playwright browser
+2026-01-27 15:25:28 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 15:25:28 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 15:25:28 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 15:26:04 - [INFO] - BDD_TEST - conftest.py:155 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:26:04 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 15:26:04 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 15:26:04 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 15:26:04 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 15:26:04 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 15:26:04 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 15:26:04 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 15:26:04 - [INFO] - BDD_TEST - conftest.py:101 - Playwright browser initialized
+2026-01-27 15:26:04 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 15:26:11 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 15:26:11 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 15:26:14 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:115 - Waiting 50 seconds for manual OTP/verification entry (if required)...
+2026-01-27 15:26:23 - [ERROR] - BDD_TEST - conftest.py:147 - STEP FAILED: When the user logs in with username "amit_mittal-qpmg@force.com" and password "epam@1234"
+2026-01-27 15:26:23 - [ERROR] - BDD_TEST - conftest.py:148 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:26:23 - [ERROR] - BDD_TEST - conftest.py:149 - Error: Page.wait_for_timeout: Target page, context or browser has been closed
+2026-01-27 15:26:23 - [INFO] - BDD_TEST - conftest.py:161 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:26:23 - [INFO] - BDD_TEST - conftest.py:105 - Closing Playwright browser
+2026-01-27 15:26:23 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 15:26:23 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 15:26:23 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 15:29:13 - [INFO] - BDD_TEST - conftest.py:155 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:29:13 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 15:29:13 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 15:29:13 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 15:29:13 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 15:29:13 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 15:29:13 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 15:29:13 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 15:29:14 - [INFO] - BDD_TEST - conftest.py:101 - Playwright browser initialized
+2026-01-27 15:29:14 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 15:29:19 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 15:29:19 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 15:29:23 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:115 - Waiting 50 seconds for manual OTP/verification entry (if required)...
+2026-01-27 15:29:23 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:116 - Please complete email verification in the browser if prompted...
+2026-01-27 15:29:42 - [ERROR] - BDD_TEST - test_salesforce_health_crm_steps.py:121 - Error during OTP wait: Page.wait_for_timeout: Target page, context or browser has been closed
+2026-01-27 15:29:42 - [ERROR] - BDD_TEST - conftest.py:147 - STEP FAILED: When the user logs in with username "amit_mittal-qpmg@force.com" and password "epam@1234"
+2026-01-27 15:29:42 - [ERROR] - BDD_TEST - conftest.py:148 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:29:42 - [ERROR] - BDD_TEST - conftest.py:149 - Error: Page.wait_for_timeout: Target page, context or browser has been closed
+2026-01-27 15:29:42 - [INFO] - BDD_TEST - conftest.py:161 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 15:29:42 - [INFO] - BDD_TEST - conftest.py:105 - Closing Playwright browser
+2026-01-27 15:29:42 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 15:29:42 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 15:29:42 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 16:09:46 - [INFO] - BDD_TEST - conftest.py:155 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:09:46 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 16:09:46 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 16:09:46 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 16:09:46 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 16:09:46 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 16:09:46 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 16:09:46 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 16:09:47 - [INFO] - BDD_TEST - conftest.py:101 - Playwright browser initialized
+2026-01-27 16:09:47 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 16:09:51 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 16:09:51 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 16:09:55 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:115 - ================================================================================
+2026-01-27 16:09:55 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:116 - MANUAL ACTION REQUIRED:
+2026-01-27 16:09:55 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:117 - If prompted, please complete email verification in the browser window.
+2026-01-27 16:09:55 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:118 - DO NOT close the browser window during this time.
+2026-01-27 16:09:55 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:119 - Waiting 50 seconds for manual OTP/verification entry...
+2026-01-27 16:09:55 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:120 - ================================================================================
+2026-01-27 16:10:00 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:129 - Wait progress: 5 / 50 seconds elapsed...
+2026-01-27 16:10:05 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:129 - Wait progress: 10 / 50 seconds elapsed...
+2026-01-27 16:10:10 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:129 - Wait progress: 15 / 50 seconds elapsed...
+2026-01-27 16:10:15 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:129 - Wait progress: 20 / 50 seconds elapsed...
+2026-01-27 16:10:20 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:129 - Wait progress: 25 / 50 seconds elapsed...
+2026-01-27 16:10:25 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:129 - Wait progress: 30 / 50 seconds elapsed...
+2026-01-27 16:10:30 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:129 - Wait progress: 35 / 50 seconds elapsed...
+2026-01-27 16:10:35 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:129 - Wait progress: 40 / 50 seconds elapsed...
+2026-01-27 16:10:40 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:129 - Wait progress: 45 / 50 seconds elapsed...
+2026-01-27 16:10:45 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:129 - Wait progress: 50 / 50 seconds elapsed...
+2026-01-27 16:10:45 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:135 - OTP wait completed, proceeding with test...
+2026-01-27 16:10:45 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:276 - Verifying user is logged in
+2026-01-27 16:11:45 - [ERROR] - BDD_TEST - test_salesforce_health_crm_steps.py:282 - App Launcher not found - possible verification page or login failure: Locator.wait_for: Timeout 60000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="App Launcher") to be visible
+
+2026-01-27 16:11:45 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:283 - Current URL: https://amazoncominc70.my.salesforce.com/_ui/identity/verification/method/EmailVerificationStartUi/e?vcsrf=jAzHWVjx5GqP7-fiDfY-IS0xH85QnA7pWd7EzKwscRve_giXyyokz2-YVcI8RpI9iXxEmQGlOonihx3MAImWgHaSg-uXF13hzwXVFq1yq5k88ssfSDq0LzhH_9Y0QJAS9skJ5Osk5pf7zYa9ITX8_olYc7nz5Pb5eKG3GVSBUyL3Uvr5v-y5fNFbP6744qk2lkM2ZQ3cYY6Vtd1WrTAEuGAGHBRJYCPEcMNrxosgri6ScHCXtVNRcTGQH0OXObb13HtWWbAWScUcHQn3GJmVihGXYAZYXV9w1fYCdDxXG7Zf45t8xflOlmliUJ3TvG_kGuw1Hp2zBm6zivjmbwLAoR4GF3Ovrgfpi_tRsX_gVXCwfUeDUH7zeG5mBqsYMOOzzIvR-oweiOdk1yNmjlvYNum8JA1V_gORILA7C5kbdlzLIt9W57fv0Gd5NgaHhCJ5VsAQu4MtUMzLEiU0CIBkKKjbLw3oGp-MkQg3argJ-ZZUhYiGi4XHhS0b1QPfGnDsx7GHWZqso_sQp5vyUuxii4Cb18dqbuKLWidxk-35oiP_mA5mPf5MHpsbO3R6xrNI3SZocdEdOqjsPu5jndA8X9q4JCGm5Huv9XRA-0Disvc-2dr3Qn7Mo5p5w3Ae3me6-Gjr_BI2Ir0lYArpetP1i1KcGDHyor1N-WLdgIvmHMc%3D&vpol=ic&vflid=0&vfgrp=1550331738&retURL=%2Fsecur%2Ffrontdoor.jsp%3Fallp%3D1%26cshc%3DN000009doP0N00000srhfe%26apv%3D1%26display%3Dpage%26ucs%3D1
+2026-01-27 16:11:45 - [ERROR] - BDD_TEST - conftest.py:147 - STEP FAILED: Then the user should be logged into Salesforce Health Cloud
+2026-01-27 16:11:45 - [ERROR] - BDD_TEST - conftest.py:148 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:11:45 - [ERROR] - BDD_TEST - conftest.py:149 - Error: Not logged in - App Launcher not visible
+2026-01-27 16:11:45 - [INFO] - BDD_TEST - conftest.py:161 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:11:46 - [INFO] - BDD_TEST - conftest.py:105 - Closing Playwright browser
+2026-01-27 16:11:46 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 16:11:46 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 16:11:46 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 16:26:06 - [INFO] - BDD_TEST - conftest.py:155 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:26:06 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 16:26:06 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 16:26:06 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 16:26:06 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 16:26:06 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 16:26:06 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 16:26:06 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 16:26:07 - [INFO] - BDD_TEST - conftest.py:101 - Playwright browser initialized
+2026-01-27 16:26:07 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 16:26:12 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 16:26:12 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 16:26:16 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:118 - Checking page state after login...
+2026-01-27 16:26:16 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:123 - ================================================================================
+2026-01-27 16:26:16 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:124 - EMAIL VERIFICATION REQUIRED:
+2026-01-27 16:26:16 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:125 - Please complete email verification in the browser window.
+2026-01-27 16:26:16 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:126 - Waiting for you to complete verification...
+2026-01-27 16:26:16 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:127 - The test will automatically continue once you're logged in.
+2026-01-27 16:26:16 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:128 - ================================================================================
+2026-01-27 16:26:39 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:132 - Verification completed and logged in successfully
+2026-01-27 16:26:39 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:302 - Verifying user is logged in
+2026-01-27 16:26:39 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:307 - User is logged in successfully
+2026-01-27 16:26:39 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:148 - Navigating to Accounts list
+2026-01-27 16:27:09 - [ERROR] - BDD_TEST - conftest.py:147 - STEP FAILED: When the user navigates to Accounts list
+2026-01-27 16:27:09 - [ERROR] - BDD_TEST - conftest.py:148 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:27:09 - [ERROR] - BDD_TEST - conftest.py:149 - Error: Locator.wait_for: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("link", name="Accounts") to be visible
+
+2026-01-27 16:27:09 - [INFO] - BDD_TEST - conftest.py:161 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:27:09 - [INFO] - BDD_TEST - conftest.py:105 - Closing Playwright browser
+2026-01-27 16:27:09 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 16:27:09 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 16:27:09 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 16:27:36 - [INFO] - BDD_TEST - conftest.py:155 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:27:36 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 16:27:36 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 16:27:36 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 16:27:36 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 16:27:37 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 16:27:37 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 16:27:37 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 16:27:37 - [INFO] - BDD_TEST - conftest.py:101 - Playwright browser initialized
+2026-01-27 16:27:37 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 16:27:42 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 16:27:42 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 16:27:46 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:118 - Checking page state after login...
+2026-01-27 16:27:46 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:123 - ================================================================================
+2026-01-27 16:27:46 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:124 - EMAIL VERIFICATION REQUIRED:
+2026-01-27 16:27:46 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:125 - Please complete email verification in the browser window.
+2026-01-27 16:27:46 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:126 - Waiting for you to complete verification...
+2026-01-27 16:27:46 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:127 - The test will automatically continue once you're logged in.
+2026-01-27 16:27:46 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:128 - ================================================================================
+2026-01-27 16:28:11 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:132 - Verification completed and logged in successfully
+2026-01-27 16:28:11 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:325 - Verifying user is logged in
+2026-01-27 16:28:11 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:330 - User is logged in successfully
+2026-01-27 16:28:11 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:148 - Navigating to Accounts list
+2026-01-27 16:28:11 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:160 - Accounts link not directly visible, using App Launcher...
+2026-01-27 16:28:21 - [ERROR] - BDD_TEST - conftest.py:147 - STEP FAILED: When the user navigates to Accounts list
+2026-01-27 16:28:21 - [ERROR] - BDD_TEST - conftest.py:148 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:28:21 - [ERROR] - BDD_TEST - conftest.py:149 - Error: Locator.wait_for: Timeout 10000ms exceeded.
+Call log:
+  - waiting for get_by_placeholder("Search apps and items...") to be visible
+
+2026-01-27 16:28:21 - [INFO] - BDD_TEST - conftest.py:161 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:28:21 - [INFO] - BDD_TEST - conftest.py:105 - Closing Playwright browser
+2026-01-27 16:28:22 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 16:28:22 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 16:28:22 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 16:28:53 - [INFO] - BDD_TEST - conftest.py:155 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:28:53 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 16:28:53 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 16:28:53 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 16:28:53 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 16:28:53 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 16:28:53 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 16:28:53 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 16:28:54 - [INFO] - BDD_TEST - conftest.py:101 - Playwright browser initialized
+2026-01-27 16:28:54 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 16:28:59 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 16:28:59 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 16:29:02 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:118 - Checking page state after login...
+2026-01-27 16:29:02 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:123 - ================================================================================
+2026-01-27 16:29:02 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:124 - EMAIL VERIFICATION REQUIRED:
+2026-01-27 16:29:02 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:125 - Please complete email verification in the browser window.
+2026-01-27 16:29:02 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:126 - Waiting for you to complete verification...
+2026-01-27 16:29:02 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:127 - The test will automatically continue once you're logged in.
+2026-01-27 16:29:02 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:128 - ================================================================================
+2026-01-27 16:29:25 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:132 - Verification completed and logged in successfully
+2026-01-27 16:29:25 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:331 - Verifying user is logged in
+2026-01-27 16:29:25 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:336 - User is logged in successfully
+2026-01-27 16:29:25 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:148 - Navigating to Accounts list
+2026-01-27 16:29:25 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:160 - Accounts link not directly visible, using App Launcher...
+2026-01-27 16:29:30 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:175 - Search box not found, looking for Accounts in app grid...
+2026-01-27 16:29:40 - [ERROR] - BDD_TEST - conftest.py:147 - STEP FAILED: When the user navigates to Accounts list
+2026-01-27 16:29:40 - [ERROR] - BDD_TEST - conftest.py:148 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:29:40 - [ERROR] - BDD_TEST - conftest.py:149 - Error: Locator.wait_for: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("one-app-launcher-item").filter(has_text="Accounts").first to be visible
+
+2026-01-27 16:29:40 - [INFO] - BDD_TEST - conftest.py:161 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:29:40 - [INFO] - BDD_TEST - conftest.py:105 - Closing Playwright browser
+2026-01-27 16:29:41 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 16:29:41 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 16:29:41 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 16:42:31 - [INFO] - BDD_TEST - conftest.py:159 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:42:31 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 16:42:31 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 16:42:31 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 16:42:31 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 16:42:32 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 16:42:32 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 16:42:32 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 16:42:32 - [ERROR] - BDD_TEST - conftest.py:151 - STEP FAILED: Given the user is on the Salesforce login page
+2026-01-27 16:42:32 - [ERROR] - BDD_TEST - conftest.py:152 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:42:32 - [ERROR] - BDD_TEST - conftest.py:153 - Error: BrowserType.launch() got an unexpected keyword argument 'user_data_dir'
+2026-01-27 16:42:32 - [INFO] - BDD_TEST - conftest.py:165 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:42:32 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 16:42:32 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 16:42:32 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 16:43:03 - [INFO] - BDD_TEST - conftest.py:159 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:43:03 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 16:43:03 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 16:43:03 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 16:43:03 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 16:43:03 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 16:43:03 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 16:43:03 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 16:43:04 - [ERROR] - BDD_TEST - conftest.py:151 - STEP FAILED: Given the user is on the Salesforce login page
+2026-01-27 16:43:04 - [ERROR] - BDD_TEST - conftest.py:152 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:43:04 - [ERROR] - BDD_TEST - conftest.py:153 - Error: 'BrowserContext' object has no attribute 'new_context'
+2026-01-27 16:43:04 - [INFO] - BDD_TEST - conftest.py:165 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:43:04 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 16:43:04 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 16:43:04 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================
+2026-01-27 16:43:26 - [INFO] - BDD_TEST - conftest.py:168 - SCENARIO STARTED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:43:26 - [INFO] - BDD_TEST - conftest.py:39 - ================================================================================
+2026-01-27 16:43:26 - [INFO] - BDD_TEST - conftest.py:40 - BDD TEST SESSION STARTED
+2026-01-27 16:43:26 - [INFO] - BDD_TEST - conftest.py:41 - ================================================================================
+2026-01-27 16:43:26 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:86 - Verifying Salesforce Health Cloud application is running
+2026-01-27 16:43:27 - [INFO] - BDD_TEST - conftest.py:51 - Loading configuration properties
+2026-01-27 16:43:27 - [INFO] - BDD_TEST - conftest.py:53 - Configuration loaded successfully
+2026-01-27 16:43:27 - [INFO] - BDD_TEST - conftest.py:60 - Initializing Playwright browser via PlaywrightManager
+2026-01-27 16:43:27 - [INFO] - BDD_TEST - conftest.py:113 - Playwright browser initialized
+2026-01-27 16:43:27 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:93 - Navigating to Salesforce login page
+2026-01-27 16:43:32 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:99 - Login page loaded successfully
+2026-01-27 16:43:32 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:109 - Logging in with username: amit_mittal-qpmg@force.com
+2026-01-27 16:43:36 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:118 - Checking page state after login...
+2026-01-27 16:43:36 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:123 - ================================================================================
+2026-01-27 16:43:36 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:124 - EMAIL VERIFICATION REQUIRED:
+2026-01-27 16:43:36 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:125 - Please complete email verification in the browser window.
+2026-01-27 16:43:36 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:126 - Waiting for you to complete verification...
+2026-01-27 16:43:36 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:127 - The test will automatically continue once you're logged in.
+2026-01-27 16:43:36 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:128 - ================================================================================
+2026-01-27 16:43:59 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:132 - Verification completed and logged in successfully
+2026-01-27 16:43:59 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:313 - Verifying user is logged in
+2026-01-27 16:43:59 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:318 - User is logged in successfully
+2026-01-27 16:43:59 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:148 - Navigating to Accounts list
+2026-01-27 16:43:59 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:154 - Navigating to Accounts URL: https://amazoncominc70.lightning.force.com/lightning/o/Account/list
+2026-01-27 16:44:00 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:160 - Accounts page loaded - heading visible
+2026-01-27 16:44:00 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:166 - Navigated to Accounts list
+2026-01-27 16:44:00 - [INFO] - BDD_TEST - test_salesforce_health_crm_steps.py:328 - Verifying Accounts list page is displayed
+2026-01-27 16:44:00 - [ERROR] - BDD_TEST - conftest.py:160 - STEP FAILED: Then the Accounts list page should be displayed
+2026-01-27 16:44:00 - [ERROR] - BDD_TEST - conftest.py:161 - Feature: Salesforce Health Cloud Care Plan Management, Scenario: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:44:00 - [ERROR] - BDD_TEST - conftest.py:162 - Error: Accounts list page not displayed
+assert False
+ +  where False = is_present_lb_accounts_heading()
+ +    where is_present_lb_accounts_heading = <projects.salesforce_health_crm.pageobjects.pw_pages.AccountsListPage.AccountsListPage object at 0x000001AA6CFD1810>.is_present_lb_accounts_heading
+2026-01-27 16:44:00 - [INFO] - BDD_TEST - conftest.py:174 - SCENARIO COMPLETED: Create Post-Surgery Recovery Care Plan for Patient John Doe
+2026-01-27 16:44:00 - [INFO] - BDD_TEST - conftest.py:117 - Closing Playwright browser
+2026-01-27 16:44:01 - [INFO] - BDD_TEST - conftest.py:43 - ================================================================================
+2026-01-27 16:44:01 - [INFO] - BDD_TEST - conftest.py:44 - BDD TEST SESSION COMPLETED
+2026-01-27 16:44:01 - [INFO] - BDD_TEST - conftest.py:45 - ================================================================================

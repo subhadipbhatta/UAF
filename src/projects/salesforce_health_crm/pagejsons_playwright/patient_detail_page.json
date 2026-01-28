@@ -1,0 +1,66 @@
+[
+  {
+    "pageName": "PatientDetailPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "patient_card_heading",
+        "elementType": "Label",
+        "locatorIdentifierType": "text",
+        "locatorIdentifierValue": "Patient Card",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
+      },
+      {
+        "elementName": "patient_name_label",
+        "elementType": "Label",
+        "locatorIdentifierType": "text",
+        "locatorIdentifierValue": "John Doe",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
+      },
+      {
+        "elementName": "phone_label",
+        "elementType": "Label",
+        "locatorIdentifierType": "text",
+        "locatorIdentifierValue": "Phone",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
+      },
+      {
+        "elementName": "email_link",
+        "elementType": "Link",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "link[name='john.doe@example.com']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
+      },
+      {
+        "elementName": "account_name_label",
+        "elementType": "Label",
+        "locatorIdentifierType": "text",
+        "locatorIdentifierValue": "Account Name",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyElementText,verifyIsElementPresent"
+      },
+      {
+        "elementName": "more_tabs_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='More Tabs']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      },
+      {
+        "elementName": "details_tab",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "tab[name='Details']",
+        "elementActionMethods": "click,getText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText"
+      }
+    ]
+  }
+]
