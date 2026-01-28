@@ -1,20 +1,123 @@
 # Salesforce-Specific Locator Strategies
 
+## ⚠️ CRITICAL: All Locators MUST Be in Page JSON
+
+**NEVER hardcode locators in step definitions or page objects!**
+
+### ✅ CORRECT Workflow:
+1. Browse with Playwright MCP server → Capture locators
+2. Convert MCP locators to Page JSON format (see examples below)
+3. Generate Page Objects: `python auto_pom_generator_playwright.py write`
+4. Use Page Object methods in step definitions
+
+### ❌ INCORRECT - Don't Copy-Paste MCP Locators:
+```python
+# ❌ WRONG - Hardcoded in step definition
+page.get_by_role("searchbox", name="Search this list...").first
+page.locator('article:has-text("Cases") button:has-text("New")').first
+page.get_by_role("combobox", name="Status").first
+```
+
+```python
+# ✅ CORRECT - Use Page Object method
+accounts_list = AccountsListPage(page)
+accounts_list.input_text_tb_search_box("John Doe")
+```
+
 ## Quick Reference
 
 ### ✅ DO THIS:
+- Convert ALL MCP locators to Page JSON format (see conversion examples below)
 - Use `role` locators with `name` attribute: `"role|button[name='New']"`
-- Use `css_selector` with `has-text()` for headings: `"css_selector|span:has-text('Accounts')"`
+- Use `css_selector` with `has-text()` for complex elements: `"css_selector|article:has-text(\"Cases\") button:has-text(\"New\")"`
 - Always add `waitAction` to elements (never use `networkidle`)
 - Add `locatorChain: "first"` when multiple elements match
 - Use page object methods in step definitions
 
 ### ❌ DON'T DO THIS:
+- Hardcode `page.get_by_role()` or `page.locator()` in step definitions
 - Use `networkidle` waits (will timeout in Salesforce)
 - Use CSS classes (change frequently)
 - Use XPath with positions (fragile)
-- Hardcode locators in step definitions
+- Copy-paste MCP locators directly into step definitions
 - Use `page.wait_for_load_state('networkidle')`
+
+## MCP Browser to Page JSON Conversion
+
+### Pattern 1: Role-Based Locators (Most Common)
+
+**MCP Output:**
+```python
+page.get_by_role("searchbox", name="Search this list...").first
+page.get_by_role("button", name="Save")
+page.get_by_role("combobox", name="Status").first
+page.get_by_role("link", name="John Doe").first
+```
+
+**Convert to Page JSON:**
+```json
+{
+  "elementName": "search_box",
+  "elementType": "TextBox",
+  "locatorIdentifierType": "role",
+  "locatorIdentifierValue": "searchbox[name='Search this list...']",
+  "locatorChain": "first",
+  "elementActionMethods": "inputText,clearText"
+},
+{
+  "elementName": "save_button",
+  "elementType": "Button",
+  "locatorIdentifierType": "role",
+  "locatorIdentifierValue": "button[name='Save']",
+  "elementActionMethods": "click"
+},
+{
+  "elementName": "status_dropdown",
+  "elementType": "ComboBox",
+  "locatorIdentifierType": "role",
+  "locatorIdentifierValue": "combobox[name='Status']",
+  "locatorChain": "first",
+  "elementActionMethods": "selectByText,getAllSelectedTexts"
+},
+{
+  "elementName": "patient_link_dynamic",
+  "elementType": "Link",
+  "locatorIdentifierType": "role",
+  "locatorIdentifierValue": "link[name='${patient_name}']",
+  "locatorChain": "first",
+  "isDynamic": true,
+  "dynamicParameter": "patient_name",
+  "elementActionMethods": "click"
+}
+```
+
+### Pattern 2: Complex CSS Selectors
+
+**MCP Output:**
+```python
+page.locator('article:has-text("Cases") button:has-text("New")').first
+page.locator('div.slds-modal.slds-fade-in-open')
+```
+
+**Convert to Page JSON:**
+```json
+{
+  "elementName": "new_case_button",
+  "elementType": "Button",
+  "locatorIdentifierType": "css_selector",
+  "locatorIdentifierValue": "article:has-text(\"Cases\") button:has-text(\"New\")",
+  "locatorChain": "first",
+  "elementActionMethods": "click"
+},
+{
+  "elementName": "edit_modal",
+  "elementType": "Div",
+  "locatorIdentifierType": "css_selector",
+  "locatorIdentifierValue": "div.slds-modal.slds-fade-in-open",
+  "elementActionMethods": "getText",
+  "waitAction": {"type": "wait_for_visible", "timeout": 10000, "state": "visible"}
+}
+```
 
 ### Locator Priority:
 1. **Role-based** (`role|button[name='...']`) - Most stable

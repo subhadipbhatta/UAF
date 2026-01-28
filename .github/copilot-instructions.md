@@ -6,6 +6,11 @@
 
 The instructions have been modularized into the following files:
 
+### ⚠️ CRITICAL - Read First:
+- **[10-mcp-to-page-json-conversion.md](instructions/10-mcp-to-page-json-conversion.md)** - How to convert MCP browser locators to Page JSON (NEVER hardcode locators in step definitions!)
+- **[12-salesforce-locator-strategies.md](instructions/12-salesforce-locator-strategies.md)** - Salesforce-specific locator patterns and conversion examples
+
+### Core Modules:
 0. **[00-mcp-server-setup.md](instructions/00-mcp-server-setup.md)** - ⚠️ **REQUIRED FIRST**: Playwright MCP Server installation and verification
 1. **[01-overview.md](instructions/01-overview.md)** - Overview, role, and required user inputs
 2. **[02-workflow.md](instructions/02-workflow.md)** - Workflow pipeline and context management
