@@ -51,7 +51,7 @@ class ConstantPlaywright:
     WAIT_ACTION_TIMEOUT = 'timeout'
     WAIT_ACTION_STATE = 'state'
 
-    # element types - same as Selenium for consistency
+    # element types - extended for all UI components
     WEB_ELEMENT_TYPES = {
         'TextBox': 'tb',
         'Link': 'link',
@@ -64,9 +64,25 @@ class ConstantPlaywright:
         'TextArea': 'ta',
         'Iframe': 'ifr',
         'Label': 'lb',
-        'Div': 'div'}
+        'Div': 'div',
+        # Extended element types
+        'ListBox': 'lst',
+        'Option': 'opt',
+        'MenuItem': 'mnu',
+        'Menu': 'menu',
+        'Tab': 'tab',
+        'TabPanel': 'tpnl',
+        'Dialog': 'dlg',
+        'Grid': 'grd',
+        'GridCell': 'cell',
+        'Tree': 'tree',
+        'TreeItem': 'titem',
+        'Slider': 'sld',
+        'Spinner': 'spn',
+        'Alert': 'alrt',
+        'Tooltip': 'tip'}
 
-    # Element and corresponding supported action methods mapping (same as Selenium)
+    # Element and corresponding supported action methods mapping (extended)
     WEB_ELE = {
         "TextBox": "getValue,clearText,setText,getAttribute",
         "DropDown": "selectByIndex,selectByValue,selectByText,getSelectedValue,getSelectedText",
@@ -75,14 +91,30 @@ class ConstantPlaywright:
         "Image": "doubleClick,click,getAttribute",
         "CheckBox": "check,unCheck,isChecked,getAttribute",
         "RadioButton": "selectRadioButton,isRadioButtonSelected,getAttribute",
-        "ComboBox": "selectByIndex,selectByValue,selectByText,getAllSelectedValues,getAllSelectedTexts,deselectByIndex,deselectByValue,deselectByText,deselectAll",
+        "ComboBox": "click,selectOption,getSelectedOption,clearSelection,typeAndSelect,selectByIndex,selectByValue,selectByText,getAllSelectedValues,getAllSelectedTexts,deselectByIndex,deselectByValue,deselectByText,deselectAll",
         "TextArea": "getValue,clearText,setText",
         "Label": "getText",
         "Div": "click,getText,getAttribute",
-        "Iframe": "switchToIframeByIndex,switchToIframeByElement,switchToParentFrame,switchToDefaultContent"
+        "Iframe": "switchToIframeByIndex,switchToIframeByElement,switchToParentFrame,switchToDefaultContent",
+        # Extended element types actions
+        "ListBox": "click,selectOption,getSelectedOptions,clearSelection,getOptionsCount",
+        "Option": "click,getText,isSelected",
+        "MenuItem": "click,getText,hover",
+        "Menu": "click,getText,hover",
+        "Tab": "click,getText,isSelected",
+        "TabPanel": "getText,isVisible",
+        "Dialog": "getText,close,isOpen",
+        "Grid": "click,getText,getRowCount,getCellValue,getColumnCount",
+        "GridCell": "click,getText,doubleClick",
+        "Tree": "click,expand,collapse,isExpanded",
+        "TreeItem": "click,getText,expand,collapse,select,isExpanded",
+        "Slider": "setValue,getValue,getAttribute",
+        "Spinner": "isVisible,waitForHidden",
+        "Alert": "getText,accept,dismiss",
+        "Tooltip": "getText,isVisible"
     }
 
-    # Action method mapping (same as Selenium)
+    # Action method mapping (extended for all element types)
     ACTION_MAP = {
         'setText': 'input_text,text',
         'getValue': 'get_value',
@@ -111,35 +143,84 @@ class ConstantPlaywright:
         'switchToIframeByElement': 'switch_to_iframe_by_element',
         'switchToParentFrame': 'switch_to_parent_frame',
         'switchToDefaultContent': 'switch_to_default_content',
+        # Extended action methods
+        'selectOption': 'select_option_by_click',
+        'getSelectedOption': 'get_selected_option_text',
+        'clearSelection': 'clear_selection',
+        'typeAndSelect': 'type_and_select,text',
+        'getSelectedOptions': 'get_all_selected_options',
+        'getOptionsCount': 'get_options_count',
+        'isSelected': 'is_element_selected',
+        'hover': 'hover',
+        'close': 'close_dialog',
+        'isOpen': 'is_dialog_open',
+        'getRowCount': 'get_row_count',
+        'getCellValue': 'get_cell_value,row,column',
+        'getColumnCount': 'get_column_count',
+        'expand': 'expand_element',
+        'collapse': 'collapse_element',
+        'isExpanded': 'is_element_expanded',
+        'select': 'select_tree_item',
+        'setValue': 'set_slider_value,value',
+        'isVisible': 'is_element_visible',
+        'waitForHidden': 'wait_for_element_hidden',
+        'accept': 'accept_alert',
+        'dismiss': 'dismiss_alert',
     }
 
-    # Supported Verification methods in JSON (same as Selenium)
+    # Supported Verification methods in JSON (extended)
     WEB_ELE_VER_MAP = {
         "TextBox": "verifyElementValue,verifyIsElementPresent",
-        "DropDown": "verifyIsElementPresent",
+        "DropDown": "verifyIsElementPresent,verifySelectedOption",
         "Link": "verifyElementText,verifyIsElementPresent",
         "Button": "verifyElementText,verifyIsElementPresent",
         "Image": "verifyIsElementPresent,verifyIsElementDisappeared",
-        "CheckBox": "verifyIsElementPresent",
-        "RadioButton": "verifyIsElementPresent",
-        "ComboBox": "verifyIsElementPresent",
+        "CheckBox": "verifyIsElementPresent,verifyIsChecked",
+        "RadioButton": "verifyIsElementPresent,verifyIsChecked",
+        "ComboBox": "verifyIsElementPresent,verifySelectedOption,verifyOptionsCount",
         "TextArea": "verifyElementValue,verifyIsElementPresent",
         "Label": "verifyElementAttribute,verifyElementText,verifyIsElementPresent",
         "Div": "verifyIsElementPresent",
-        "Iframe": "verifyIsElementPresent"
+        "Iframe": "verifyIsElementPresent",
+        # Extended element verification methods
+        "ListBox": "verifyIsElementPresent,verifySelectedOption,verifyOptionsCount",
+        "Option": "verifyIsElementPresent,verifyIsSelected",
+        "MenuItem": "verifyIsElementPresent,verifyElementText",
+        "Menu": "verifyIsElementPresent,verifyElementText",
+        "Tab": "verifyIsElementPresent,verifyIsSelected,verifyElementText",
+        "TabPanel": "verifyIsElementPresent,verifyIsVisible",
+        "Dialog": "verifyIsElementPresent,verifyIsOpen",
+        "Grid": "verifyIsElementPresent,verifyRowCount",
+        "GridCell": "verifyIsElementPresent,verifyElementText",
+        "Tree": "verifyIsElementPresent,verifyIsExpanded",
+        "TreeItem": "verifyIsElementPresent,verifyIsExpanded,verifyIsSelected",
+        "Slider": "verifyIsElementPresent,verifyElementValue",
+        "Spinner": "verifyIsElementPresent,verifyIsVisible,verifyIsHidden",
+        "Alert": "verifyIsElementPresent,verifyElementText",
+        "Tooltip": "verifyIsElementPresent,verifyElementText,verifyIsVisible"
     }
 
-    # Verification method to core method mapping (same as Selenium)
+    # Verification method to core method mapping (extended)
     VER_METHOD_MAP = {
         'verifyElementValue': 'is_value,value',
         'verifyElementText': 'is_text,text',
         'verifyElementState': 'is_enabled',
         'verifyElementAttribute': 'is_attribute_value,attribute,value',
         'verifyIsElementPresent': 'is_present',
-        'verifyIsElementDisappeared': 'is_disappeared'
+        'verifyIsElementDisappeared': 'is_disappeared',
+        # Extended verification methods
+        'verifySelectedOption': 'is_option_selected_text,text',
+        'verifyOptionsCount': 'is_options_count,count',
+        'verifyIsChecked': 'is_checked',
+        'verifyIsSelected': 'is_selected',
+        'verifyIsVisible': 'is_visible',
+        'verifyIsHidden': 'is_hidden',
+        'verifyIsOpen': 'is_dialog_open',
+        'verifyRowCount': 'is_row_count,count',
+        'verifyIsExpanded': 'is_expanded'
     }
 
-    # Method return type mapping (same as Selenium)
+    # Method return type mapping (extended)
     METHOD_RETURN_MAP = {
         'setText': 'self',
         'getValue': 'return',
@@ -173,7 +254,30 @@ class ConstantPlaywright:
         'verifyElementState': 'return',
         'verifyElementAttribute': 'return',
         'verifyIsElementPresent': 'return',
-        'verifyIsElementDisappeared': 'return'
+        'verifyIsElementDisappeared': 'return',
+        # Extended method return types
+        'selectOption': 'self',
+        'getSelectedOption': 'return',
+        'clearSelection': 'self',
+        'typeAndSelect': 'self',
+        'getSelectedOptions': 'return',
+        'getOptionsCount': 'return',
+        'isSelected': 'return',
+        'hover': 'self',
+        'close': 'self',
+        'isOpen': 'return',
+        'getRowCount': 'return',
+        'getCellValue': 'return',
+        'getColumnCount': 'return',
+        'expand': 'self',
+        'collapse': 'self',
+        'isExpanded': 'return',
+        'select': 'self',
+        'setValue': 'self',
+        'isVisible': 'return',
+        'waitForHidden': 'self',
+        'accept': 'self',
+        'dismiss': 'self',
     }
 
     # Template strings

@@ -1,41 +1,132 @@
-# Cursor Rules
+# Cursor Rules - Playwright BDD Test Automation
 
-This repository uses shared instructions for both GitHub Copilot and Cursor IDE.
+## Code-Only Approach
+- NEVER create documentation files (*.md, README, docs/)
+- ONLY generate code artifacts:
+  - Page JSON files
+  - Feature files (.feature)
+  - Step definition files (test_*_steps.py)
+  - Page objects (via POM generator)
+- NO explanatory comments beyond necessary code documentation
+- NO markdown explanations within generated code
 
-**Primary Instructions Location:**
-See `.github/copilot-instructions.md` for complete instructions.
+## Project Handling (MANDATORY)
+ALWAYS check if project exists first - NEVER manually create files:
+```python
+from collab.ui.utils.project_scaffold import ProjectScaffold
 
-**For Cursor IDE:**
-Cursor automatically reads `.github/copilot-instructions.md`. If you need Cursor-specific rules, they can be added below.
+scaffold = ProjectScaffold()
 
-**For GitHub Copilot:**
-Copilot automatically reads `.github/copilot-instructions.md` when working in this repository.
+# ALWAYS use get_or_create_project (handles existing projects safely)
+project_path, info = scaffold.get_or_create_project("project_name", "https://url.com")
 
----
+# Check status
+if info.exists:
+    # Project already exists - continue adding artifacts
+    print(f"Using existing: {info.page_json_count} page JSONs")
+else:
+    # New project created
+    print("Created new project")
+```
 
-## Quick Reference
+### Project Status Handling
+| Status | Action |
+|--------|--------|
+| `NOT_EXISTS` | Create new project |
+| `EXISTS_VALID` | Use existing, add new artifacts |
+| `EXISTS_PARTIAL` | Use existing, complete missing parts |
+| `EXISTS_INVALID` | Fix validation errors first |
 
-The instructions are modularized for better maintainability:
+## Artifact Validation (MANDATORY)
+ALWAYS validate artifacts after generation:
+```python
+from collab.ui.utils.project_scaffold import validate_project, validate_file
 
-**Main Entry Point:**
-- `.github/copilot-instructions.md` - Index and quick start guide
+# After each page JSON
+validate_file("path/to/page.json")
 
-**Modular Instruction Files** (located in `.github/instructions/`):
-- `01-overview.md` - Overview, role, and user inputs
-- `02-workflow.md` - Workflow pipeline and context management
-- `03-project-setup.md` - Project creation and configuration
-- `04-e2e-browsing.md` - E2E browsing steps and OTP handling
-- `05-page-json.md` - Page JSON creation and validation
-- `06-page-objects.md` - Page object update rules
-- `07-bdd-generation.md` - Feature files and step definitions
-- `08-examples.md` - Complete workflow examples
-- `09-reference.md` - Framework rules and quick reference
+# Before test execution
+result = validate_project("path/to/project")
+if not result.is_valid:
+    # Fix errors before proceeding
+    print(result.errors)
+```
 
-**Topics Covered:**
-- Playwright MCP Server Test Generation
-- BDD Test Automation using pytest-bdd
-- Page Object Model (POM) design patterns
-- E2E test scenario design
-- Framework-compliant code generation
+## Large Scenario Support (30+ Steps)
+- Support scenarios with 30+ steps through phased execution
+- Phase 1: E2E browse steps 1-15, create page JSONs, validate each
+- Phase 2: E2E browse steps 16-30+, create remaining page JSONs, validate each
+- Phase 3: Generate complete feature file (all steps), validate
+- Phase 4: Run POM generator, create step definitions
+- Phase 5: Final validation with `validate_project()`
+- Phase 6: Execute tests
+- Track progress explicitly between phases
 
-Refer to `.github/copilot-instructions.md` for the module index and navigation guide.
+## Module Loading
+Load instructions based on URL context:
+
+### Salesforce (*.salesforce.com, *.force.com)
+Load: `.github/instructions/core/*` + `.github/instructions/salesforce/*`
+
+### Other Web Applications
+Load: `.github/instructions/core/*` + `.github/instructions/web/*`
+
+## Salesforce-Specific Rules
+When working with Salesforce:
+1. **Sibling/Child First Locators**: Use relative locators based on stable siblings/parents
+2. **NEVER use networkidle**: Salesforce has continuous background network activity
+3. **Always use waitAction in JSON**: Element-based waits only
+4. **Always use locatorChain: "first"**: Multiple matching elements common
+
+### Salesforce Locator Priority
+1. Sibling-based: `label:has-text('Status') ~ input`
+2. Child-first: `article:has-text('Cases') button:has-text('New')`
+3. Role-based: `role|button[name='Save']`
+4. CSS has-text: `css_selector|span:has-text('Accounts')`
+
+## Web-Specific Rules
+When working with generic web apps:
+1. Use data-testid/data-test when available
+2. Prefer id selectors when unique
+3. Use role-based locators for interactive elements
+4. waitAction for dynamic content
+
+## JSON-Driven Approach (MANDATORY)
+- ALL locators defined in page JSON
+- NEVER hardcode locators in step definitions
+- Use page object methods only
+- Wait actions configured in JSON, not code
+
+## Workflow
+```
+User Steps → Verify MCP → Browse E2E → Scan DOM (snapshot) → Generate Page JSON → Generate Feature → Run POM → Generate Steps → Run Tests
+```
+
+## Required Tools
+- `browser_navigate`: Navigate to URL
+- `browser_snapshot`: Capture page structure (REQUIRED before JSON)
+- `browser_click`: Click element
+- `browser_fill_form`: Fill form field
+
+## Test Execution
+
+**PowerShell (Windows):**
+```powershell
+$env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; pytest <PROJECT_PATH>/tests/step_defs/<test_file>.py -v --tb=short
+```
+
+**Example:**
+```powershell
+$env:PYTHONPATH = "c:\Users\PawanKumarSingh\demo\hcsc_simplified\src"; pytest tests/step_defs/test_appointment_management_steps.py -v --tb=short
+```
+
+**Run All Tests:**
+```powershell
+$env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; pytest <PROJECT_PATH>/tests/ -v --tb=short
+```
+
+## POM Generation
+```bash
+cd <PROJECT_PATH>
+python ../../collab/ui/utils/pom_generator/auto_pom_generator_playwright.py write
+```

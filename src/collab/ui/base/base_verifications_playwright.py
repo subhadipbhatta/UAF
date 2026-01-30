@@ -359,3 +359,201 @@ class BaseVerificationsPlaywright:
         except Exception as e:
             logger.error(f"Error checking dropdown text: {e}")
             return False
+
+    # ==================== Extended Verification Methods ====================
+
+    def is_option_selected_text(self, locator_string, text):
+        """
+        Check if an option with the specified text is selected.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            text (str): Expected selected option text
+            
+        Returns:
+            bool: True if option is selected
+        """
+        try:
+            locator = self.locate.get_locator(locator_string)
+            selected_text = locator.evaluate("""
+                el => {
+                    if (el.selectedOptions) {
+                        return Array.from(el.selectedOptions).map(opt => opt.text);
+                    }
+                    // For custom comboboxes, check aria-selected
+                    const selected = el.querySelector('[aria-selected="true"]');
+                    return selected ? [selected.innerText] : [];
+                }
+            """)
+            result = text in selected_text
+            logger.debug(f"Option '{text}' selected: {result}")
+            return result
+        except Exception as e:
+            logger.error(f"Error checking selected option: {e}")
+            return False
+
+    def is_options_count(self, locator_string, count):
+        """
+        Check if the number of options matches the expected count.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            count (int): Expected count
+            
+        Returns:
+            bool: True if count matches
+        """
+        try:
+            locator = self.locate.get_locator(locator_string)
+            actual_count = locator.evaluate("""
+                el => el.options ? el.options.length : el.querySelectorAll('[role=option]').length
+            """)
+            result = actual_count == int(count)
+            logger.debug(f"Options count {actual_count} == {count}: {result}")
+            return result
+        except Exception as e:
+            logger.error(f"Error checking options count: {e}")
+            return False
+
+    def is_checked(self, locator_string):
+        """
+        Check if a checkbox/radio button is checked.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if checked
+        """
+        try:
+            locator = self.locate.get_locator(locator_string)
+            is_checked = locator.is_checked()
+            logger.debug(f"Element checked: {is_checked}")
+            return is_checked
+        except Exception as e:
+            logger.error(f"Error checking if element is checked: {e}")
+            return False
+
+    def is_selected(self, locator_string):
+        """
+        Check if an option/tab/tree item is selected.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if selected
+        """
+        try:
+            locator = self.locate.get_locator(locator_string)
+            is_selected = locator.evaluate("""
+                el => el.selected || el.getAttribute('aria-selected') === 'true' || 
+                      el.classList.contains('selected') || el.classList.contains('slds-is-active')
+            """)
+            logger.debug(f"Element selected: {is_selected}")
+            return is_selected
+        except Exception as e:
+            logger.error(f"Error checking if element is selected: {e}")
+            return False
+
+    def is_visible(self, locator_string):
+        """
+        Check if an element is visible.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if visible
+        """
+        try:
+            locator = self.locate.get_locator(locator_string)
+            is_visible = locator.is_visible()
+            logger.debug(f"Element visible: {is_visible}")
+            return is_visible
+        except Exception as e:
+            logger.error(f"Error checking visibility: {e}")
+            return False
+
+    def is_hidden(self, locator_string):
+        """
+        Check if an element is hidden.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if hidden
+        """
+        try:
+            locator = self.locate.get_locator(locator_string)
+            is_hidden = not locator.is_visible()
+            logger.debug(f"Element hidden: {is_hidden}")
+            return is_hidden
+        except Exception as e:
+            logger.error(f"Error checking if hidden: {e}")
+            return True
+
+    def is_dialog_open(self, locator_string):
+        """
+        Check if a dialog is currently open.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if dialog is open
+        """
+        try:
+            locator = self.locate.get_locator(locator_string)
+            is_open = locator.is_visible()
+            logger.debug(f"Dialog open: {is_open}")
+            return is_open
+        except Exception as e:
+            logger.error(f"Error checking dialog state: {e}")
+            return False
+
+    def is_row_count(self, locator_string, count):
+        """
+        Check if the number of rows in a grid matches the expected count.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            count (int): Expected row count
+            
+        Returns:
+            bool: True if count matches
+        """
+        try:
+            locator = self.locate.get_locator(locator_string)
+            actual_count = locator.evaluate("""
+                el => {
+                    const rows = el.querySelectorAll('tr, [role=row]');
+                    return rows.length > 0 ? rows.length - 1 : 0;
+                }
+            """)
+            result = actual_count == int(count)
+            logger.debug(f"Row count {actual_count} == {count}: {result}")
+            return result
+        except Exception as e:
+            logger.error(f"Error checking row count: {e}")
+            return False
+
+    def is_expanded(self, locator_string):
+        """
+        Check if a tree item or collapsible element is expanded.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if expanded
+        """
+        try:
+            locator = self.locate.get_locator(locator_string)
+            is_expanded = locator.evaluate("el => el.getAttribute('aria-expanded') === 'true'")
+            logger.debug(f"Element expanded: {is_expanded}")
+            return is_expanded
+        except Exception as e:
+            logger.error(f"Error checking expanded state: {e}")
+            return False

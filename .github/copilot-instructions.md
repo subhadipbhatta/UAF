@@ -1,160 +1,153 @@
-# Copilot Instructions for Playwright MCP Server Test Generation
+# Playwright BDD Test Automation Instructions
 
-> **📚 Modular Instructions**: This document references modular instruction files located in `.github/instructions/` for better maintainability. See the [Module Index](#module-index) below for quick navigation.
+## Framework Tools
 
-## Module Index
+### Project Scaffold (REQUIRED)
+**ALWAYS check if project exists first** - use `get_or_create_project()`:
 
-The instructions have been modularized into the following files:
+```python
+from collab.ui.utils.project_scaffold import ProjectScaffold
 
-### ⚠️ CRITICAL - Read First:
-- **[10-mcp-to-page-json-conversion.md](instructions/10-mcp-to-page-json-conversion.md)** - How to convert MCP browser locators to Page JSON (NEVER hardcode locators in step definitions!)
-- **[12-salesforce-locator-strategies.md](instructions/12-salesforce-locator-strategies.md)** - Salesforce-specific locator patterns and conversion examples
+scaffold = ProjectScaffold()
 
-### Core Modules:
-0. **[00-mcp-server-setup.md](instructions/00-mcp-server-setup.md)** - ⚠️ **REQUIRED FIRST**: Playwright MCP Server installation and verification
-1. **[01-overview.md](instructions/01-overview.md)** - Overview, role, and required user inputs
-2. **[02-workflow.md](instructions/02-workflow.md)** - Workflow pipeline and context management
-3. **[03-project-setup.md](instructions/03-project-setup.md)** - Creating new projects and configuration files
-4. **[04-e2e-browsing.md](instructions/04-e2e-browsing.md)** - E2E browsing steps and OTP handling
-5. **[05-page-json.md](instructions/05-page-json.md)** - Page JSON creation, validation, and element mappings
-6. **[06-page-objects.md](instructions/06-page-objects.md)** - Page object update rules and custom methods
-7. **[07-bdd-generation.md](instructions/07-bdd-generation.md)** - Feature file and step definitions generation
-8. **[08-examples.md](instructions/08-examples.md)** - Complete workflow examples
-9. **[09-reference.md](instructions/09-reference.md)** - Framework rules, locator reference, MCP tools, and update procedures
-10. **[10-test-debugging-and-fixing.md](instructions/10-test-debugging-and-fixing.md)** - Test debugging and fixing guide using framework practices
-11. **[11-json-driven-best-practices.md](instructions/11-json-driven-best-practices.md)** - JSON-driven approach best practices and patterns
-12. **[12-salesforce-locator-strategies.md](instructions/12-salesforce-locator-strategies.md)** - Salesforce-specific locator strategies and stable element patterns
+# RECOMMENDED: Handles existing projects safely
+project_path, info = scaffold.get_or_create_project(
+    project_name="my_project",
+    base_url="https://example.com",
+    environment="qa"
+)
 
----
+# Check project status
+if info.exists:
+    print(f"Using existing project: {info.page_json_count} page JSONs")
+else:
+    print("Created new project")
+```
 
-## Quick Start
+### Existing Project Detection
+```python
+# Check if project exists without creating
+info = scaffold.get_project_info("my_project")
 
-For a complete understanding, read the modules in order (00-09). For specific topics, jump directly to the relevant module.
+if info.exists:
+    print(f"Status: {info.status.value}")  # EXISTS_VALID, EXISTS_PARTIAL, EXISTS_INVALID
+    print(f"Artifacts: {info.page_json_count} page JSONs, {info.feature_count} features")
+```
 
-### Essential Reading Order
+### Artifact Validation (ALWAYS validate after generation)
+Validate all generated artifacts using the validation tools:
 
-**⚠️ CRITICAL: Start here first!**
+```python
+from collab.ui.utils.project_scaffold import validate_project, validate_file
 
-0. **FIRST**: **[00-mcp-server-setup.md](instructions/00-mcp-server-setup.md)** - Install and verify Playwright MCP Server (MANDATORY before any browsing)
+# Validate entire project
+result = validate_project("src/projects/my_project")
 
-Then continue with:
+# Validate single file (page JSON, feature file, etc.)
+result = validate_file("src/projects/my_project/pagejsons_playwright/login_page.json")
+```
 
-1. **[01-overview.md](instructions/01-overview.md)** - Understand the role and requirements
-2. Review **[02-workflow.md](instructions/02-workflow.md)** - Complete workflow pipeline
-3. Follow **[04-e2e-browsing.md](instructions/04-e2e-browsing.md)** - E2E browsing instructions (requires MCP server)
-4. Use **[05-page-json.md](instructions/05-page-json.md)** - Create and validate page JSONs from snapshots
-5. Reference **[07-bdd-generation.md](instructions/07-bdd-generation.md)** - BDD artifact generation
-6. Check **[08-examples.md](instructions/08-examples.md)** - Complete examples
-7. Use **[09-reference.md](instructions/09-reference.md)** - Quick reference guide
-8. Consult **[10-test-debugging-and-fixing.md](instructions/10-test-debugging-and-fixing.md)** - When fixing test failures
-9. Follow **[11-json-driven-best-practices.md](instructions/11-json-driven-best-practices.md)** - JSON-driven approach guidelines
-10. Review **[12-salesforce-locator-strategies.md](instructions/12-salesforce-locator-strategies.md)** - When working with Salesforce applications
+## Module Loading Strategy
 
----
+### Context Detection
+Load modules based on URL/task context:
+- **Core**: Always loaded (essential setup, workflow, formats)
+- **Web**: Load for generic web apps (non-Salesforce)
+- **Salesforce**: Load for Salesforce/Lightning URLs (*.salesforce.com, *.force.com)
 
-## Module Contents Summary
+### Module Paths
+```
+.github/instructions/
+├── core/           # Always load
+│   ├── 01-mcp-setup.md
+│   ├── 02-workflow.md
+│   ├── 03-project-setup.md
+│   ├── 04-page-json-format.md
+│   ├── 05-bdd-generation.md
+│   └── 06-test-debugging.md
+├── web/            # Load for non-Salesforce
+│   ├── 01-browsing.md
+│   ├── 02-page-json.md
+│   └── 03-step-definitions.md
+└── salesforce/     # Load for Salesforce
+    ├── 01-locator-strategies.md
+    ├── 02-wait-strategy.md
+    ├── 03-page-json-patterns.md
+    └── 04-step-definitions.md
+```
 
-### 00-mcp-server-setup.md ⚠️ REQUIRED FIRST
-- Playwright MCP Server installation steps
-- Configuration for Cursor/VS Code
-- Verification and troubleshooting
-- Prerequisites (Node.js 18+)
-- **MUST be completed before any E2E browsing**
+## Context Loading Rules
 
-### 01-overview.md
-- Overview and critical E2E browsing requirements
-- Role definition and responsibilities
-- Required user inputs and example prompts
-- MCP server requirement references
+### When URL contains `salesforce.com` or `force.com`:
+→ Load: `core/*` + `salesforce/*`
 
-### 02-workflow.md
-- Complete workflow pipeline
-- Context limitation handling strategies
-- Progress tracking templates
+### When URL is any other web application:
+→ Load: `core/*` + `web/*`
 
-### 03-project-setup.md
-- Project directory structure
-- All required configuration files (conftest.py, pytest.ini, config.ini, logger.ini, qa.ini)
-- Complete file templates
+### When no URL specified:
+→ Load: `core/*` only (ask for URL)
 
-### 04-e2e-browsing.md
-- Browser session management
-- E2E navigation steps
-- OTP handling procedures
-- DOM element scanning
+## Quick Reference
 
-### 05-page-json.md
-- PageJsonManager utility usage
-- Page JSON creation rules
-- Element type to method mappings
-- Validation rules and processes
+### Core (Always)
+- MCP setup and verification
+- Workflow pipeline for 30+ steps
+- Project structure
+- Page JSON format
+- BDD generation
+- Test debugging
 
-### 06-page-objects.md
-- Custom methods preservation
-- Page JSON update process
-- Safe update examples
+### Web Module
+- Generic locator strategies (data-testid, id, role)
+- Standard wait patterns
+- Common web patterns
 
-### 07-bdd-generation.md
-- Feature file generation
-- POM generator execution
-- Step definitions templates
+### Salesforce Module
+- Sibling/child first locator approach
+- NO networkidle (element-based waits only)
+- Lightning-specific patterns
+- Dynamic component handling
 
-### 08-examples.md
-- Complete E2E workflow example
-- Complete new project example
-- Test execution commands
+## Agent Behavior
 
-### 09-reference.md
-- Framework rules
-- Locator type reference
-- MCP tools quick reference
-- Page JSON update procedures
+### Code-Only Approach
+- Generate code artifacts only
+- NO documentation files
+- NO README generation
+- NO markdown explanations in files
+- Focus on: Page JSON, Feature files, Step definitions, POM
 
-### 10-test-debugging-and-fixing.md
-- Common test failure patterns and solutions
-- Systematic test fixing workflow
-- Wait actions and locator chaining fixes
-- Timeout guidelines and best practices
-- Error-to-fix mapping quick reference
+### Large Scenario Support (30+ Steps)
+- Execute in phases
+- Save page JSONs progressively
+- Track completion status
+- Resume capability
 
-### 11-json-driven-best-practices.md
-- JSON-driven approach principles
-- Correct vs incorrect patterns
-- Migration guide from hardcoded to JSON-driven
-- Common patterns and examples
-- Verification checklist
+### Artifact Generation Order
+1. **Create Project**: Use `ProjectScaffold.create_project()` - validates automatically
+2. **Page JSONs**: Generate from E2E browsing, then `validate_file()` each
+3. **Feature file**: Complete BDD scenarios
+4. **POM generation**: Run `auto_pom_generator_playwright.py write`
+5. **Step definitions**: Import page objects
+6. **Final Validation**: Run `validate_project()` before test execution
+7. **Test execution**: Run pytest (see command below)
 
-### 12-salesforce-locator-strategies.md
-- Stable Salesforce locator strategies (role-based, CSS with has-text)
-- Element-based wait strategy (replacing networkidle)
-- Common Salesforce element patterns
-- Locator priority order
-- Avoiding unstable locators
-- Complete examples for Salesforce Health Cloud
+### Test Execution Command
 
----
+**PowerShell (Windows):**
+```powershell
+$env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; pytest <PROJECT_PATH>/tests/step_defs/<test_file>.py -v --tb=short
+```
 
-## How to Use These Instructions
+**Example:**
+```powershell
+$env:PYTHONPATH = "c:\Users\PawanKumarSingh\demo\hcsc_simplified\src"; pytest tests/step_defs/test_appointment_management_steps.py -v --tb=short
+```
 
-**For GitHub Copilot and Cursor IDE:**
-- Both tools automatically read `.github/copilot-instructions.md`
-- The modular structure allows easy navigation and maintenance
-- Each module can be updated independently without affecting others
-
-**For Developers:**
-- Use the module index above to find specific topics quickly
-- Read modules sequentially for complete understanding
-- Reference specific modules when working on particular tasks
-
----
-
-## Important Notes
-
-- All modules are located in `.github/instructions/`
-- The main file (this file) serves as an index and entry point
-- Both Copilot and Cursor will read all instruction files automatically
-- Keep module files focused on their specific topics for maintainability
-
----
-
-*Last Updated: Instructions modularized for better maintainability*
+### Validation Checkpoints
+| After | Validate |
+|-------|----------|
+| Project creation | Auto-validated by scaffold |
+| Each Page JSON | `validate_file(page_json_path)` |
+| Feature file | `validate_file(feature_path)` |
+| Before test run | `validate_project(project_path)` |

@@ -673,3 +673,409 @@ class BaseActionsPlaywright:
         text = locator.inner_text()
         logger.debug(f"Got text '{text}' from first element: {locator_string}")
         return text
+
+    # ==================== Extended Element Actions ====================
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def hover(self, locator_string):
+        """
+        Hover over an element (for menus, tooltips, etc.).
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.hover()
+        logger.debug(f"Hovered over element: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def select_option_by_click(self, locator_string):
+        """
+        Select an option in a combobox/listbox by clicking it.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.click()
+        logger.debug(f"Selected option by click: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_selected_option_text(self, locator_string):
+        """
+        Get the text of the currently selected option in a combobox.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            str: Text of the selected option
+        """
+        locator = self.locate.get_locator(locator_string)
+        text = locator.inner_text()
+        logger.debug(f"Got selected option text '{text}': {locator_string}")
+        return text
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def clear_selection(self, locator_string):
+        """
+        Clear selection in a listbox/combobox.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.evaluate("el => { if(el.selectedIndex !== undefined) el.selectedIndex = -1; }")
+        logger.debug(f"Cleared selection: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def type_and_select(self, locator_string, text):
+        """
+        Type text into a combobox and select the matching option.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            text (str): Text to type and select
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.fill(text)
+        self.page.keyboard.press("Enter")
+        logger.debug(f"Typed and selected '{text}': {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_all_selected_options(self, locator_string):
+        """
+        Get all selected options from a listbox.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            list: List of selected option texts
+        """
+        locator = self.locate.get_locator(locator_string)
+        options = locator.evaluate("""
+            el => Array.from(el.selectedOptions || []).map(opt => opt.text)
+        """)
+        logger.debug(f"Got selected options: {options}")
+        return options
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_options_count(self, locator_string):
+        """
+        Get the count of options in a listbox/dropdown.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            int: Number of options
+        """
+        locator = self.locate.get_locator(locator_string)
+        count = locator.evaluate("el => el.options ? el.options.length : el.querySelectorAll('[role=option]').length")
+        logger.debug(f"Options count: {count}")
+        return count
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def is_element_selected(self, locator_string):
+        """
+        Check if an option/tab/tree item is selected.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if selected
+        """
+        locator = self.locate.get_locator(locator_string)
+        is_selected = locator.evaluate("""
+            el => el.selected || el.getAttribute('aria-selected') === 'true' || 
+                  el.classList.contains('selected') || el.getAttribute('data-selected') === 'true'
+        """)
+        logger.debug(f"Element selected: {is_selected}")
+        return is_selected
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def close_dialog(self, locator_string):
+        """
+        Close a dialog by clicking its close button or pressing Escape.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        try:
+            # Try to find and click close button
+            locator = self.locate.get_locator(locator_string)
+            close_btn = locator.locator("button[aria-label='Close'], button:has-text('Close'), [class*='close']").first
+            if close_btn.is_visible():
+                close_btn.click()
+            else:
+                self.page.keyboard.press("Escape")
+        except:
+            self.page.keyboard.press("Escape")
+        logger.debug(f"Closed dialog: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def is_dialog_open(self, locator_string):
+        """
+        Check if a dialog is currently open.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if dialog is open
+        """
+        locator = self.locate.get_locator(locator_string)
+        is_open = locator.is_visible()
+        logger.debug(f"Dialog open: {is_open}")
+        return is_open
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_row_count(self, locator_string):
+        """
+        Get the number of rows in a grid/table.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            int: Number of rows
+        """
+        locator = self.locate.get_locator(locator_string)
+        count = locator.evaluate("""
+            el => {
+                const rows = el.querySelectorAll('tr, [role=row]');
+                return rows.length > 0 ? rows.length - 1 : 0; // Exclude header
+            }
+        """)
+        logger.debug(f"Row count: {count}")
+        return count
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_column_count(self, locator_string):
+        """
+        Get the number of columns in a grid/table.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            int: Number of columns
+        """
+        locator = self.locate.get_locator(locator_string)
+        count = locator.evaluate("""
+            el => {
+                const header = el.querySelector('tr, [role=row]');
+                return header ? header.querySelectorAll('th, td, [role=columnheader], [role=gridcell]').length : 0;
+            }
+        """)
+        logger.debug(f"Column count: {count}")
+        return count
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def get_cell_value(self, locator_string, row, column):
+        """
+        Get the value of a specific cell in a grid/table.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            row (int): Row index (1-based)
+            column (int): Column index (1-based)
+            
+        Returns:
+            str: Cell value
+        """
+        locator = self.locate.get_locator(locator_string)
+        value = locator.evaluate(f"""
+            el => {{
+                const rows = el.querySelectorAll('tr, [role=row]');
+                if (rows.length > {row}) {{
+                    const cells = rows[{row}].querySelectorAll('td, th, [role=gridcell], [role=columnheader]');
+                    if (cells.length >= {column}) {{
+                        return cells[{column - 1}].innerText;
+                    }}
+                }}
+                return '';
+            }}
+        """)
+        logger.debug(f"Cell value at ({row}, {column}): {value}")
+        return value
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def expand_element(self, locator_string):
+        """
+        Expand a tree item or collapsible element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        is_expanded = locator.evaluate("el => el.getAttribute('aria-expanded') === 'true'")
+        if not is_expanded:
+            locator.click()
+        logger.debug(f"Expanded element: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def collapse_element(self, locator_string):
+        """
+        Collapse a tree item or collapsible element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        is_expanded = locator.evaluate("el => el.getAttribute('aria-expanded') === 'true'")
+        if is_expanded:
+            locator.click()
+        logger.debug(f"Collapsed element: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def is_element_expanded(self, locator_string):
+        """
+        Check if a tree item or collapsible element is expanded.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if expanded
+        """
+        locator = self.locate.get_locator(locator_string)
+        is_expanded = locator.evaluate("el => el.getAttribute('aria-expanded') === 'true'")
+        logger.debug(f"Element expanded: {is_expanded}")
+        return is_expanded
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def select_tree_item(self, locator_string):
+        """
+        Select a tree item.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.click()
+        logger.debug(f"Selected tree item: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def set_slider_value(self, locator_string, value):
+        """
+        Set the value of a slider element.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            value (str|int): Value to set
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.fill(str(value))
+        logger.debug(f"Set slider value to {value}: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def is_element_visible(self, locator_string):
+        """
+        Check if an element is visible.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            bool: True if visible
+        """
+        locator = self.locate.get_locator(locator_string)
+        is_visible = locator.is_visible()
+        logger.debug(f"Element visible: {is_visible}")
+        return is_visible
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def wait_for_element_hidden(self, locator_string, timeout: int = 30000):
+        """
+        Wait for an element to become hidden (for spinners, loading indicators).
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            timeout (int): Timeout in milliseconds
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.wait_for(state="hidden", timeout=timeout)
+        logger.debug(f"Element hidden: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def accept_alert(self, locator_string):
+        """
+        Accept an alert dialog.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        # Try to find OK/Accept button
+        ok_btn = locator.locator("button:has-text('OK'), button:has-text('Accept'), button:has-text('Yes')").first
+        if ok_btn.is_visible():
+            ok_btn.click()
+        logger.debug(f"Accepted alert: {locator_string}")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def dismiss_alert(self, locator_string):
+        """
+        Dismiss an alert dialog.
+        
+        Args:
+            locator_string (str): Locator in format "type|value"
+            
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        # Try to find Cancel/Dismiss button
+        cancel_btn = locator.locator("button:has-text('Cancel'), button:has-text('No'), button:has-text('Dismiss')").first
+        if cancel_btn.is_visible():
+            cancel_btn.click()
+        else:
+            self.page.keyboard.press("Escape")
+        logger.debug(f"Dismissed alert: {locator_string}")
+        return self
