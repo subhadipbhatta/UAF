@@ -2,8 +2,10 @@
 
 ## Pipeline
 ```
-User Steps → Verify MCP → Create Project (Scaffold) → Browse E2E → Scan DOM → Generate Page JSON → Validate → Generate Feature → Validate → Run POM → Generate Steps → Final Validate → Run Tests
+User Steps → Verify MCP → Create Project (Scaffold) → Browse E2E → Scan DOM → Generate Page JSON → Validate → Generate Feature → Validate → Run POM → Generate Steps → Final Validate → Run Tests (MANDATORY) → Fix & Re-run if Failed
 ```
+
+**⚠️ CRITICAL**: The pipeline is NOT complete until tests are executed. Validation alone is insufficient.
 
 ## Step 1: Verify MCP Setup
 Ensure Playwright MCP is running before starting.
@@ -120,10 +122,40 @@ result = validate_project(project_path)
 print(result.summary())  # "Validation PASSED: 0 errors, 0 warnings"
 ```
 
-## Step 9: Run Tests
+## Step 9: Run Tests (MANDATORY)
+**⚠️ NEVER skip this step - artifact generation is NOT complete until tests are executed.**
+
 ```powershell
+# PowerShell (Windows)
 $env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; pytest <PROJECT_PATH>/tests/step_defs/<test_file>.py -v --tb=short
 ```
+
+**Example:**
+```powershell
+$env:PYTHONPATH = "c:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src"; pytest tests/step_defs/test_my_feature_steps.py -v --tb=short
+```
+
+## Step 10: Handle Test Failures
+If tests fail, the agent MUST:
+
+1. **Analyze pytest output** - identify specific failures
+2. **Categorize the failure**:
+   - Locator issue → Update page JSON, regenerate POM
+   - Step logic issue → Fix step definition
+   - Missing element → Add to page JSON, regenerate POM
+   - Timing issue → Add/adjust waitAction in page JSON
+3. **Fix and re-run**:
+   ```python
+   # After fixing page JSON
+   python ../../collab/ui/utils/pom_generator/auto_pom_generator_playwright.py write
+   
+   # Re-run tests
+   pytest tests/step_defs/<test_file>.py -v --tb=short
+   ```
+4. **Document blocking issues** - If failure is due to external factors (MFA, network, env):
+   - Note the blocking issue
+   - Provide workaround if possible
+   - Tests should pass once blocker is resolved
 
 ---
 
@@ -175,10 +207,12 @@ For scenarios with many steps (30+), execute in phases:
 - `validate_file()` the feature file
 - Generate step definitions → `05-bdd-generation.md`
 
-**Phase 5: Validate & Execute**
+**Phase 5: Validate & Execute (MANDATORY)**
 - `validate_project()` full validation
 - Fix any errors/warnings → `06-test-debugging.md`
-- Run tests
+- **Run tests (NEVER SKIP)**
+- If tests fail: analyze, fix, re-run
+- Document blocking issues if any
 
 ### Progress Tracking
 ```
@@ -189,6 +223,8 @@ For scenarios with many steps (30+), execute in phases:
 ⏸️ Feature File: Pending
 ⏸️ Step Definitions: Pending
 ⏸️ Final Validation: Pending
+⏸️ Test Execution: Pending (MANDATORY)
+⏸️ Test Fixes: Pending (if needed)
 ```
 
 ## Required Inputs

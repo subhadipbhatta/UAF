@@ -8,54 +8,84 @@
       {
         "elementName": "account_name_heading",
         "elementType": "Label",
-        "locatorIdentifierType": "role",
-        "locatorIdentifierValue": "heading[name='Account John Doe'][level='1']",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "h1 lightning-formatted-text",
         "elementActionMethods": "getText",
         "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
         "elementName": "show_more_actions_button",
         "elementType": "Button",
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "button[name='Show more actions']",
-        "elementActionMethods": "click,getAttribute",
+        "elementActionMethods": "click",
         "elementVerificationMethods": "verifyIsElementPresent",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
         "elementName": "related_tab",
-        "elementType": "Button",
+        "elementType": "Tab",
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "tab[name='Related']",
-        "elementActionMethods": "click",
-        "elementVerificationMethods": "verifyIsElementPresent",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "elementActionMethods": "click,isSelected",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsSelected",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
         "elementName": "details_tab",
-        "elementType": "Button",
+        "elementType": "Tab",
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "tab[name='Details']",
+        "elementActionMethods": "click,isSelected",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsSelected",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "care_plans_related_list",
+        "elementType": "Div",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "article:has-text('Care Plans')",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "new_care_plan_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "article:has-text('Care Plans') button:has-text('New')",
         "elementActionMethods": "click",
         "elementVerificationMethods": "verifyIsElementPresent",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "care_plan_link_dynamic",
+        "elementType": "Link",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "article:has-text('Care Plans') a:has-text('${care_plan_name}')",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "locatorChain": "first",
+        "isDynamic": true,
+        "dynamicParameter": "care_plan_name",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "create_care_plan_menu_item",
+        "elementType": "MenuItem",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "menuitem[name='Create Care Plan']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 15000, "state": "visible"}
       }
     ]
   }

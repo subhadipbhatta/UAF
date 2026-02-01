@@ -1,0 +1,94 @@
+[
+  {
+    "pageName": "HomeDashboardPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "app_launcher_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='App Launcher']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "global_search_box",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Search...']",
+        "elementActionMethods": "setText,getValue,clearText",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "accounts_nav_item",
+        "elementType": "Link",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "link[name='Accounts']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "home_nav_item",
+        "elementType": "Link",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "link[name='Home']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "recent_records_section",
+        "elementType": "Div",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "article:has-text('Recent Records')",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "recent_record_link_dynamic",
+        "elementType": "Link",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "article:has-text('Recent Records') a:has-text('${record_name}')",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "locatorChain": "first",
+        "isDynamic": true,
+        "dynamicParameter": "record_name",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "active_care_plans_widget",
+        "elementType": "Div",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "article:has-text('Active Care Plans')",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "care_plan_in_widget_dynamic",
+        "elementType": "Link",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "article:has-text('Active Care Plans') a:has-text('${care_plan_name}')",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "locatorChain": "first",
+        "isDynamic": true,
+        "dynamicParameter": "care_plan_name",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      }
+    ]
+  }
+]

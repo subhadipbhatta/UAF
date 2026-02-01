@@ -1,5 +1,13 @@
 # Test Debugging
 
+## ⚠️ Test Execution is MANDATORY
+Tests MUST be run after generating all artifacts. The workflow is:
+```
+Generate Artifacts → Validate → Run Tests → Fix if Failed → Re-run → Repeat until Pass
+```
+
+**Never skip test execution** - validation alone does not guarantee working tests.
+
 ## Pre-Debug: Validate First
 Before debugging test failures, run validation to catch common issues:
 ```python
@@ -107,3 +115,53 @@ python -m collab.ui.utils.project_scaffold.scaffold_manager validate src/project
 
 # Exit code 0 = valid, 1 = errors found
 ```
+
+## Test Execution Loop (MANDATORY)
+
+The agent MUST follow this loop after generating artifacts:
+
+```
+┌─────────────────────────────────────┐
+│  1. Run Tests                       │
+│     pytest ... -v --tb=short        │
+└─────────────┬───────────────────────┘
+              │
+              ▼
+        ┌─────────┐
+        │ Pass?   │──Yes──▶ DONE ✅
+        └────┬────┘
+             │ No
+             ▼
+┌─────────────────────────────────────┐
+│  2. Analyze Failure                 │
+│     - Read pytest output            │
+│     - Identify failing step         │
+│     - Categorize error type         │
+└─────────────┬───────────────────────┘
+              │
+              ▼
+┌─────────────────────────────────────┐
+│  3. Fix Issue                       │
+│     - Update page JSON OR           │
+│     - Fix step definition OR        │
+│     - Add missing element           │
+└─────────────┬───────────────────────┘
+              │
+              ▼
+┌─────────────────────────────────────┐
+│  4. Regenerate POM (if JSON fixed)  │
+│     auto_pom_generator_playwright.py│
+└─────────────┬───────────────────────┘
+              │
+              ▼
+        (Go to Step 1)
+```
+
+### Blocking Issues
+If tests cannot pass due to external factors:
+- **MFA/2FA Required**: Note that manual intervention needed
+- **Network/Env Issues**: Document and provide workaround
+- **Missing Data/Permissions**: List prerequisites
+- **Known Bug in SUT**: Document with evidence
+
+Even with blocking issues, the agent MUST attempt to run tests and document the outcome.

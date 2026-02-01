@@ -130,7 +130,22 @@ Load modules based on URL/task context:
 4. **POM generation**: Run `auto_pom_generator_playwright.py write`
 5. **Step definitions**: Import page objects
 6. **Final Validation**: Run `validate_project()` before test execution
-7. **Test execution**: Run pytest (see command below)
+7. **Run Tests (MANDATORY)**: Execute pytest and verify results
+
+### Test Execution (MANDATORY)
+**ALWAYS run tests after generating all artifacts** - never skip this step:
+
+```python
+# After generating artifacts, ALWAYS execute tests
+# PowerShell (Windows):
+$env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; pytest <PROJECT_PATH>/tests/step_defs/<test_file>.py -v --tb=short
+
+# If tests fail:
+# 1. Analyze error output
+# 2. Fix page JSONs, locators, or step definitions
+# 3. Regenerate POM if page JSON changed
+# 4. Re-run tests until passing or identify blocking issues
+```
 
 ### Test Execution Command
 
@@ -144,10 +159,19 @@ $env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; pytest <PROJECT_PATH>/tests/step_defs/
 $env:PYTHONPATH = "c:\Users\PawanKumarSingh\demo\hcsc_simplified\src"; pytest tests/step_defs/test_appointment_management_steps.py -v --tb=short
 ```
 
-### Validation Checkpoints
-| After | Validate |
-|-------|----------|
-| Project creation | Auto-validated by scaffold |
-| Each Page JSON | `validate_file(page_json_path)` |
-| Feature file | `validate_file(feature_path)` |
-| Before test run | `validate_project(project_path)` |
+### Validation & Execution Checkpoints
+| After | Action | Required |
+|-------|--------|----------|
+| Project creation | Auto-validated by scaffold | ✅ |
+| Each Page JSON | `validate_file(page_json_path)` | ✅ |
+| Feature file | `validate_file(feature_path)` | ✅ |
+| Step definitions | `validate_project(project_path)` | ✅ |
+| **All artifacts** | **Run pytest tests** | ✅ MANDATORY |
+
+### Test Failure Handling
+If tests fail, the agent MUST:
+1. Analyze pytest output for specific failures
+2. Fix identified issues (locators, page JSONs, step logic)
+3. Regenerate POM if page JSON was modified
+4. Re-run tests
+5. Repeat until tests pass or document blocking issues

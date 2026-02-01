@@ -1,0 +1,102 @@
+[
+  {
+    "pageName": "CarePlanDetailPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "care_plan_name_heading",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "h1 lightning-formatted-text",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "status_field_value",
+        "elementType": "Label",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "p:has-text('Status') + p",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "details_tab",
+        "elementType": "Tab",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "tab[name='Details']",
+        "elementActionMethods": "click,isSelected",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsSelected",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "related_tab",
+        "elementType": "Tab",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "tab[name='Related']",
+        "elementActionMethods": "click,isSelected",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsSelected",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "edit_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Edit']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "care_activities_section",
+        "elementType": "Div",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "article:has-text('Care Activities')",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "new_care_activity_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "article:has-text('Care Activities') button:has-text('New')",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "care_activity_link_dynamic",
+        "elementType": "Link",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "article:has-text('Care Activities') a:has-text('${activity_name}')",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "locatorChain": "first",
+        "isDynamic": true,
+        "dynamicParameter": "activity_name",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "show_more_actions_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Show more actions']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      }
+    ]
+  }
+]

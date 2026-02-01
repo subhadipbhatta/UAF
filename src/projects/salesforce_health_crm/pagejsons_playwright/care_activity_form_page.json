@@ -1,0 +1,70 @@
+[
+  {
+    "pageName": "CareActivityFormPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "activity_name_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "label:has-text('Activity Name') ~ input",
+        "elementActionMethods": "setText,getValue,clearText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "activity_type_combobox",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Activity Type']",
+        "elementActionMethods": "click,selectOption,getSelectedOption",
+        "elementVerificationMethods": "verifyIsElementPresent,verifySelectedOption",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "description_field",
+        "elementType": "TextArea",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "label:has-text('Description') ~ textarea",
+        "elementActionMethods": "setText,getValue,clearText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "status_combobox",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Status']",
+        "elementActionMethods": "click,selectOption,getSelectedOption",
+        "elementVerificationMethods": "verifyIsElementPresent,verifySelectedOption",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "save_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "div.slds-modal button:has-text('Save')",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "cancel_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "div.slds-modal button:has-text('Cancel')",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      }
+    ]
+  }
+]

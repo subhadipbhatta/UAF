@@ -59,8 +59,16 @@ if not result.is_valid:
 - Phase 3: Generate complete feature file (all steps), validate
 - Phase 4: Run POM generator, create step definitions
 - Phase 5: Final validation with `validate_project()`
-- Phase 6: Execute tests
+- Phase 6: Execute tests **(MANDATORY - NEVER SKIP)**
+- Phase 7: Fix failures and re-run until passing
 - Track progress explicitly between phases
+
+## Test Execution (MANDATORY)
+**ALWAYS run tests after generating all artifacts** - this is NOT optional:
+1. Run pytest with verbose output
+2. If tests fail: analyze, fix, regenerate POM if needed, re-run
+3. Document any blocking issues (e.g., MFA, network issues)
+4. Never consider artifact generation complete until tests are executed
 
 ## Module Loading
 Load instructions based on URL context:
@@ -99,8 +107,10 @@ When working with generic web apps:
 
 ## Workflow
 ```
-User Steps → Verify MCP → Browse E2E → Scan DOM (snapshot) → Generate Page JSON → Generate Feature → Run POM → Generate Steps → Run Tests
+User Steps → Verify MCP → Browse E2E → Scan DOM (snapshot) → Generate Page JSON → Generate Feature → Run POM → Generate Steps → Validate → Run Tests (MANDATORY) → Fix & Re-run if Failed
 ```
+
+**CRITICAL**: The workflow is NOT complete until tests are executed. Artifact generation alone is insufficient.
 
 ## Required Tools
 - `browser_navigate`: Navigate to URL

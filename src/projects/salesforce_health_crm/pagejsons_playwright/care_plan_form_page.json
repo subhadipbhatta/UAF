@@ -1,0 +1,92 @@
+[
+  {
+    "pageName": "CarePlanFormPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "care_plan_name_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "label:has-text('Care Plan Name') ~ input",
+        "elementActionMethods": "setText,getValue,clearText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "status_combobox",
+        "elementType": "ComboBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "combobox[name='Status']",
+        "elementActionMethods": "click,selectOption,getSelectedOption",
+        "elementVerificationMethods": "verifyIsElementPresent,verifySelectedOption",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "status_option_dynamic",
+        "elementType": "Option",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "option[name='${status_value}']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "isDynamic": true,
+        "dynamicParameter": "status_value",
+        "waitAction": {"type": "wait_for_visible", "timeout": 15000, "state": "visible"}
+      },
+      {
+        "elementName": "patient_lookup_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "label:has-text('Patient') ~ div input",
+        "elementActionMethods": "setText,getValue,clearText",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "save_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Save']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "save_and_new_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Save & New']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "cancel_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Cancel']",
+        "elementActionMethods": "click",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "modal_dialog",
+        "elementType": "Dialog",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "dialog",
+        "elementActionMethods": "getText,isOpen",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsOpen",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      }
+    ]
+  }
+]
