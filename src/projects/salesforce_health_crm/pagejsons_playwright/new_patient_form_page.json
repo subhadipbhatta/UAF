@@ -6,17 +6,40 @@
     "childClassNames": "NA",
     "locators": [
       {
+        "elementName": "first_name_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='First Name']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "last_name_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Last Name']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "email_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Email']",
+        "elementActionMethods": "setText,getValue,clearText,getAttribute",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
         "elementName": "account_name_field",
         "elementType": "TextBox",
         "locatorIdentifierType": "role",
         "locatorIdentifierValue": "textbox[name='Account Name']",
         "elementActionMethods": "setText,getValue,clearText,getAttribute",
         "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
         "elementName": "phone_field",
@@ -25,37 +48,25 @@
         "locatorIdentifierValue": "textbox[name='Phone']",
         "elementActionMethods": "setText,getValue,clearText,getAttribute",
         "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
-        "elementName": "billing_street_field",
+        "elementName": "street_field",
         "elementType": "TextBox",
         "locatorIdentifierType": "role",
-        "locatorIdentifierValue": "textbox[name='Billing Street']",
+        "locatorIdentifierValue": "textbox[name='Mailing Street']",
         "elementActionMethods": "setText,getValue,clearText,getAttribute",
         "elementVerificationMethods": "verifyIsElementPresent",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
-        "elementName": "billing_city_field",
+        "elementName": "city_field",
         "elementType": "TextBox",
         "locatorIdentifierType": "role",
-        "locatorIdentifierValue": "textbox[name='Billing City']",
+        "locatorIdentifierValue": "textbox[name='Mailing City']",
         "elementActionMethods": "setText,getValue,clearText,getAttribute",
         "elementVerificationMethods": "verifyIsElementPresent",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
         "elementName": "save_button",
@@ -64,11 +75,7 @@
         "locatorIdentifierValue": "button[name='Save']",
         "elementActionMethods": "click,getText,getAttribute",
         "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
         "elementName": "cancel_button",
@@ -77,11 +84,7 @@
         "locatorIdentifierValue": "button[name='Cancel']",
         "elementActionMethods": "click,getText,getAttribute",
         "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       }
     ]
   }

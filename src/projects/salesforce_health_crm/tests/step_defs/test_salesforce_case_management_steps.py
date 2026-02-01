@@ -138,9 +138,9 @@ def click_tab(context, tab_name):
     patient_detail_page = PatientDetailPage(page)
     
     if tab_name == "Related":
-        patient_detail_page.click_btn_related_tab()
+        patient_detail_page.click_tab_related_tab()
     elif tab_name == "Details":
-        patient_detail_page.click_btn_details_tab()
+        patient_detail_page.click_tab_details_tab()
     
     logger.info(f"Clicked on {tab_name} tab")
 

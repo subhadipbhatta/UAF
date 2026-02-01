@@ -128,9 +128,26 @@ Load modules based on URL/task context:
 2. **Page JSONs**: Generate from E2E browsing, then `validate_file()` each
 3. **Feature file**: Complete BDD scenarios
 4. **POM generation**: Run `auto_pom_generator_playwright.py write`
-5. **Step definitions**: Import page objects
+5. **Step definitions**: Import page objects, **verify method names from generated POM**
 6. **Final Validation**: Run `validate_project()` before test execution
 7. **Run Tests (MANDATORY)**: Execute pytest and verify results
+
+### Dynamic Element Naming (CRITICAL)
+When creating Page JSON with dynamic elements:
+- The POM generator adds `_dynamic` suffix automatically when `isDynamic: true`
+- **DO NOT** include `_dynamic` in `elementName` - it will result in double suffix
+
+```json
+// ✅ CORRECT
+{"elementName": "account_link", "isDynamic": true}
+// → Method: click_link_account_link_dynamic(param)
+
+// ⚠️ WRONG - causes _dynamic_dynamic
+{"elementName": "account_link_dynamic", "isDynamic": true}
+// → Method: click_link_account_link_dynamic_dynamic(param)
+```
+
+**Always check generated Page Object to confirm exact method names before writing step definitions.**
 
 ### Test Execution (MANDATORY)
 **ALWAYS run tests after generating all artifacts** - never skip this step:

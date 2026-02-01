@@ -193,7 +193,7 @@ def verify_patient_saved(patient_detail_page, logger):
 def verify_patient_in_list(accounts_list_page, patient_name, logger):
     """Verify patient appears in accounts list."""
     logger.info(f"Verifying patient {patient_name} in accounts list")
-    assert accounts_list_page.is_present_link_account_link_dynamic(patient_name)
+    assert accounts_list_page.is_present_link_account_link_dynamic_dynamic(patient_name)
     logger.info(f"Patient {patient_name} found in list")
 
 
@@ -209,7 +209,7 @@ def search_patient(accounts_list_page, search_term, logger):
 def open_patient_record(accounts_list_page, patient_name, logger):
     """Open patient record from list."""
     logger.info(f"Opening patient record: {patient_name}")
-    accounts_list_page.click_link_account_link_dynamic(patient_name)
+    accounts_list_page.click_link_account_link_dynamic_dynamic(patient_name)
 
 
 # ==================== Care Plan Creation Steps ====================
@@ -243,7 +243,7 @@ def set_care_plan_status(care_plan_form_page, status, logger):
     """Set care plan status."""
     logger.info(f"Setting care plan status to: {status}")
     care_plan_form_page.click_cmb_status_combobox()
-    care_plan_form_page.click_opt_status_option_dynamic(status)
+    care_plan_form_page.click_opt_status_option_dynamic_dynamic(status)
 
 
 @when('the user saves the care plan')
@@ -268,7 +268,7 @@ def verify_care_plan_in_patient(patient_detail_page, logger):
 def verify_patient_in_recent(home_dashboard_page, patient_name, logger):
     """Verify patient appears in recent records."""
     logger.info(f"Verifying {patient_name} in recent records")
-    assert home_dashboard_page.is_present_link_recent_record_link_dynamic(patient_name)
+    assert home_dashboard_page.is_present_link_recent_record_link_dynamic_dynamic(patient_name)
     logger.info(f"Patient {patient_name} found in recent records")
 
 
@@ -276,5 +276,5 @@ def verify_patient_in_recent(home_dashboard_page, patient_name, logger):
 def verify_care_plan_in_widget(home_dashboard_page, care_plan_name, logger):
     """Verify care plan appears in active care plans widget."""
     logger.info(f"Verifying {care_plan_name} in active care plans widget")
-    assert home_dashboard_page.is_present_link_care_plan_in_widget_dynamic(care_plan_name)
+    assert home_dashboard_page.is_present_link_care_plan_in_widget_dynamic_dynamic(care_plan_name)
     logger.info(f"Care plan {care_plan_name} found in widget")

@@ -2,29 +2,63 @@ from collab.ui.base.base_page_playwright import BasePagePlaywright
 
 
 class RecordTypeSelectionPage(BasePagePlaywright):
-    btn_household_radio = "role|radio[name='Household Represents a Household']"
-    btn_business_radio = "role|radio[name='Business Represents a business or an organization']"
-    btn_person_account_radio = "role|radio[name='Person Account']"
+    rbtn_record_type_option_dynamic = "css_selector|label:has-text('{}')"
+    rbtn_household_radio = "css_selector|label:has-text('Household')"
+    rbtn_business_radio = "css_selector|label:has-text('Business')"
+    rbtn_person_account_radio = "css_selector|label:has-text('Person Account')"
     btn_next_button = "role|button[name='Next']"
     btn_cancel_button = "role|button[name='Cancel']"
 
     def __init__(self, page):
         super(RecordTypeSelectionPage, self).__init__(page)
 
-    def click_btn_household_radio(self):
-        # This is the function to perform click on web element btn_household_radio
-        self.do.click(self.btn_household_radio)
+    def click_rbtn_record_type_option_dynamic(self, record_type):
+        # This is the function to perform selectRadioButton on web element rbtn_record_type_option_dynamic
+        self.do.click_first(self.rbtn_record_type_option_dynamic.format(record_type))
         return self
 
-    def click_btn_business_radio(self):
-        # This is the function to perform click on web element btn_business_radio
-        self.do.click(self.btn_business_radio)
+    def is_option_selected_rbtn_record_type_option_dynamic(self, record_type):
+        # This is the function to perform isRadioButtonSelected on web element rbtn_record_type_option_dynamic
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.rbtn_record_type_option_dynamic.format(record_type), timeout=30000)
+        # Using first locator chaining
+        return self.do.is_option_selected(self.rbtn_record_type_option_dynamic.format(record_type=record_type))
+
+    def click_rbtn_household_radio(self):
+        # This is the function to perform selectRadioButton on web element rbtn_household_radio
+        self.do.click_first(self.rbtn_household_radio)
         return self
 
-    def click_btn_person_account_radio(self):
-        # This is the function to perform click on web element btn_person_account_radio
-        self.do.click(self.btn_person_account_radio)
+    def is_option_selected_rbtn_household_radio(self):
+        # This is the function to perform isRadioButtonSelected on web element rbtn_household_radio
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.rbtn_household_radio, timeout=30000)
+        # Using first locator chaining
+        return self.do.is_option_selected(self.rbtn_household_radio)
+
+    def click_rbtn_business_radio(self):
+        # This is the function to perform selectRadioButton on web element rbtn_business_radio
+        self.do.click_first(self.rbtn_business_radio)
         return self
+
+    def is_option_selected_rbtn_business_radio(self):
+        # This is the function to perform isRadioButtonSelected on web element rbtn_business_radio
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.rbtn_business_radio, timeout=30000)
+        # Using first locator chaining
+        return self.do.is_option_selected(self.rbtn_business_radio)
+
+    def click_rbtn_person_account_radio(self):
+        # This is the function to perform selectRadioButton on web element rbtn_person_account_radio
+        self.do.click_first(self.rbtn_person_account_radio)
+        return self
+
+    def is_option_selected_rbtn_person_account_radio(self):
+        # This is the function to perform isRadioButtonSelected on web element rbtn_person_account_radio
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.rbtn_person_account_radio, timeout=30000)
+        # Using first locator chaining
+        return self.do.is_option_selected(self.rbtn_person_account_radio)
 
     def click_btn_next_button(self):
         # This is the function to perform click on web element btn_next_button
@@ -60,23 +94,33 @@ class RecordTypeSelectionPage(BasePagePlaywright):
         self.do.wait_for_visible(self.btn_cancel_button, timeout=30000)
         return self.do.get_attribute(self.btn_cancel_button, attribute)
 
-    def is_present_btn_household_radio(self):
-        # This is the function to perform verifyIsElementPresent on web element btn_household_radio
+    def is_present_rbtn_record_type_option_dynamic(self, record_type):
+        # This is the function to perform verifyIsElementPresent on web element rbtn_record_type_option_dynamic
         # Wait for element to be visible
-        self.do.wait_for_visible(self.btn_household_radio, timeout=30000)
-        return self.verify.is_present(self.btn_household_radio)
+        self.do.wait_for_visible(self.rbtn_record_type_option_dynamic.format(record_type), timeout=30000)
+        # Using first locator chaining
+        return self.verify.is_present(self.rbtn_record_type_option_dynamic.format(record_type))
 
-    def is_present_btn_business_radio(self):
-        # This is the function to perform verifyIsElementPresent on web element btn_business_radio
+    def is_present_rbtn_household_radio(self):
+        # This is the function to perform verifyIsElementPresent on web element rbtn_household_radio
         # Wait for element to be visible
-        self.do.wait_for_visible(self.btn_business_radio, timeout=30000)
-        return self.verify.is_present(self.btn_business_radio)
+        self.do.wait_for_visible(self.rbtn_household_radio, timeout=30000)
+        # Using first locator chaining
+        return self.verify.is_present(self.rbtn_household_radio)
 
-    def is_present_btn_person_account_radio(self):
-        # This is the function to perform verifyIsElementPresent on web element btn_person_account_radio
+    def is_present_rbtn_business_radio(self):
+        # This is the function to perform verifyIsElementPresent on web element rbtn_business_radio
         # Wait for element to be visible
-        self.do.wait_for_visible(self.btn_person_account_radio, timeout=30000)
-        return self.verify.is_present(self.btn_person_account_radio)
+        self.do.wait_for_visible(self.rbtn_business_radio, timeout=30000)
+        # Using first locator chaining
+        return self.verify.is_present(self.rbtn_business_radio)
+
+    def is_present_rbtn_person_account_radio(self):
+        # This is the function to perform verifyIsElementPresent on web element rbtn_person_account_radio
+        # Wait for element to be visible
+        self.do.wait_for_visible(self.rbtn_person_account_radio, timeout=30000)
+        # Using first locator chaining
+        return self.verify.is_present(self.rbtn_person_account_radio)
 
     def is_present_btn_next_button(self):
         # This is the function to perform verifyIsElementPresent on web element btn_next_button

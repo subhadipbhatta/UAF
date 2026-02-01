@@ -4,10 +4,12 @@
 - Node.js 18+
 - Cursor IDE or VS Code with MCP support
 
-## MCP Server
-The framework uses `@playwright/mcp` (Playwright MCP Server) for browser automation.
+## Available MCP Servers
 
-## Configuration (.vscode/mcp.json or .cursor/mcp.json)
+### Option 1: @playwright/mcp (Recommended for E2E capture)
+The framework uses `@playwright/mcp` (Playwright MCP Server) for browser automation and DOM capture.
+
+**Configuration (.vscode/mcp.json or .cursor/mcp.json)**:
 ```json
 {
   "servers": {
@@ -19,9 +21,25 @@ The framework uses `@playwright/mcp` (Playwright MCP Server) for browser automat
 }
 ```
 
+### Option 2: cursor-ide-browser (Built-in Cursor Browser)
+Pre-installed browser automation with lock/unlock workflow for test validation.
+
+**Usage Workflow**:
+1. `browser_navigate` → Go to URL
+2. `browser_lock` → Lock browser for interactions (REQUIRED after navigation)
+3. `browser_snapshot` → Get page structure before interactions
+4. `browser_click/type/fill` → Perform interactions
+5. `browser_unlock` → Release lock when done with all operations
+
+**Important**: Always check existing tabs with `browser_tabs list` first.
+
+### Option 3: cursor-browser-extension
+Simple browser extension for basic frontend testing.
+
 ## Verification
 Verify MCP tools are available by checking the MCP panel in Cursor IDE.
-The server should be listed as `playwright`.
+- Playwright MCP: Listed as `playwright`
+- Cursor Browser: Listed as `cursor-ide-browser` or `cursor-browser-extension`
 
 ## Available Playwright MCP Tools
 
@@ -88,9 +106,39 @@ The server should be listed as `playwright`.
 5. Repeat for each page/interaction
 ```
 
+## cursor-ide-browser Specific Tools
+
+### Lock/Unlock Workflow (CRITICAL)
+| Tool | Purpose | When to Use |
+|------|---------|-------------|
+| `browser_lock` | Lock browser for interactions | After `browser_navigate` or when existing tab found |
+| `browser_unlock` | Release browser lock | When completely done with ALL interactions |
+
+### Core Automation
+| Tool | Purpose | Parameters |
+|------|---------|------------|
+| `browser_tabs` | List, create, close tabs | `action` (list/create/close/select) |
+| `browser_navigate` | Navigate to URL | `url` |
+| `browser_snapshot` | Get page structure with element refs | - |
+| `browser_click` | Click element | `element`, `ref` |
+| `browser_type` | Append text to element | `element`, `ref`, `text` |
+| `browser_fill` | Clear and replace text | `element`, `ref`, `text` |
+| `browser_scroll` | Scroll element into view | `element`, `ref`, `scrollIntoView` |
+| `browser_handle_dialog` | Handle native dialogs | `accept`, `promptText?` |
+
+### Key Differences from @playwright/mcp
+| Feature | @playwright/mcp | cursor-ide-browser |
+|---------|-----------------|-------------------|
+| Lock required | No | Yes (browser_lock/unlock) |
+| Standalone | Yes (external browser) | No (IDE integrated) |
+| Iframe access | Limited | Not accessible |
+| Best for | E2E DOM capture | Test validation |
+
 ## Important Notes
 - **ALWAYS call `browser_snapshot`** before any interaction to get element refs
 - Element refs (e.g., `e15`) change after page updates - re-snapshot after navigation
 - `ref` parameter is required for element interactions
 - `element` parameter is optional (human-readable description for permission)
 - Use `browser_wait_for` for waiting (text appear/disappear or time delay)
+- **cursor-ide-browser**: Always lock before interactions, unlock when done
+- **cursor-ide-browser**: Use `browser_type` to append, `browser_fill` to replace

@@ -58,6 +58,38 @@ def verify_element(<page>_page, logger):
     assert <page>_page.is_present_<element>()
 ```
 
+## Method Naming Convention
+
+### Generated Method Pattern
+```
+<action>_<prefix>_<elementName>[_dynamic](parameters)
+```
+
+### Element Type Prefixes
+| Type | Prefix | Example Method |
+|------|--------|----------------|
+| TextBox | tb_ | `input_text_tb_username_field(text)` |
+| Button | btn_ | `click_btn_login_button()` |
+| Link | link_ | `click_link_home_nav_item()` |
+| ComboBox | cmb_ | `click_cmb_status_combobox()` |
+| Tab | tab_ | `click_tab_details_tab()` |
+| RadioButton | rbtn_ | `click_rbtn_person_account_radio()` |
+| Option | opt_ | `click_opt_status_option_dynamic(value)` |
+| Dialog | dlg_ | `get_text_dlg_modal_dialog()` |
+
+### Dynamic Elements
+For elements with `isDynamic: true`:
+```python
+# Page JSON elementName: "record_link" with isDynamic: true
+page.click_link_record_link_dynamic("John Doe")
+
+# Page JSON elementName: "record_link_dynamic" with isDynamic: true
+# WARNING: Double _dynamic suffix!
+page.click_link_record_link_dynamic_dynamic("John Doe")
+```
+
+**⚠️ Always check the actual generated Page Object to confirm method names**
+
 ## Run Tests
 
 ### PowerShell (Windows)

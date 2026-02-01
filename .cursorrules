@@ -105,6 +105,24 @@ When working with generic web apps:
 - Use page object methods only
 - Wait actions configured in JSON, not code
 
+## Dynamic Element Naming (CRITICAL)
+When using `isDynamic: true`:
+- POM generator AUTOMATICALLY adds `_dynamic` suffix to method names
+- If `elementName` already contains `_dynamic`, generated method will have `_dynamic_dynamic`
+
+**Best Practice:** Do NOT include `_dynamic` in `elementName`:
+```json
+// ✅ CORRECT - elementName without _dynamic
+{"elementName": "account_link", "isDynamic": true}
+// Generated: click_link_account_link_dynamic(param)
+
+// ⚠️ AVOID - elementName with _dynamic  
+{"elementName": "account_link_dynamic", "isDynamic": true}
+// Generated: click_link_account_link_dynamic_dynamic(param)
+```
+
+**Always verify generated method names in Page Object before writing step definitions.**
+
 ## Workflow
 ```
 User Steps → Verify MCP → Browse E2E → Scan DOM (snapshot) → Generate Page JSON → Generate Feature → Run POM → Generate Steps → Validate → Run Tests (MANDATORY) → Fix & Re-run if Failed

@@ -6,43 +6,46 @@
     "childClassNames": "NA",
     "locators": [
       {
-        "elementName": "household_radio",
-        "elementType": "Button",
-        "locatorIdentifierType": "role",
-        "locatorIdentifierValue": "radio[name='Household Represents a Household']",
-        "elementActionMethods": "click",
+        "elementName": "record_type_option",
+        "elementType": "RadioButton",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "label:has-text('${record_type}')",
+        "elementActionMethods": "selectRadioButton,isRadioButtonSelected",
         "elementVerificationMethods": "verifyIsElementPresent",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "isDynamic": true,
+        "dynamicParameter": "record_type",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
+      },
+      {
+        "elementName": "household_radio",
+        "elementType": "RadioButton",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "label:has-text('Household')",
+        "elementActionMethods": "selectRadioButton,isRadioButtonSelected",
+        "elementVerificationMethods": "verifyIsElementPresent",
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
         "elementName": "business_radio",
-        "elementType": "Button",
-        "locatorIdentifierType": "role",
-        "locatorIdentifierValue": "radio[name='Business Represents a business or an organization']",
-        "elementActionMethods": "click",
+        "elementType": "RadioButton",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "label:has-text('Business')",
+        "elementActionMethods": "selectRadioButton,isRadioButtonSelected",
         "elementVerificationMethods": "verifyIsElementPresent",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
         "elementName": "person_account_radio",
-        "elementType": "Button",
-        "locatorIdentifierType": "role",
-        "locatorIdentifierValue": "radio[name='Person Account']",
-        "elementActionMethods": "click",
+        "elementType": "RadioButton",
+        "locatorIdentifierType": "css_selector",
+        "locatorIdentifierValue": "label:has-text('Person Account')",
+        "elementActionMethods": "selectRadioButton,isRadioButtonSelected",
         "elementVerificationMethods": "verifyIsElementPresent",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "locatorChain": "first",
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
         "elementName": "next_button",
@@ -51,11 +54,7 @@
         "locatorIdentifierValue": "button[name='Next']",
         "elementActionMethods": "click,getText,getAttribute",
         "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       },
       {
         "elementName": "cancel_button",
@@ -64,11 +63,7 @@
         "locatorIdentifierValue": "button[name='Cancel']",
         "elementActionMethods": "click,getText,getAttribute",
         "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
-        "waitAction": {
-          "type": "wait_for_visible",
-          "timeout": 30000,
-          "state": "visible"
-        }
+        "waitAction": {"type": "wait_for_visible", "timeout": 30000, "state": "visible"}
       }
     ]
   }

@@ -9,6 +9,8 @@ Validates generated project artifacts including:
 - INI/JSON syntax
 - Feature file format
 - Page JSON schema
+- Method references (action/verification methods against framework)
+- Step definition method calls against Page Objects
 """
 import os
 import re
@@ -17,11 +19,79 @@ import json
 import logging
 import configparser
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, Set
 from dataclasses import dataclass, field
 from enum import Enum
 
 logger = logging.getLogger(__name__)
+
+
+# Valid action methods from framework constants
+VALID_ACTION_METHODS = {
+    'TextBox': {'getValue', 'clearText', 'setText', 'getAttribute'},
+    'DropDown': {'selectByIndex', 'selectByValue', 'selectByText', 'getSelectedValue', 'getSelectedText'},
+    'Link': {'click', 'getText'},
+    'Button': {'click', 'doubleClick', 'getAttribute', 'getText'},
+    'Image': {'doubleClick', 'click', 'getAttribute'},
+    'CheckBox': {'check', 'unCheck', 'isChecked', 'getAttribute'},
+    'RadioButton': {'selectRadioButton', 'isRadioButtonSelected', 'getAttribute'},
+    'ComboBox': {'click', 'selectOption', 'getSelectedOption', 'clearSelection', 'typeAndSelect', 
+                 'selectByIndex', 'selectByValue', 'selectByText', 'getAllSelectedValues', 
+                 'getAllSelectedTexts', 'deselectByIndex', 'deselectByValue', 'deselectByText', 'deselectAll'},
+    'TextArea': {'getValue', 'clearText', 'setText'},
+    'Label': {'getText'},
+    'Div': {'click', 'getText', 'getAttribute'},
+    'Iframe': {'switchToIframeByIndex', 'switchToIframeByElement', 'switchToParentFrame', 'switchToDefaultContent'},
+    'ListBox': {'click', 'selectOption', 'getSelectedOptions', 'clearSelection', 'getOptionsCount'},
+    'Option': {'click', 'getText', 'isSelected'},
+    'MenuItem': {'click', 'getText', 'hover'},
+    'Menu': {'click', 'getText', 'hover'},
+    'Tab': {'click', 'getText', 'isSelected'},
+    'TabPanel': {'getText', 'isVisible'},
+    'Dialog': {'getText', 'close', 'isOpen'},
+    'Grid': {'click', 'getText', 'getRowCount', 'getCellValue', 'getColumnCount'},
+    'GridCell': {'click', 'getText', 'doubleClick'},
+    'Tree': {'click', 'expand', 'collapse', 'isExpanded'},
+    'TreeItem': {'click', 'getText', 'expand', 'collapse', 'select', 'isExpanded'},
+    'Slider': {'setValue', 'getValue', 'getAttribute'},
+    'Spinner': {'isVisible', 'waitForHidden'},
+    'Alert': {'getText', 'accept', 'dismiss'},
+    'Tooltip': {'getText', 'isVisible'},
+}
+
+# Valid verification methods from framework constants
+VALID_VERIFICATION_METHODS = {
+    'TextBox': {'verifyElementValue', 'verifyIsElementPresent'},
+    'DropDown': {'verifyIsElementPresent', 'verifySelectedOption'},
+    'Link': {'verifyElementText', 'verifyIsElementPresent'},
+    'Button': {'verifyElementText', 'verifyIsElementPresent'},
+    'Image': {'verifyIsElementPresent', 'verifyIsElementDisappeared'},
+    'CheckBox': {'verifyIsElementPresent', 'verifyIsChecked'},
+    'RadioButton': {'verifyIsElementPresent', 'verifyIsChecked'},
+    'ComboBox': {'verifyIsElementPresent', 'verifySelectedOption', 'verifyOptionsCount'},
+    'TextArea': {'verifyElementValue', 'verifyIsElementPresent'},
+    'Label': {'verifyElementAttribute', 'verifyElementText', 'verifyIsElementPresent'},
+    'Div': {'verifyIsElementPresent'},
+    'Iframe': {'verifyIsElementPresent'},
+    'ListBox': {'verifyIsElementPresent', 'verifySelectedOption', 'verifyOptionsCount'},
+    'Option': {'verifyIsElementPresent', 'verifyIsSelected'},
+    'MenuItem': {'verifyIsElementPresent', 'verifyElementText'},
+    'Menu': {'verifyIsElementPresent', 'verifyElementText'},
+    'Tab': {'verifyIsElementPresent', 'verifyIsSelected', 'verifyElementText'},
+    'TabPanel': {'verifyIsElementPresent', 'verifyIsVisible'},
+    'Dialog': {'verifyIsElementPresent', 'verifyIsOpen'},
+    'Grid': {'verifyIsElementPresent', 'verifyRowCount'},
+    'GridCell': {'verifyIsElementPresent', 'verifyElementText'},
+    'Tree': {'verifyIsElementPresent', 'verifyIsExpanded'},
+    'TreeItem': {'verifyIsElementPresent', 'verifyIsExpanded', 'verifyIsSelected'},
+    'Slider': {'verifyIsElementPresent', 'verifyElementValue'},
+    'Spinner': {'verifyIsElementPresent', 'verifyIsVisible', 'verifyIsHidden'},
+    'Alert': {'verifyIsElementPresent', 'verifyElementText'},
+    'Tooltip': {'verifyIsElementPresent', 'verifyElementText', 'verifyIsVisible'},
+}
+
+# All valid element types
+VALID_ELEMENT_TYPES = set(VALID_ACTION_METHODS.keys())
 
 
 class ValidationSeverity(Enum):
@@ -174,6 +244,9 @@ class ArtifactValidator:
         self._validate_page_jsons(project_dir, result)
         self._validate_feature_files(project_dir, result)
         self._validate_no_unsubstituted_vars(project_dir, result)
+        
+        # Cross-file validation
+        self._validate_step_def_method_references(project_dir, result)
         
         logger.info(result.summary())
         return result
@@ -335,22 +408,86 @@ class ArtifactValidator:
             return
         
         for loc_idx, locator in enumerate(locators):
+            element_name = locator.get('elementName', f'locator_{loc_idx}')
+            
             for key in self.LOCATOR_REQUIRED_KEYS:
                 if key not in locator:
                     result.add_warning("schema", 
-                        f"Locator {loc_idx} missing key '{key}'{location}", str(file_path))
+                        f"Locator '{element_name}' missing key '{key}'{location}", str(file_path))
             
             # Validate element type
             element_type = locator.get('elementType', '')
-            valid_types = ['TextBox', 'Link', 'Button', 'Image', 'CheckBox', 'RadioButton',
-                          'DropDown', 'ComboBox', 'TextArea', 'Iframe', 'Label', 'Div',
-                          'ListBox', 'Option', 'MenuItem', 'Menu', 'Tab', 'TabPanel',
-                          'Dialog', 'Grid', 'GridCell', 'Tree', 'TreeItem', 'Slider',
-                          'Spinner', 'Alert', 'Tooltip']
-            if element_type and element_type not in valid_types:
-                result.add_warning("schema", 
-                    f"Unknown element type '{element_type}' in locator {loc_idx}{location}", 
+            if element_type and element_type not in VALID_ELEMENT_TYPES:
+                result.add_error("method_ref", 
+                    f"Unknown element type '{element_type}' for '{element_name}'{location}", 
                     str(file_path))
+                continue  # Skip method validation if element type is invalid
+            
+            # Validate action methods
+            action_methods_str = locator.get('elementActionMethods', '')
+            if action_methods_str and element_type:
+                self._validate_action_methods(
+                    element_type, element_name, action_methods_str, 
+                    file_path, result, location
+                )
+            
+            # Validate verification methods
+            verification_methods_str = locator.get('elementVerificationMethods', '')
+            if verification_methods_str and element_type:
+                self._validate_verification_methods(
+                    element_type, element_name, verification_methods_str,
+                    file_path, result, location
+                )
+    
+    def _validate_action_methods(self, element_type: str, element_name: str, 
+                                  methods_str: str, file_path: Path, 
+                                  result: ValidationResult, location: str) -> None:
+        """Validate action methods against framework constants."""
+        valid_methods = VALID_ACTION_METHODS.get(element_type, set())
+        methods = [m.strip() for m in methods_str.split(',') if m.strip()]
+        
+        for method in methods:
+            if method not in valid_methods:
+                # Check if it's valid for ANY element type (might be intentional)
+                all_valid = set()
+                for v in VALID_ACTION_METHODS.values():
+                    all_valid.update(v)
+                
+                if method not in all_valid:
+                    result.add_error("method_ref", 
+                        f"Invalid action method '{method}' for '{element_name}' "
+                        f"(type: {element_type}). Method does not exist in framework.{location}",
+                        str(file_path))
+                else:
+                    result.add_warning("method_ref",
+                        f"Action method '{method}' for '{element_name}' is not typically "
+                        f"used with {element_type}. Valid methods: {', '.join(sorted(valid_methods))}{location}",
+                        str(file_path))
+    
+    def _validate_verification_methods(self, element_type: str, element_name: str,
+                                        methods_str: str, file_path: Path,
+                                        result: ValidationResult, location: str) -> None:
+        """Validate verification methods against framework constants."""
+        valid_methods = VALID_VERIFICATION_METHODS.get(element_type, set())
+        methods = [m.strip() for m in methods_str.split(',') if m.strip()]
+        
+        for method in methods:
+            if method not in valid_methods:
+                # Check if it's valid for ANY element type
+                all_valid = set()
+                for v in VALID_VERIFICATION_METHODS.values():
+                    all_valid.update(v)
+                
+                if method not in all_valid:
+                    result.add_error("method_ref",
+                        f"Invalid verification method '{method}' for '{element_name}' "
+                        f"(type: {element_type}). Method does not exist in framework.{location}",
+                        str(file_path))
+                else:
+                    result.add_warning("method_ref",
+                        f"Verification method '{method}' for '{element_name}' is not typically "
+                        f"used with {element_type}. Valid methods: {', '.join(sorted(valid_methods))}{location}",
+                        str(file_path))
     
     def _validate_feature_files(self, project_dir: Path, result: ValidationResult) -> None:
         """Validate feature files."""
@@ -424,6 +561,128 @@ class ArtifactValidator:
             pass
         except Exception as e:
             logger.debug(f"Could not check file {file_path}: {e}")
+    
+    def _validate_step_def_method_references(self, project_dir: Path, result: ValidationResult) -> None:
+        """
+        Validate that step definitions reference methods that exist in Page Objects.
+        """
+        # Get all Page Object methods
+        page_objects_dir = project_dir / 'pageobjects' / 'pw_pages'
+        if not page_objects_dir.exists():
+            return
+        
+        # Build a map of page object class -> available methods
+        page_object_methods: Dict[str, Set[str]] = {}
+        
+        for po_file in page_objects_dir.glob('*.py'):
+            if po_file.name.startswith('__'):
+                continue
+            
+            methods = self._extract_methods_from_python_file(po_file)
+            if methods:
+                class_name = po_file.stem  # e.g., LoginPage
+                page_object_methods[class_name] = methods
+        
+        if not page_object_methods:
+            return
+        
+        # Check step definitions for method calls
+        step_defs_dir = project_dir / 'tests' / 'step_defs'
+        if not step_defs_dir.exists():
+            return
+        
+        for step_file in step_defs_dir.glob('test_*_steps.py'):
+            self._validate_step_def_file(step_file, page_object_methods, result)
+    
+    def _extract_methods_from_python_file(self, file_path: Path) -> Set[str]:
+        """Extract all method names from a Python file."""
+        methods = set()
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+            
+            tree = ast.parse(content)
+            
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ClassDef):
+                    for item in node.body:
+                        if isinstance(item, ast.FunctionDef):
+                            if not item.name.startswith('_'):  # Skip private methods
+                                methods.add(item.name)
+        except Exception as e:
+            logger.debug(f"Could not extract methods from {file_path}: {e}")
+        
+        return methods
+    
+    def _validate_step_def_file(self, step_file: Path, 
+                                 page_object_methods: Dict[str, Set[str]],
+                                 result: ValidationResult) -> None:
+        """Validate method calls in a step definition file."""
+        try:
+            with open(step_file, 'r', encoding='utf-8') as f:
+                content = f.read()
+            
+            tree = ast.parse(content)
+            
+            # Find imports to map variable names to page objects
+            var_to_class: Dict[str, str] = {}
+            
+            for node in ast.walk(tree):
+                # Track imports like: from ...LoginPage import LoginPage
+                if isinstance(node, ast.ImportFrom):
+                    for alias in node.names:
+                        class_name = alias.asname if alias.asname else alias.name
+                        var_to_class[class_name.lower()] = alias.name
+            
+            # Find fixture parameter names that might be page objects
+            # e.g., def step(login_page): login_page.click_btn_...
+            for node in ast.walk(tree):
+                if isinstance(node, ast.FunctionDef):
+                    # Get parameter names
+                    param_names = [arg.arg for arg in node.args.args]
+                    
+                    # Check method calls in function body
+                    for body_node in ast.walk(node):
+                        if isinstance(body_node, ast.Call):
+                            if isinstance(body_node.func, ast.Attribute):
+                                # e.g., login_page.click_btn_login()
+                                if isinstance(body_node.func.value, ast.Name):
+                                    var_name = body_node.func.value.id
+                                    method_name = body_node.func.attr
+                                    
+                                    # Try to match variable to page object
+                                    # Common patterns: login_page -> LoginPage
+                                    possible_class = self._var_to_class_name(var_name)
+                                    
+                                    if possible_class in page_object_methods:
+                                        available_methods = page_object_methods[possible_class]
+                                        if method_name not in available_methods:
+                                            result.add_error("method_ref",
+                                                f"Method '{method_name}' called on '{var_name}' "
+                                                f"does not exist in {possible_class}",
+                                                str(step_file))
+                                    
+        except SyntaxError:
+            # Already reported by Python syntax validation
+            pass
+        except Exception as e:
+            logger.debug(f"Could not validate step def {step_file}: {e}")
+    
+    def _var_to_class_name(self, var_name: str) -> str:
+        """
+        Convert variable name to class name.
+        e.g., login_page -> LoginPage, accounts_list_page -> AccountsListPage
+        """
+        # Remove common suffixes
+        name = var_name
+        if name.endswith('_page'):
+            name = name[:-5]
+        
+        # Convert snake_case to PascalCase
+        parts = name.split('_')
+        class_name = ''.join(part.capitalize() for part in parts) + 'Page'
+        
+        return class_name
 
 
 def validate_project(project_path: str) -> ValidationResult:

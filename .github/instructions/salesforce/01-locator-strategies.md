@@ -362,3 +362,37 @@ Salesforce Lightning DOM is deeply nested with dynamic IDs. Sibling/child approa
   "locatorChain": "first"
 }
 ```
+
+## Dynamic Element Naming (CRITICAL)
+
+### ⚠️ Avoid Double `_dynamic` Suffix
+When `isDynamic: true`, POM generator adds `_dynamic` automatically.
+
+**DO NOT include `_dynamic` in elementName:**
+```json
+// ✅ CORRECT
+{
+  "elementName": "account_link",  // No _dynamic in name
+  "isDynamic": true,
+  "dynamicParameter": "account_name"
+}
+// Generated method: click_link_account_link_dynamic(account_name)
+
+// ⚠️ WRONG - causes double suffix
+{
+  "elementName": "account_link_dynamic",  // _dynamic in name
+  "isDynamic": true,
+  "dynamicParameter": "account_name"
+}
+// Generated method: click_link_account_link_dynamic_dynamic(account_name)
+```
+
+### Step Definition Usage
+Always verify method names in generated Page Object:
+```python
+# For elementName: "patient_record" with isDynamic: true
+patient_page.click_link_patient_record_dynamic("John Doe")
+
+# For elementName: "patient_record_dynamic" with isDynamic: true
+patient_page.click_link_patient_record_dynamic_dynamic("John Doe")
+```
