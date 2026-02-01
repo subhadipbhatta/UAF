@@ -112,11 +112,19 @@ User Steps → Verify MCP → Browse E2E → Scan DOM (snapshot) → Generate Pa
 
 **CRITICAL**: The workflow is NOT complete until tests are executed. Artifact generation alone is insufficient.
 
-## Required Tools
+## Required MCP Tools (@playwright/mcp)
 - `browser_navigate`: Navigate to URL
-- `browser_snapshot`: Capture page structure (REQUIRED before JSON)
-- `browser_click`: Click element
-- `browser_fill_form`: Fill form field
+- `browser_snapshot`: Capture page structure (REQUIRED before any interaction)
+- `browser_click`: Click element (ref required, element optional)
+- `browser_type`: Type text into element (ref, text required)
+- `browser_fill_form`: Fill multiple form fields
+- `browser_select_option`: Select dropdown option
+- `browser_hover`: Hover over element
+- `browser_press_key`: Press keyboard key
+- `browser_wait_for`: Wait for text/time (NOT `browser_wait`)
+- `browser_tabs`: List/create/close/select tabs
+- `browser_take_screenshot`: Capture screenshot
+- `browser_handle_dialog`: Handle alert/confirm/prompt
 
 ## Test Execution
 
