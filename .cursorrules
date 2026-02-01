@@ -52,6 +52,36 @@ if not result.is_valid:
     print(result.errors)
 ```
 
+## Validation Error Handling (MANDATORY)
+If validation returns errors, **fix them before running tests**:
+
+| Error Type | Fix Action |
+|------------|------------|
+| `page_json` | Fix invalid elementType or action method in Page JSON |
+| `page_json_schema` | Add missing keys (pageName, locators, elementType, etc.) |
+| `method_ref` | Fix element name in Page JSON OR fix method call in step def |
+| `python_syntax` | Fix Page JSON and regenerate POM |
+| `feature_syntax` | Fix Gherkin syntax (add Given/When/Then keywords) |
+| `directory` | Run scaffold to create missing folders |
+
+**Validation Fix Loop:**
+```
+validate_project() → Errors? → Fix Source → Regenerate POM (if JSON changed) → Re-validate → Repeat until PASSED → Run Tests
+```
+
+**Common Fix - method_ref Error:**
+```python
+# Error: Method 'click_btn_save' not found. Available: click_btn_save_button
+
+# Option 1: Fix Page JSON element name
+{"elementName": "save"}  # Change to match expected
+
+# Option 2: Fix step definition to match generated method
+page.click_btn_save_button()  # Use actual method name
+```
+
+**NEVER run tests until validation passes.**
+
 ## Large Scenario Support (30+ Steps)
 - Support scenarios with 30+ steps through phased execution
 - Phase 1: E2E browse steps 1-15, create page JSONs, validate each

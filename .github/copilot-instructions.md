@@ -185,6 +185,32 @@ $env:PYTHONPATH = "c:\Users\PawanKumarSingh\demo\hcsc_simplified\src"; pytest te
 | Step definitions | `validate_project(project_path)` | ✅ |
 | **All artifacts** | **Run pytest tests** | ✅ MANDATORY |
 
+### Validation Error Handling (CRITICAL)
+If `validate_project()` or `validate_file()` returns errors, **fix before running tests**:
+
+| Error Type | Fix Action |
+|------------|------------|
+| `page_json` | Fix invalid elementType/method in Page JSON |
+| `page_json_schema` | Add missing required keys (pageName, locators, etc.) |
+| `python_syntax` | Regenerate POM or fix generated code |
+| `method_ref` | Fix Page JSON element name OR fix step definition method call |
+| `directory` | Run scaffold to create missing folders |
+| `feature_syntax` | Fix Gherkin syntax (Given/When/Then keywords) |
+
+**Validation Fix Loop:**
+```
+Validate → Errors Found → Fix Source File → Regenerate POM (if JSON changed) → Re-validate → Repeat until PASSED
+```
+
+**Common method_ref Error Fix:**
+```python
+# Error: Method 'click_btn_save' not found, Available: click_btn_save_button
+# Fix: Update step definition to use the actual generated method name
+page.click_btn_save_button()  # ← Use actual method from Page Object
+```
+
+→ **See:** `06-test-debugging.md` for detailed validation error fixes
+
 ### Test Failure Handling
 If tests fail, the agent MUST:
 1. Analyze pytest output for specific failures

@@ -122,6 +122,33 @@ result = validate_project(project_path)
 print(result.summary())  # "Validation PASSED: 0 errors, 0 warnings"
 ```
 
+### Handle Validation Errors (If Any)
+If `validate_project()` returns errors, **fix them before running tests**:
+
+```python
+if not result.is_valid:
+    for error in result.errors:
+        print(f"ERROR: {error}")
+    # Follow error-specific fixes below
+```
+
+| Error Type | Example | Fix Action |
+|------------|---------|------------|
+| `page_json` | "Invalid elementType 'Buton'" | Fix typo in Page JSON, re-validate |
+| `page_json_schema` | "Missing required key: pageName" | Add missing keys to Page JSON |
+| `python_syntax` | "SyntaxError in LoginPage.py" | Regenerate POM or fix manually |
+| `method_ref` | "Method 'click_btn_save' not found" | Check Page JSON element name, regenerate POM |
+| `directory` | "Missing directory: pageobjects" | Run scaffold or create manually |
+| `file_not_found` | "Missing: conftest.py" | Run scaffold to create missing files |
+| `feature_syntax` | "Invalid Gherkin syntax" | Fix feature file format |
+
+**Fix Loop:**
+```
+Validation Error → Identify Error Type → Fix Source File → Re-validate → Repeat until PASSED
+```
+
+→ **See:** `06-test-debugging.md` for detailed error fixes
+
 ## Step 9: Run Tests (MANDATORY)
 **⚠️ NEVER skip this step - artifact generation is NOT complete until tests are executed.**
 
