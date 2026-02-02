@@ -42,6 +42,38 @@ else:
 | Project exists, valid | Use existing, continue with new artifacts |
 | Project exists, partial | Use existing, add missing artifacts |
 | Project exists, invalid | Validate and fix issues first |
+| Project exists, **different URL** | Add new URL to project (see below) |
+
+### Adding Different URL/App to Existing Project
+
+When user provides a **different URL** for an existing project:
+
+```python
+# 1. Check if project exists
+info = scaffold.get_project_info("my_project")
+
+if info.exists:
+    # 2. Add the new URL as environment config
+    scaffold.add_environment(
+        project_dir=info.path,
+        environment="new_app",  # descriptive name
+        base_url="https://different-url.example.com"
+    )
+    print(f"Added new URL to existing project")
+    
+    # 3. Create page JSONs with app prefix
+    # e.g., newapp_login_page.json, newapp_dashboard_page.json
+```
+
+**Or manually add URL to config:**
+```ini
+# Edit: configuration/environments/qa.ini
+[urls]
+test.baseURI1.homepage = https://original-app.com
+test.baseURI2.newapp = https://different-url.example.com
+```
+
+→ **See:** `03-project-setup.md` for full multi-URL/app guidance
 
 ### Check Project Status (Optional)
 ```python
@@ -72,10 +104,69 @@ python -m collab.ui.utils.project_scaffold.scaffold_manager create my_project ht
 → **See:** `03-project-setup.md` for full details
 
 ## Step 3: Browse E2E & Capture DOM
-1. Use `browser_navigate` to open URL
-2. Use `browser_snapshot` to capture page structure
-3. Interact with elements using `browser_click`, `browser_fill_form`
-4. Capture snapshot after each page transition
+
+### 3.1 Navigation
+| Tool | Usage | Example |
+|------|-------|---------|
+| `browser_navigate` | Open URL | `browser_navigate(url="https://example.com")` |
+| `browser_navigate_back` | Go back | `browser_navigate_back()` |
+| `browser_tabs` | Manage tabs | `browser_tabs(action="list")` |
+
+### 3.2 Page Capture (REQUIRED before interactions)
+| Tool | Usage | Example |
+|------|-------|---------|
+| `browser_snapshot` | Get page structure with element refs | `browser_snapshot()` |
+| `browser_take_screenshot` | Capture visual | `browser_take_screenshot(fullPage=true)` |
+
+### 3.3 Element Interactions
+| Tool | Usage | Parameters |
+|------|-------|------------|
+| `browser_click` | Click element | `element`, `ref`, `doubleClick?` |
+| `browser_type` | Type text (append) | `element`, `ref`, `text`, `submit?` |
+| `browser_fill_form` | Fill multiple fields | `fields[]` |
+| `browser_hover` | Hover over element | `element`, `ref` |
+| `browser_select_option` | Select dropdown | `element`, `ref`, `values[]` |
+| `browser_drag` | Drag and drop | `startRef`, `endRef` |
+| `browser_press_key` | Press key | `key` (e.g., "Enter", "Tab") |
+| `browser_file_upload` | Upload files | `paths[]` |
+
+### 3.4 Waiting & Dialogs
+| Tool | Usage | Parameters |
+|------|-------|------------|
+| `browser_wait_for` | Wait for condition | `time?`, `text?`, `textGone?` |
+| `browser_handle_dialog` | Handle alert/confirm | `accept`, `promptText?` |
+
+### 3.5 Advanced Tools
+| Tool | Usage | Parameters |
+|------|-------|------------|
+| `browser_evaluate` | Execute JavaScript | `function` |
+| `browser_run_code` | Run Playwright code | `code` |
+| `browser_console_messages` | Get console output | `level?` |
+| `browser_network_requests` | List network calls | `includeStatic?` |
+| `browser_resize` | Resize window | `width`, `height` |
+
+### 3.6 Typical E2E Browsing Flow
+```
+1. browser_navigate(url="https://app.example.com")
+2. browser_snapshot()                              # Get element refs (e.g., e15, e23)
+3. browser_click(element="Login button", ref="e15")
+4. browser_snapshot()                              # Re-capture after navigation
+5. browser_type(element="Username field", ref="e23", text="user@example.com")
+6. browser_type(element="Password field", ref="e24", text="password123")
+7. browser_click(element="Submit button", ref="e30")
+8. browser_wait_for(text="Dashboard")              # Wait for page load
+9. browser_snapshot()                              # Capture new page
+10. browser_take_screenshot(fullPage=true)         # Visual reference
+```
+
+### 3.7 Important Rules
+- **ALWAYS call `browser_snapshot`** before ANY interaction
+- Element refs (e.g., `e15`) **change after page updates** - re-snapshot after navigation
+- `ref` parameter is **REQUIRED** for element interactions
+- `element` parameter is optional (human-readable description)
+- Use `browser_wait_for(text="...")` instead of fixed delays when possible
+
+→ **See:** `01-mcp-setup.md` for complete tool reference
 
 ## Step 4: Generate Page JSON
 Create Page JSON for each captured page.

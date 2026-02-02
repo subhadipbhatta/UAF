@@ -35,6 +35,7 @@ if not result.is_valid:
 | `python_syntax` | Python file errors | Syntax errors in generated code |
 | `feature_syntax` | Feature file errors | Invalid Gherkin format |
 | `method_ref` | Method references | Step defs calling non-existent methods |
+| `hardcoded_locator` | Forbidden locators | **Locators in step definitions (NEVER ALLOWED)** |
 | `ini_syntax` | Config files | pytest.ini/setup.cfg errors |
 
 ### Fix: Directory Structure Errors
@@ -146,6 +147,55 @@ Regenerate POM → Method becomes: `click_link_account_link_dynamic(param)`
 ```python
 # Use the actual generated method name:
 page.click_link_account_link_dynamic_dynamic("John Doe")
+```
+
+### Fix: Hardcoded Locator Errors (CRITICAL)
+**Error:** `hardcoded_locator: Line 45: Hardcoded locator detected (page.locator() with CSS selector)`
+
+**This is a CRITICAL violation. Locators MUST NEVER be in step definitions.**
+
+**Forbidden patterns:**
+```python
+# ❌ NEVER DO THIS in step definitions
+page.locator("#login-btn").click()
+page.get_by_role("button", name="Submit").click()
+page.query_selector(".slds-button").click()
+element = page.locator("//button[@type='submit']")
+page.fill("#username", "user@example.com")
+```
+
+**Fix:** Move locator to Page JSON and use Page Object method:
+
+1. **Add element to Page JSON:**
+```json
+{
+  "elementName": "login_button",
+  "elementType": "Button",
+  "locatorIdentifierType": "css_selector",
+  "locatorIdentifierValue": "#login-btn",
+  "elementActionMethods": "click"
+}
+```
+
+2. **Regenerate POM:**
+```bash
+python ../../collab/ui/utils/pom_generator/auto_pom_generator_playwright.py write
+```
+
+3. **Use Page Object method in step definition:**
+```python
+# ✅ CORRECT - use Page Object method
+login_page.click_btn_login_button()
+```
+
+**Allowed in step definitions:**
+```python
+# ✅ These are OK
+page.keyboard.press("Enter")
+page.wait_for_timeout(5000)
+base_page.open_url(url)
+login_page.click_btn_submit()  # Page Object method
+assert login_page.is_present_lb_heading()
 ```
 
 ### Fix: Python Syntax Errors

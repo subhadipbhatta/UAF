@@ -57,6 +57,9 @@ python -m collab.ui.utils.project_scaffold.scaffold_manager create my_project ht
 
 # Force create (overwrites config files only)
 python -m collab.ui.utils.project_scaffold.scaffold_manager create my_project https://example.com --force
+
+# Add new URL/app to existing project
+python -m collab.ui.utils.project_scaffold.scaffold_manager add-environment src/projects/my_project app2 https://different-url.com
 ```
 
 ### Options
@@ -69,7 +72,38 @@ python -m collab.ui.utils.project_scaffold.scaffold_manager create my_project ht
 | headless | false | Headless mode |
 | slow_mo | 500 | Slow motion delay (ms) |
 | timeout | 30000 | Default timeout (ms) |
+| user_data_dir | (empty) | Persistent browser profile path (for Salesforce MFA) |
 | force | false | Overwrite existing config files |
+
+### Salesforce Projects: Persistent Browser Profile (MFA Bypass)
+
+For Salesforce projects requiring MFA, use `user_data_dir` to persist browser session:
+
+**Python API:**
+```python
+scaffold.create_project(
+    project_name="salesforce_health_crm",
+    base_url="https://login.salesforce.com",
+    user_data_dir="./browser_profile"  # Relative to project
+)
+```
+
+**CLI:**
+```bash
+python -m collab.ui.utils.project_scaffold.scaffold_manager create salesforce_crm https://login.salesforce.com --user-data-dir ./browser_profile
+```
+
+**How it works:**
+1. First test run: Login manually, complete MFA
+2. Browser session saved to `user_data_dir`
+3. Subsequent runs: Session reused, MFA skipped
+
+**Configuration (qa.ini):**
+```ini
+[browser]
+browser = chromium
+user_data_dir = ./browser_profile
+```
 
 ## Generated Directory Structure
 ```
@@ -97,16 +131,116 @@ src/projects/<project_name>/
         └── __init__.py
 ```
 
-## Adding Environments
+## Adding Different URLs/Apps to Existing Project
 
-Add additional environments to existing projects:
+### Scenario 1: Same App, Different Environment (staging, prod, etc.)
+Add environment-specific configuration with different URL:
 
+**Python API:**
 ```python
 scaffold.add_environment(
     project_dir="src/projects/my_project",
     environment="staging",
     base_url="https://staging.example.com"
 )
+```
+
+**CLI:**
+```bash
+python -m collab.ui.utils.project_scaffold.scaffold_manager add-environment src/projects/my_project staging https://staging.example.com
+```
+
+This creates: `configuration/environments/staging.ini`
+
+**Usage:** Run tests with different environment:
+```powershell
+$env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; pytest tests/ -v --env=staging
+```
+
+### Scenario 2: Different App/Module in Same Project
+When user provides a **different URL for a new app/module** within the same project:
+
+1. **Add new environment config** for the new app URL:
+
+**Python API:**
+```python
+scaffold.add_environment(
+    project_dir="src/projects/my_project",
+    environment="app2",  # or descriptive name like "admin_portal"
+    base_url="https://different-app.example.com"
+)
+```
+
+**CLI:**
+```bash
+python -m collab.ui.utils.project_scaffold.scaffold_manager add-environment src/projects/my_project app2 https://different-app.example.com
+```
+
+2. **Create page JSONs** with app-specific prefix:
+```
+pagejsons_playwright/
+├── app1_login_page.json      # Original app pages
+├── app1_dashboard_page.json
+├── app2_login_page.json      # New app pages (prefixed)
+├── app2_settings_page.json
+```
+
+3. **Create separate feature files** per app:
+```
+features/
+├── app1_user_login.feature
+├── app2_admin_settings.feature
+```
+
+4. **Update tests/conftest.py** to support multiple base URLs:
+```python
+@pytest.fixture
+def app2_base_url(prop):
+    """Base URL for app2 from app2.ini environment"""
+    return prop.environment.get("urls", "test.baseURI1.homepage")
+```
+
+### Scenario 3: Quick URL Addition (Manual Config Update)
+For simple cases, manually add URL to existing environment config:
+
+**Edit:** `configuration/environments/qa.ini`
+```ini
+[urls]
+test.baseURI1.homepage = https://original-app.example.com
+test.baseURI2.homepage = https://different-app.example.com
+test.baseURI3.admin = https://admin.example.com
+```
+
+**Access in tests:**
+```python
+@pytest.fixture
+def app2_url(prop):
+    return prop.environment.get("urls", "test.baseURI2.homepage")
+
+@pytest.fixture  
+def admin_url(prop):
+    return prop.environment.get("urls", "test.baseURI3.admin")
+```
+
+### Best Practices for Multi-App Projects
+
+| Approach | When to Use |
+|----------|-------------|
+| New Environment | Same app, different deployment (qa, staging, prod) |
+| URL in Config | Multiple apps sharing test infrastructure |
+| Prefixed Page JSONs | Clear separation of page objects per app |
+| Separate Features | Independent test scenarios per app |
+
+### Naming Convention for Multi-App
+```
+# Page JSONs
+<app_prefix>_<page_name>_page.json
+
+# Features  
+<app_prefix>_<feature_name>.feature
+
+# Step Definitions
+test_<app_prefix>_<feature>_steps.py
 ```
 
 ## Key Fixtures (auto-generated in tests/conftest.py)

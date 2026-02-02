@@ -5,8 +5,38 @@
 2. ALWAYS use page object methods
 3. Wait actions handled by JSON
 4. Use dynamic parameters for variable data
+5. Use `user_data_dir` for MFA bypass (recommended)
 
-## Login with OTP Wait
+## MFA/OTP Handling
+
+### Option 1: Persistent Browser Profile (RECOMMENDED)
+Use `user_data_dir` to persist session and bypass MFA after first login:
+
+**Setup in qa.ini:**
+```ini
+[browser]
+user_data_dir = ./browser_profile
+```
+
+**Step definition (no OTP wait needed):**
+```python
+@when('the user logs into Salesforce')
+def login_salesforce(page, login_page, home_page, prop, logger):
+    # Session persisted - MFA bypassed after first run
+    login_page.input_text_tb_username(prop.environment.get("credentials", "test.username"))
+    login_page.input_text_tb_password(prop.environment.get("credentials", "test.password"))
+    login_page.click_btn_login()
+    
+    # No long wait needed - session is persistent
+    home_page.is_present_btn_app_launcher()
+    logger.info("Login successful")
+```
+
+**First run:** Complete MFA manually, session saved to `browser_profile/`
+**Subsequent runs:** Session reused, MFA skipped automatically
+
+### Option 2: OTP Wait (Fallback)
+If persistent profile not configured, wait for manual OTP entry:
 ```python
 @when('the user logs into Salesforce')
 def login_salesforce(page, login_page, home_page, prop, logger):

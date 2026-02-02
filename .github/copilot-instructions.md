@@ -34,6 +34,36 @@ if info.exists:
     print(f"Artifacts: {info.page_json_count} page JSONs, {info.feature_count} features")
 ```
 
+### Adding Different URL/App to Existing Project
+When user provides a **different URL** for an existing project:
+
+```python
+# Check if project exists
+info = scaffold.get_project_info("my_project")
+
+if info.exists:
+    # Add new URL as environment
+    scaffold.add_environment(
+        project_dir=info.path,
+        environment="new_app",
+        base_url="https://different-url.com"
+    )
+    # Create page JSONs with prefix: newapp_login_page.json
+```
+
+**Or add URL to existing config manually:**
+```ini
+# configuration/environments/qa.ini
+[urls]
+test.baseURI1.homepage = https://original.com
+test.baseURI2.newapp = https://different-url.com
+```
+
+**Naming for multi-app projects:**
+- Page JSONs: `<app>_<page>_page.json`
+- Features: `<app>_<feature>.feature`
+- Steps: `test_<app>_<feature>_steps.py`
+
 ### Artifact Validation (ALWAYS validate after generation)
 Validate all generated artifacts using the validation tools:
 
@@ -194,8 +224,20 @@ If `validate_project()` or `validate_file()` returns errors, **fix before runnin
 | `page_json_schema` | Add missing required keys (pageName, locators, etc.) |
 | `python_syntax` | Regenerate POM or fix generated code |
 | `method_ref` | Fix Page JSON element name OR fix step definition method call |
+| `hardcoded_locator` | **REMOVE locator from step def, add to Page JSON, use PO method** |
 | `directory` | Run scaffold to create missing folders |
 | `feature_syntax` | Fix Gherkin syntax (Given/When/Then keywords) |
+
+### No Hardcoded Locators (ENFORCED)
+The validator will **REJECT** step definitions containing ANY locators:
+```python
+# ❌ FORBIDDEN - causes hardcoded_locator error
+page.locator("#btn").click()
+page.get_by_role("button").click()
+
+# ✅ CORRECT - use Page Object methods
+login_page.click_btn_submit()
+```
 
 **Validation Fix Loop:**
 ```

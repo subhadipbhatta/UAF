@@ -1,5 +1,21 @@
 # BDD Generation
 
+## ⚠️ NO HARDCODED LOCATORS (ENFORCED)
+Step definitions **MUST NOT** contain any locators. Validation will **FAIL** if detected.
+
+```python
+# ❌ FORBIDDEN - validator will reject
+page.locator("#btn").click()
+page.get_by_role("button").click()
+page.fill("#username", "value")
+
+# ✅ REQUIRED - use Page Object methods only
+login_page.click_btn_submit()
+login_page.input_text_tb_username("value")
+```
+
+All locators must be in **Page JSON** files, accessed via **Page Object** methods.
+
 ## Feature File Location
 `<PROJECT_PATH>/features/<feature_name>.feature`
 

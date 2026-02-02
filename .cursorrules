@@ -36,6 +36,31 @@ else:
 | `EXISTS_VALID` | Use existing, add new artifacts |
 | `EXISTS_PARTIAL` | Use existing, complete missing parts |
 | `EXISTS_INVALID` | Fix validation errors first |
+| `EXISTS + Different URL` | Add new URL to project config |
+
+### Adding Different URL/App to Existing Project
+When user provides a **different URL** for an existing project:
+```python
+# Add new URL as environment config
+scaffold.add_environment(
+    project_dir="src/projects/my_project",
+    environment="new_app",
+    base_url="https://different-url.com"
+)
+# Then create page JSONs with prefix: newapp_login_page.json
+```
+
+**Or manually add to qa.ini:**
+```ini
+[urls]
+test.baseURI1.homepage = https://original.com
+test.baseURI2.newapp = https://different-url.com
+```
+
+**Multi-app naming convention:**
+- Page JSON: `<app>_<page>_page.json`
+- Feature: `<app>_<feature>.feature`
+- Step def: `test_<app>_<feature>_steps.py`
 
 ## Artifact Validation (MANDATORY)
 ALWAYS validate artifacts after generation:
@@ -131,9 +156,26 @@ When working with generic web apps:
 
 ## JSON-Driven Approach (MANDATORY)
 - ALL locators defined in page JSON
-- NEVER hardcode locators in step definitions
+- **NEVER hardcode locators in step definitions** (validator will REJECT)
 - Use page object methods only
 - Wait actions configured in JSON, not code
+
+## No Hardcoded Locators (ENFORCED BY VALIDATOR)
+Step definitions MUST NOT contain ANY locators. The validator will FAIL if it detects:
+```python
+# ❌ FORBIDDEN - will cause validation error
+page.locator("#btn").click()
+page.get_by_role("button").click()
+page.fill("#username", "value")
+element = page.locator("//xpath")
+```
+
+**ALWAYS use Page Object methods:**
+```python
+# ✅ CORRECT
+login_page.click_btn_submit()
+login_page.input_text_tb_username("value")
+```
 
 ## Dynamic Element Naming (CRITICAL)
 When using `isDynamic: true`:

@@ -11,6 +11,7 @@ Validates generated project artifacts including:
 - Page JSON schema
 - Method references (action/verification methods against framework)
 - Step definition method calls against Page Objects
+- NO hardcoded locators in step definitions (ENFORCED)
 """
 import os
 import re
@@ -92,6 +93,63 @@ VALID_VERIFICATION_METHODS = {
 
 # All valid element types
 VALID_ELEMENT_TYPES = set(VALID_ACTION_METHODS.keys())
+
+# Patterns that indicate hardcoded locators in step definitions (FORBIDDEN)
+HARDCODED_LOCATOR_PATTERNS = [
+    # CSS selectors
+    (r'\.locator\s*\(\s*["\']', 'page.locator() with CSS selector'),
+    (r'\.query_selector\s*\(\s*["\']', 'query_selector() with CSS selector'),
+    (r'\.get_by_role\s*\(\s*["\']', 'get_by_role() direct call'),
+    (r'\.get_by_text\s*\(\s*["\']', 'get_by_text() direct call'),
+    (r'\.get_by_label\s*\(\s*["\']', 'get_by_label() direct call'),
+    (r'\.get_by_placeholder\s*\(\s*["\']', 'get_by_placeholder() direct call'),
+    (r'\.get_by_test_id\s*\(\s*["\']', 'get_by_test_id() direct call'),
+    (r'\.get_by_alt_text\s*\(\s*["\']', 'get_by_alt_text() direct call'),
+    (r'\.get_by_title\s*\(\s*["\']', 'get_by_title() direct call'),
+    
+    # XPath patterns
+    (r'xpath\s*=\s*["\']', 'xpath= selector'),
+    (r'["\']//[a-zA-Z]', 'XPath expression (//...)'),
+    
+    # CSS selector patterns in strings
+    (r'["\']#[a-zA-Z][a-zA-Z0-9_-]*["\']', 'CSS ID selector (#id)'),
+    (r'["\']\\.[a-zA-Z][a-zA-Z0-9_-]*["\']', 'CSS class selector (.class)'),
+    (r'["\']\[data-', 'CSS attribute selector ([data-...])'),
+    (r'["\']\[role=', 'CSS role attribute selector'),
+    (r'["\']\[name=', 'CSS name attribute selector'),
+    (r'["\']\[aria-', 'CSS aria attribute selector'),
+    
+    # Role-based locator patterns
+    (r'role\s*=\s*["\']button', 'role=button locator'),
+    (r'role\s*=\s*["\']textbox', 'role=textbox locator'),
+    (r'role\s*=\s*["\']link', 'role=link locator'),
+    (r'role\s*=\s*["\']combobox', 'role=combobox locator'),
+    
+    # Playwright selector engines in strings
+    (r'["\']css=', 'css= selector engine'),
+    (r'["\']text=', 'text= selector engine'),
+    (r'["\']id=', 'id= selector engine'),
+    
+    # Direct element manipulation
+    (r'\.click\s*\(\s*\)\s*$', 'Direct .click() without page object - potential locator issue'),
+    (r'\.fill\s*\(\s*["\']', '.fill() direct call - use page object methods'),
+    (r'\.type\s*\(\s*["\']', '.type() direct call - use page object methods'),
+]
+
+# Allowed patterns (not considered hardcoded locators)
+ALLOWED_LOCATOR_PATTERNS = [
+    r'page\.keyboard\.',          # Keyboard actions are OK
+    r'page\.wait_for_timeout',    # Timeout waits are OK
+    r'page\.wait_for_url',        # URL waits are OK  
+    r'page\.goto\(',              # Navigation is OK
+    r'page\.reload\(',            # Reload is OK
+    r'base_page\.open_url',       # Base page open_url is OK
+    r'prop\.environment\.get',    # Config access is OK
+    r'prop\.get\(',               # Config access is OK
+    r'logger\.',                  # Logging is OK
+    r'assert\s+',                 # Assertions are OK
+    r'#\s*',                      # Comments are OK
+]
 
 
 class ValidationSeverity(Enum):
@@ -614,6 +672,64 @@ class ArtifactValidator:
         
         return methods
     
+    def _validate_no_hardcoded_locators(self, step_file: Path, content: str, 
+                                        result: ValidationResult) -> None:
+        """
+        Validate that step definitions do NOT contain hardcoded locators.
+        
+        All locators MUST be defined in Page JSON files and accessed through
+        Page Object methods. This ensures:
+        - Maintainability (locators in one place)
+        - Consistency (all locators follow same format)
+        - Testability (locators can be validated)
+        
+        FORBIDDEN patterns:
+        - page.locator("...") 
+        - page.get_by_role("...")
+        - CSS selectors in strings ("#id", ".class", "[data-...]")
+        - XPath expressions ("//...")
+        - Direct fill/type/click calls with selectors
+        
+        ALLOWED patterns:
+        - page_object.click_btn_element()
+        - page_object.input_text_tb_field("value")
+        - page.keyboard.press("Enter")
+        - page.wait_for_timeout(1000)
+        """
+        lines = content.split('\n')
+        
+        for line_num, line in enumerate(lines, start=1):
+            # Skip empty lines and pure comments
+            stripped = line.strip()
+            if not stripped or stripped.startswith('#'):
+                continue
+            
+            # Skip import statements
+            if stripped.startswith('import ') or stripped.startswith('from '):
+                continue
+            
+            # Check if line matches any allowed pattern
+            is_allowed = False
+            for allowed_pattern in ALLOWED_LOCATOR_PATTERNS:
+                if re.search(allowed_pattern, line):
+                    is_allowed = True
+                    break
+            
+            if is_allowed:
+                continue
+            
+            # Check for forbidden hardcoded locator patterns
+            for pattern, description in HARDCODED_LOCATOR_PATTERNS:
+                if re.search(pattern, line, re.IGNORECASE):
+                    result.add_error(
+                        "hardcoded_locator",
+                        f"Line {line_num}: Hardcoded locator detected ({description}). "
+                        f"All locators MUST be in Page JSON, accessed via Page Object methods. "
+                        f"Line: {stripped[:80]}{'...' if len(stripped) > 80 else ''}",
+                        str(step_file)
+                    )
+                    break  # One error per line is enough
+    
     def _validate_step_def_file(self, step_file: Path, 
                                  page_object_methods: Dict[str, Set[str]],
                                  result: ValidationResult) -> None:
@@ -621,6 +737,9 @@ class ArtifactValidator:
         try:
             with open(step_file, 'r', encoding='utf-8') as f:
                 content = f.read()
+            
+            # Check for hardcoded locators FIRST
+            self._validate_no_hardcoded_locators(step_file, content, result)
             
             tree = ast.parse(content)
             

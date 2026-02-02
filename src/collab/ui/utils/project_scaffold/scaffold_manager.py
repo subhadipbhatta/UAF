@@ -78,7 +78,8 @@ class ProjectScaffold:
         'HEADLESS': 'false',
         'SLOW_MO': '500',
         'TIMEOUT': '30000',
-        'ENVIRONMENT': 'qa'
+        'ENVIRONMENT': 'qa',
+        'USER_DATA_DIR': ''  # Empty = regular context, path = persistent context
     }
     
     def __init__(self, templates_dir: Optional[str] = None):
@@ -341,7 +342,8 @@ class ProjectScaffold:
             'browser_type': 'BROWSER_TYPE',
             'headless': 'HEADLESS',
             'slow_mo': 'SLOW_MO',
-            'timeout': 'TIMEOUT'
+            'timeout': 'TIMEOUT',
+            'user_data_dir': 'USER_DATA_DIR'
         }
         
         for opt_key, config_key in option_mapping.items():
@@ -500,6 +502,7 @@ if __name__ == '__main__':
     create_parser.add_argument('--headless', action='store_true', help='Run in headless mode')
     create_parser.add_argument('--slow-mo', type=int, default=500, help='Slow motion delay in ms')
     create_parser.add_argument('--timeout', type=int, default=30000, help='Default timeout in ms')
+    create_parser.add_argument('--user-data-dir', default='', help='Persistent browser profile path (for Salesforce MFA bypass)')
     create_parser.add_argument('--no-validate', action='store_true', help='Skip validation after creation')
     create_parser.add_argument('--force', '-f', action='store_true', help='Overwrite existing project files')
     
@@ -520,6 +523,17 @@ if __name__ == '__main__':
     get_or_create_parser.add_argument('--output-dir', '-o', help='Output directory (default: src/projects/)')
     get_or_create_parser.add_argument('--environment', '-e', default='qa', help='Environment name (default: qa)')
     
+    # Add-environment command (add new URL/app to existing project)
+    add_env_parser = subparsers.add_parser('add-environment', help='Add new URL/environment to existing project')
+    add_env_parser.add_argument('project_path', help='Path to the existing project')
+    add_env_parser.add_argument('environment', help='Environment name (e.g., staging, app2, admin)')
+    add_env_parser.add_argument('base_url', help='Base URL for this environment/app')
+    add_env_parser.add_argument('--browser', '-b', default='chromium', help='Browser type (default: chromium)')
+    add_env_parser.add_argument('--headless', action='store_true', help='Run in headless mode')
+    add_env_parser.add_argument('--slow-mo', type=int, default=500, help='Slow motion delay in ms')
+    add_env_parser.add_argument('--timeout', type=int, default=30000, help='Default timeout in ms')
+    add_env_parser.add_argument('--user-data-dir', default='', help='Persistent browser profile path (for Salesforce MFA bypass)')
+    
     args = parser.parse_args()
     
     scaffold = ProjectScaffold()
@@ -536,7 +550,8 @@ if __name__ == '__main__':
                 browser_type=args.browser,
                 headless=str(args.headless).lower(),
                 slow_mo=args.slow_mo,
-                timeout=args.timeout
+                timeout=args.timeout,
+                user_data_dir=args.user_data_dir
             )
             
             print(f"Project created: {project_path}")
@@ -600,6 +615,28 @@ if __name__ == '__main__':
         
         if info.validation_result:
             print(f"\nValidation: {info.validation_result.summary()}")
+    
+    elif args.command == 'add-environment':
+        try:
+            env_file = scaffold.add_environment(
+                project_dir=args.project_path,
+                environment=args.environment,
+                base_url=args.base_url,
+                browser_type=args.browser,
+                headless=str(args.headless).lower(),
+                slow_mo=args.slow_mo,
+                timeout=args.timeout,
+                user_data_dir=args.user_data_dir
+            )
+            print(f"Environment added successfully: {env_file}")
+            print(f"\nTo use this environment in tests:")
+            print(f"  - Set environment in pytest: pytest --env={args.environment}")
+            print(f"  - Or access URL: prop.environment.get('urls', 'test.baseURI1.homepage')")
+            if args.user_data_dir:
+                print(f"  - Using persistent browser profile: {args.user_data_dir}")
+        except FileNotFoundError as e:
+            print(f"ERROR: {e}")
+            exit(1)
     
     else:
         parser.print_help()
