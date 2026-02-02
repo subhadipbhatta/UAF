@@ -1,9 +1,0 @@
-2026/02/02-13:21:55.259 86a0 Reusing MANIFEST C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\projects\salesforce_health_crm01\browser_data\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb/MANIFEST-000001
-2026/02/02-13:21:55.259 86a0 Recovering log #11
-2026/02/02-13:21:55.261 86a0 Reusing old log C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\projects\salesforce_health_crm01\browser_data\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb/000011.log 
-2026/02/02-13:21:55.877 81fc Compacting 1@1 + 1@2 files
-2026/02/02-13:21:55.932 81fc Generated table #14@1: 789 keys, 1370544 bytes
-2026/02/02-13:21:55.933 81fc Compacted 1@1 + 1@2 files => 1370544 bytes
-2026/02/02-13:21:55.942 81fc compacted to: files[ 0 0 1 0 0 0 0 ]
-2026/02/02-13:21:55.945 81fc Delete type=2 #9
-2026/02/02-13:21:55.945 81fc Delete type=2 #12

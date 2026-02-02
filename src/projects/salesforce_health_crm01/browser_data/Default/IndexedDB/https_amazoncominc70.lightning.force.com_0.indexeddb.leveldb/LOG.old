@@ -1,6 +1,0 @@
-2026/02/02-13:19:06.014 9dac Reusing MANIFEST C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\projects\salesforce_health_crm01\browser_data\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb/MANIFEST-000001
-2026/02/02-13:19:06.015 9dac Recovering log #7
-2026/02/02-13:19:06.021 9dac Reusing old log C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\projects\salesforce_health_crm01\browser_data\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb/000007.log 
-2026/02/02-13:19:08.087 6fdc Level-0 table #12: started
-2026/02/02-13:19:08.107 6fdc Level-0 table #12: 2160300 bytes OK
-2026/02/02-13:19:08.113 6fdc Delete type=0 #7

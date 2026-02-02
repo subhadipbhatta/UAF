@@ -1,5 +1,28 @@
 # Playwright BDD Test Automation Instructions
 
+## 🚨 MANDATORY: MCP BROWSING REQUIRED (CRITICAL RULE)
+
+**YOU MUST BROWSE THE LIVE APPLICATION USING MCP-SERVER BEFORE CREATING ANY PAGE JSON FILES.**
+
+### ❌ ABSOLUTELY FORBIDDEN:
+- Creating Page JSONs manually or from assumptions
+- Copying Page JSONs from other projects
+- Reusing locators from existing projects
+- Guessing element types or locator values
+- Using generic/template Page JSONs
+
+### ✅ MANDATORY WORKFLOW:
+1. **FIRST:** Use MCP-server to browse the live application
+2. **CAPTURE:** Get actual DOM snapshots of each page
+3. **INSPECT:** Identify real element locators from the browser
+4. **GENERATE:** Create Page JSONs from captured DOM data only
+
+### Why MCP Browsing is Mandatory:
+- **Locators vary** between applications (even similar apps have different IDs/classes)
+- **Element types must be accurate** (validator will reject wrong types)
+- **Required fields** (like `operation`) come from browsing framework
+- **Manual creation WILL FAIL validation** and cause test failures
+
 ## ⚠️ NO ARTIFACT COPYING (CRITICAL RULE)
 
 **NEVER copy artifacts from other projects.** Each project MUST generate its own artifacts fresh:
@@ -12,7 +35,7 @@
 | Use other POMs as templates | Run POM generator after Page JSON |
 
 **Every artifact MUST come from:**
-1. Live E2E browsing of the target application
+1. **Live E2E browsing of the target application using MCP-server (MANDATORY)**
 2. DOM snapshot inspection of actual pages
 3. User-provided scenario steps
 
@@ -174,13 +197,16 @@ Load modules based on URL/task context:
 - Resume capability
 
 ### Artifact Generation Order
-1. **Create Project**: Use `ProjectScaffold.create_project()` - validates automatically
-2. **Page JSONs**: Generate from E2E browsing, then `validate_file()` each
-3. **Feature file**: Complete BDD scenarios
-4. **POM generation**: Run `auto_pom_generator_playwright.py write`
-5. **Step definitions**: Import page objects, **verify method names from generated POM**
-6. **Final Validation**: Run `validate_project()` before test execution
-7. **Run Tests (MANDATORY)**: Execute pytest and verify results
+1. **MANDATORY FIRST STEP: Browse Live App with MCP-server** - Capture DOM, identify locators
+2. **Create Project**: Use `ProjectScaffold.create_project()` - validates automatically
+3. **Page JSONs**: Generate ONLY from MCP browsing data, then `validate_file()` each
+4. **Feature file**: Complete BDD scenarios
+5. **POM generation**: Run `auto_pom_generator_playwright.py write`
+6. **Step definitions**: Import page objects, **verify method names from generated POM**
+7. **Final Validation**: Run `validate_project()` before test execution
+8. **Run Tests (MANDATORY)**: Execute pytest and verify results
+
+**⚠️ CRITICAL: Steps 1-3 are interdependent. You CANNOT create valid Page JSONs without MCP browsing first!**
 
 ### Dynamic Element Naming (CRITICAL)
 When creating Page JSON with dynamic elements:
