@@ -1,0 +1,192 @@
+[INFO] Got the .env file
+[Info] Setting all environment variables
+[Info] Setting environment variable - ALLUSERSPROFILE: C:\ProgramData
+[Info] Setting environment variable - ALL_PROXY: http://127.0.0.1:9
+[Info] Setting environment variable - APPDATA: C:\Users\PawanKumarSingh\AppData\Roaming
+[Info] Setting environment variable - BUNDLE_PATH: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\bundle
+[Info] Setting environment variable - BUN_INSTALL_CACHE_DIR: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\bun
+[Info] Setting environment variable - CARGO_HOME: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\cargo
+[Info] Setting environment variable - CARGO_NET_OFFLINE: true
+[Info] Setting environment variable - CCACHE_DIR: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\ccache
+[Info] Setting environment variable - CHROME_CRASHPAD_PIPE_NAME: \\.\pipe\crashpad_40172_LPKIZTODDDMCBWLJ
+[Info] Setting environment variable - COMMONPROGRAMFILES: C:\Program Files\Common Files
+[Info] Setting environment variable - COMMONPROGRAMFILES(X86): C:\Program Files (x86)\Common Files
+[Info] Setting environment variable - COMMONPROGRAMW6432: C:\Program Files\Common Files
+[Info] Setting environment variable - COMPOSER_HOME: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\composer
+[Info] Setting environment variable - COMPUTERNAME: EPINGUGW0796
+[Info] Setting environment variable - COMSPEC: C:\WINDOWS\system32\cmd.exe
+[Info] Setting environment variable - CONDA_PKGS_DIRS: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\conda
+[Info] Setting environment variable - CP_HOME_DIR: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\cocoapods
+[Info] Setting environment variable - CURSOR_AGENT: 1
+[Info] Setting environment variable - CURSOR_SANDBOX: native
+[Info] Setting environment variable - CURSOR_TRACE_ID: 052c63d4df6d447d93daf08a3734a15d
+[Info] Setting environment variable - CYPRESS_CACHE_FOLDER: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\cypress
+[Info] Setting environment variable - DENO_DIR: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\deno
+[Info] Setting environment variable - DRIVERDATA: C:\Windows\System32\Drivers\DriverData
+[Info] Setting environment variable - EFC_10048_1592913036: 1
+[Info] Setting environment variable - ELECTRON_RUN_AS_NODE: 1
+[Info] Setting environment variable - FORCE_COLOR: 0
+[Info] Setting environment variable - GEM_HOME: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\gem
+[Info] Setting environment variable - GIT_ALLOW_PROTOCOLS: 
+[Info] Setting environment variable - GIT_HTTPS_PROXY: http://127.0.0.1:9
+[Info] Setting environment variable - GIT_HTTP_PROXY: http://127.0.0.1:9
+[Info] Setting environment variable - GIT_PAGER: more.com
+[Info] Setting environment variable - GIT_SSH_COMMAND: cmd /c exit 1
+[Info] Setting environment variable - GOCACHE: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\go-build
+[Info] Setting environment variable - GOMODCACHE: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\go-mod
+[Info] Setting environment variable - GRADLE_USER_HOME: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\gradle
+[Info] Setting environment variable - HOMEBREW_CACHE: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\homebrew
+[Info] Setting environment variable - HOMEDRIVE: C:
+[Info] Setting environment variable - HOMEPATH: \Users\PawanKumarSingh
+[Info] Setting environment variable - HTTPS_PROXY: http://127.0.0.1:9
+[Info] Setting environment variable - HTTP_PROXY: http://127.0.0.1:9
+[Info] Setting environment variable - LESS: 
+[Info] Setting environment variable - LOCALAPPDATA: C:\Users\PawanKumarSingh\AppData\Local
+[Info] Setting environment variable - LOGONSERVER: \\EPINGUGW0796
+[Info] Setting environment variable - NO_COLOR: 1
+[Info] Setting environment variable - NO_PROXY: localhost,127.0.0.1,::1
+[Info] Setting environment variable - NPM_CONFIG_CACHE: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\npm
+[Info] Setting environment variable - NPM_CONFIG_DEVDIR: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\node-gyp
+[Info] Setting environment variable - NPM_CONFIG_OFFLINE: true
+[Info] Setting environment variable - NUGET_PACKAGES: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\nuget
+[Info] Setting environment variable - NUMBER_OF_PROCESSORS: 16
+[Info] Setting environment variable - NX_CACHE_DIRECTORY: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\nx
+[Info] Setting environment variable - ONEDRIVE: C:\Users\PawanKumarSingh\OneDrive - EPAM
+[Info] Setting environment variable - ONEDRIVECOMMERCIAL: C:\Users\PawanKumarSingh\OneDrive - EPAM
+[Info] Setting environment variable - OS: Windows_NT
+[Info] Setting environment variable - PAGER: more.com
+[Info] Setting environment variable - PATH: C:\Program Files\PowerShell\7;C:\Users\PawanKumarSingh\.sbx-denybin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Microsoft VS Code\bin;C:\Program Files\Git\cmd;C:\Program Files\RedHat\Podman\;C:\Program Files\nodejs\;C:\Program Files\PowerShell\7\;C:\Program Files\dotnet\;C:\Program Files\cursor\resources\app\bin;C:\Users\PawanKumarSingh\AppData\Local\Programs\Python\Python311\Scripts\;C:\Users\PawanKumarSingh\AppData\Local\Programs\Python\Python311\;C:\Users\PawanKumarSingh\AppData\Local\Microsoft\WindowsApps;;C:\Users\PawanKumarSingh\AppData\Local\Programs\Ollama;C:\Users\PawanKumarSingh\AppData\Roaming\npm;C:\Users\PawanKumarSingh\.dotnet\tools;C:\Users\PawanKumarSingh\AppData\Local\Programs\cursor\resources\app\bin
+[Info] Setting environment variable - PATHEXT: .BAT;.CMD;.COM;.EXE;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL
+[Info] Setting environment variable - PIPX_HOME: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\pipx
+[Info] Setting environment variable - PIP_CACHE_DIR: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\pip
+[Info] Setting environment variable - PIP_DISABLE_PIP_VERSION_CHECK: 1
+[Info] Setting environment variable - PIP_NO_INDEX: 1
+[Info] Setting environment variable - PLAYWRIGHT_BROWSERS_PATH: C:\Users\PawanKumarSingh\AppData\Local\ms-playwright
+[Info] Setting environment variable - PNPM_STORE_PATH: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\pnpm-store
+[Info] Setting environment variable - POETRY_CACHE_DIR: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\poetry
+[Info] Setting environment variable - POWERSHELL_DISTRIBUTION_CHANNEL: MSI:Windows 10 Enterprise
+[Info] Setting environment variable - PROCESSOR_ARCHITECTURE: AMD64
+[Info] Setting environment variable - PROCESSOR_IDENTIFIER: Intel64 Family 6 Model 197 Stepping 2, GenuineIntel
+[Info] Setting environment variable - PROCESSOR_LEVEL: 6
+[Info] Setting environment variable - PROCESSOR_REVISION: c502
+[Info] Setting environment variable - PROGRAMDATA: C:\ProgramData
+[Info] Setting environment variable - PROGRAMFILES: C:\Program Files
+[Info] Setting environment variable - PROGRAMFILES(X86): C:\Program Files (x86)
+[Info] Setting environment variable - PROGRAMW6432: C:\Program Files
+[Info] Setting environment variable - PSEXECUTIONPOLICYPREFERENCE: Bypass
+[Info] Setting environment variable - PSMODULEPATH: C:\Users\PawanKumarSingh\Documents\PowerShell\Modules;C:\Program Files\PowerShell\Modules;c:\program files\powershell\7\Modules;C:\Program Files\WindowsPowerShell\Modules;C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules
+[Info] Setting environment variable - PUBLIC: C:\Users\Public
+[Info] Setting environment variable - PUPPETEER_CACHE_DIR: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\puppeteer
+[Info] Setting environment variable - PYTHONPATH: c:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src
+[Info] Setting environment variable - RUSTUP_HOME: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\rustup
+[Info] Setting environment variable - SBX_NONET_ACTIVE: 1
+[Info] Setting environment variable - SESSIONNAME: Console
+[Info] Setting environment variable - SNOW_AGENT: C:\Program Files\Snow Software\Inventory\Agent\
+[Info] Setting environment variable - SYSTEMDRIVE: C:
+[Info] Setting environment variable - SYSTEMROOT: C:\WINDOWS
+[Info] Setting environment variable - TEMP: C:\Users\PAWANK~1\AppData\Local\Temp
+[Info] Setting environment variable - TERM: dumb
+[Info] Setting environment variable - TMP: C:\Users\PAWANK~1\AppData\Local\Temp
+[Info] Setting environment variable - TURBO_CACHE_DIR: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\turbo
+[Info] Setting environment variable - USERDOMAIN: AzureAD
+[Info] Setting environment variable - USERDOMAIN_ROAMINGPROFILE: AzureAD
+[Info] Setting environment variable - USERNAME: PawanKumarSingh
+[Info] Setting environment variable - USERPROFILE: C:\Users\PawanKumarSingh
+[Info] Setting environment variable - UV_CACHE_DIR: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\uv
+[Info] Setting environment variable - VBOX_MSI_INSTALL_PATH: C:\Program Files\Oracle\VirtualBox\
+[Info] Setting environment variable - VOLTA_HOME: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\volta
+[Info] Setting environment variable - VSCODE_CODE_CACHE_PATH: C:\Users\PawanKumarSingh\AppData\Roaming\Cursor\CachedData\618c607a249dd7fd2ffc662c6531143833bebd40
+[Info] Setting environment variable - VSCODE_CRASH_REPORTER_PROCESS_TYPE: extensionHost
+[Info] Setting environment variable - VSCODE_CWD: C:\Users\PawanKumarSingh\AppData\Local\Programs\cursor
+[Info] Setting environment variable - VSCODE_ESM_ENTRYPOINT: vs/workbench/api/node/extensionHostProcess
+[Info] Setting environment variable - VSCODE_HANDLES_UNCAUGHT_ERRORS: true
+[Info] Setting environment variable - VSCODE_IPC_HOOK: \\.\pipe\17588095-2.4.22-main-sock
+[Info] Setting environment variable - VSCODE_L10N_BUNDLE_LOCATION: 
+[Info] Setting environment variable - VSCODE_NLS_CONFIG: {"userLocale":"en-us","osLocale":"en-us","resolvedLanguage":"en","defaultMessagesFile":"C:\\Users\\PawanKumarSingh\\AppData\\Local\\Programs\\cursor\\resources\\app\\out\\nls.messages.json","locale":"en-us","availableLanguages":{}}
+[Info] Setting environment variable - VSCODE_PID: 40172
+[Info] Setting environment variable - VSCODE_PROCESS_TITLE: extension-host  [1-1]
+[Info] Setting environment variable - WINDIR: C:\WINDOWS
+[Info] Setting environment variable - YARN_CACHE_FOLDER: C:\Users\PAWANK~1\AppData\Local\Temp\cursor-sandbox-cache\e3d65945b070aee169b14fa61561f4db\yarn
+[Info] Setting environment variable - _ZO_DOCTOR: 0
+[Info] Setting environment variable - __PSLOCKDOWNPOLICY: 0
+[Info] Setting environment variable - PYTEST_VERSION: 9.0.2
+[Info] Setting environment variable - ENV: qa
+[Info] Setting environment variable - COLLAB_REMOTE_GRID_URL: http://localhost:4444/wd/hub
+[Info] Setting environment variable - COMMON_CONFIG_PATH: C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\configuration\common\config.ini
+[Info] Setting environment variable - ENVIRONMENT_CONFIG_PATH: C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\configuration\environments\qa.ini
+[Info] Setting environment variable - LOGGER_CONFIG_PATH: C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\configuration\common\logger.ini
+[Info] Setting environment variable - APP_PWD: my_secret_sauce
+[Info] Setting environment variable - BROWSER: chrome
+[Info] Settings initialized: 
+['ABS_PATH', 'ALLUSERSPROFILE', 'ALL_PROXY', 'APPDATA', 'APP_PWD', 'BASE_DIR', 'BROWSER', 'BUNDLE_PATH', 'BUN_INSTALL_CACHE_DIR', 'CARGO_HOME', 'CARGO_NET_OFFLINE', 'CCACHE_DIR', 'CHROME_CRASHPAD_PIPE_NAME', 'COLLAB_REMOTE_GRID_URL', 'COMMONPROGRAMFILES', 'COMMONPROGRAMFILES(X86)', 'COMMONPROGRAMW6432', 'COMMON_CONFIG_PATH', 'COMPOSER_HOME', 'COMPUTERNAME', 'COMSPEC', 'CONDA_PKGS_DIRS', 'CONFIGURATION_DIR_PATH', 'CP_HOME_DIR', 'CURSOR_AGENT', 'CURSOR_SANDBOX', 'CURSOR_TRACE_ID', 'CYPRESS_CACHE_FOLDER', 'DENO_DIR', 'DRIVERDATA', 'EFC_10048_1592913036', 'ELECTRON_RUN_AS_NODE', 'ENV', 'ENVIRONMENT_CONFIG_PATH', 'FORCE_COLOR', 'FRAMEWORK_DIR_PATH', 'GEM_HOME', 'GIT_ALLOW_PROTOCOLS', 'GIT_HTTPS_PROXY', 'GIT_HTTP_PROXY', 'GIT_PAGER', 'GIT_SSH_COMMAND', 'GOCACHE', 'GOMODCACHE', 'GRADLE_USER_HOME', 'HOMEBREW_CACHE', 'HOMEDRIVE', 'HOMEPATH', 'HTTPS_PROXY', 'HTTP_PROXY', 'LESS', 'LOCALAPPDATA', 'LOGGER_CONFIG_PATH', 'LOGONSERVER', 'NO_COLOR', 'NO_PROXY', 'NPM_CONFIG_CACHE', 'NPM_CONFIG_DEVDIR', 'NPM_CONFIG_OFFLINE', 'NUGET_PACKAGES', 'NUMBER_OF_PROCESSORS', 'NX_CACHE_DIRECTORY', 'ONEDRIVE', 'ONEDRIVECOMMERCIAL', 'OS', 'PAGER', 'PATH', 'PATHEXT', 'PIPX_HOME', 'PIP_CACHE_DIR', 'PIP_DISABLE_PIP_VERSION_CHECK', 'PIP_NO_INDEX', 'PLAYWRIGHT_BROWSERS_PATH', 'PNPM_STORE_PATH', 'POETRY_CACHE_DIR', 'POWERSHELL_DISTRIBUTION_CHANNEL', 'PROCESSOR_ARCHITECTURE', 'PROCESSOR_IDENTIFIER', 'PROCESSOR_LEVEL', 'PROCESSOR_REVISION', 'PROGRAMDATA', 'PROGRAMFILES', 'PROGRAMFILES(X86)', 'PROGRAMW6432', 'PSEXECUTIONPOLICYPREFERENCE', 'PSMODULEPATH', 'PUBLIC', 'PUPPETEER_CACHE_DIR', 'PYTEST_VERSION', 'PYTHONPATH', 'REPORTS_DIR_PATH', 'RUSTUP_HOME', 'SBX_NONET_ACTIVE', 'SESSIONNAME', 'SNOW_AGENT', 'SYSTEMDRIVE', 'SYSTEMROOT', 'TEMP', 'TERM', 'TMP', 'TURBO_CACHE_DIR', 'USERDOMAIN', 'USERDOMAIN_ROAMINGPROFILE', 'USERNAME', 'USERPROFILE', 'UV_CACHE_DIR', 'VBOX_MSI_INSTALL_PATH', 'VOLTA_HOME', 'VSCODE_CODE_CACHE_PATH', 'VSCODE_CRASH_REPORTER_PROCESS_TYPE', 'VSCODE_CWD', 'VSCODE_ESM_ENTRYPOINT', 'VSCODE_HANDLES_UNCAUGHT_ERRORS', 'VSCODE_IPC_HOOK', 'VSCODE_L10N_BUNDLE_LOCATION', 'VSCODE_NLS_CONFIG', 'VSCODE_PID', 'VSCODE_PROCESS_TITLE', 'WINDIR', 'YARN_CACHE_FOLDER', '_ZO_DOCTOR', '__PSLOCKDOWNPOLICY', '__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getstate__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', 'get_setting', 'initialize', 'initialized', 'set_default_env_variables', 'setup_settings']
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\PawanKumarSingh\AppData\Local\Programs\Python\Python311\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26200-SP0', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'asyncio': '1.3.0', 'bdd': '8.1.0', 'html': '4.1.1', 'metadata': '3.1.1', 'reportportal': '5.6.0', 'xdist': '3.8.0'}}
+rootdir: C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\projects\salesforce_health_crm01
+configfile: pytest.ini
+plugins: asyncio-1.3.0, bdd-8.1.0, html-4.1.1, metadata-3.1.1, reportportal-5.6.0, xdist-3.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 1 item
+
+projects\salesforce_health_crm01\tests\step_defs\test_salesforce_patient_management_steps.py::test_create_patient_and_verify_in_accounts_list <- ..\..\..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\site-packages\pytest_bdd\scenario.py [DEBUG] browser_type: chromium, headless: False, slow_mo: 500
+[DEBUG] project_dir: C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\projects\salesforce_health_crm01
+[DEBUG] Raw user_data_dir from config: 'browser_data'
+[DEBUG] Final user_data_dir path: C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\projects\salesforce_health_crm01\browser_data
+[INFO] Using persistent browser context: C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\projects\salesforce_health_crm01\browser_data
+FAILED[INFO] Closing persistent context, profile saved to: C:\Users\PawanKumarSingh\Desktop\sfAgent\hcsc_simplified\src\projects\salesforce_health_crm01\browser_data
+
+
+================================== FAILURES ===================================
+_______________ test_create_patient_and_verify_in_accounts_list _______________
+
+fixturefunc = <function verify_patient_detail_page at 0x000002A0D5618540>
+request = <FixtureRequest for <Function test_create_patient_and_verify_in_accounts_list>>
+kwargs = {'patient_detail_page': <projects.salesforce_health_crm01.pageobjects.pw_pages.PatientDetailPage.PatientDetailPage obj...IST_VIEW&uid=177001775399394191&backgroundContext=%2Flightning%2Fo%2FAccount%2Flist&recordTypeId=012dN000002EX4pQAG'>}}
+
+    def call_fixture_func(
+        fixturefunc: _FixtureFunc[FixtureValue], request: FixtureRequest, kwargs
+    ) -> FixtureValue:
+        if inspect.isgeneratorfunction(fixturefunc):
+            fixturefunc = cast(Callable[..., Generator[FixtureValue]], fixturefunc)
+            generator = fixturefunc(**kwargs)
+            try:
+                fixture_result = next(generator)
+            except StopIteration:
+                raise ValueError(f"{request.fixturename} did not yield a value") from None
+            finalizer = functools.partial(_teardown_yield_fixture, fixturefunc, generator)
+            request.addfinalizer(finalizer)
+        else:
+            fixturefunc = cast(Callable[..., FixtureValue], fixturefunc)
+>           fixture_result = fixturefunc(**kwargs)
+                             ^^^^^^^^^^^^^^^^^^^^^
+
+..\..\..\..\AppData\Local\Programs\Python\Python311\Lib\site-packages\_pytest\fixtures.py:915: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+patient_detail_page = <projects.salesforce_health_crm01.pageobjects.pw_pages.PatientDetailPage.PatientDetailPage object at 0x000002A0D5AC1450>
+playwright_browser_context = {'browser': None, 'context': <BrowserContext browser=<Browser type=<BrowserType name=chromium executable_path=C:\Users...LIST_VIEW&uid=177001775399394191&backgroundContext=%2Flightning%2Fo%2FAccount%2Flist&recordTypeId=012dN000002EX4pQAG'>}
+
+    @then('the user should see the patient detail page')
+    def verify_patient_detail_page(patient_detail_page, playwright_browser_context):
+        page = playwright_browser_context['page']
+        logger.info("Verifying patient detail page is displayed")
+        logger.info(f"Current URL: {page.url}")
+        # Take screenshot for debugging
+        page.screenshot(path="debug_patient_detail_page.png")
+        logger.info("Screenshot saved to debug_patient_detail_page.png")
+        # Wait for page to fully load
+        page.wait_for_timeout(5000)
+>       assert patient_detail_page.is_present_btn_follow_button(), f"Patient detail page not displayed. Current URL: {page.url}"
+E       AssertionError: Patient detail page not displayed. Current URL: https://amazoncominc70.lightning.force.com/lightning/o/Account/new?count=1&nooverride=1&useRecordTypeCheck=1&navigationLocation=LIST_VIEW&uid=177001775399394191&backgroundContext=%2Flightning%2Fo%2FAccount%2Flist&recordTypeId=012dN000002EX4pQAG
+E       assert False
+E        +  where False = is_present_btn_follow_button()
+E        +    where is_present_btn_follow_button = <projects.salesforce_health_crm01.pageobjects.pw_pages.PatientDetailPage.PatientDetailPage object at 0x000002A0D5AC1450>.is_present_btn_follow_button
+
+projects\salesforce_health_crm01\tests\step_defs\test_salesforce_patient_management_steps.py:207: AssertionError
+=========================== short test summary info ===========================
+FAILED projects\salesforce_health_crm01\tests\step_defs\test_salesforce_patient_management_steps.py::test_create_patient_and_verify_in_accounts_list - AssertionError: Patient detail page not displayed. Current URL: https://amazoncominc70.lightning.force.com/lightning/o/Account/new?count=1&nooverride=1&useRecordTypeCheck=1&navigationLocation=LIST_VIEW&uid=177001775399394191&backgroundContext=%2Flightning%2Fo%2FAccount%2Flist&recordTypeId=012dN000002EX4pQAG
+assert False
+ +  where False = is_present_btn_follow_button()
+ +    where is_present_btn_follow_button = <projects.salesforce_health_crm01.pageobjects.pw_pages.PatientDetailPage.PatientDetailPage object at 0x000002A0D5AC1450>.is_present_btn_follow_button
+======================== 1 failed in 271.27s (0:04:31) ========================

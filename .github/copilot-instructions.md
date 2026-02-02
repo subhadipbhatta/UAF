@@ -1,5 +1,25 @@
 # Playwright BDD Test Automation Instructions
 
+## ⚠️ NO ARTIFACT COPYING (CRITICAL RULE)
+
+**NEVER copy artifacts from other projects.** Each project MUST generate its own artifacts fresh:
+
+| ❌ FORBIDDEN | ✅ REQUIRED |
+|--------------|-------------|
+| Copy Page JSONs from other projects | Browse app with MCP, capture DOM |
+| Reuse locators from existing projects | Inspect actual elements in live app |
+| Copy feature/step files | Generate from user scenario |
+| Use other POMs as templates | Run POM generator after Page JSON |
+
+**Every artifact MUST come from:**
+1. Live E2E browsing of the target application
+2. DOM snapshot inspection of actual pages
+3. User-provided scenario steps
+
+**Reason:** Locators differ between apps. Copied artifacts WILL fail.
+
+---
+
 ## Framework Tools
 
 ### Project Scaffold (REQUIRED)

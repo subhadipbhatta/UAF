@@ -1,8 +1,22 @@
 # Web Page JSON Creation
 
+## ⚠️ NO COPYING FROM OTHER PROJECTS
+
+**NEVER copy Page JSONs or locators from other projects.**
+
+| ❌ FORBIDDEN | ✅ REQUIRED |
+|--------------|-------------|
+| Copy `login_page.json` from project_A | Browse target app's login page |
+| Reuse locators from similar project | Capture DOM snapshot |
+| Use existing JSON as template | Create JSON from live elements |
+
+**Each Page JSON MUST originate from `browser_snapshot()` of the target application.**
+
+---
+
 ## Page JSON Rules
 1. ONLY create JSON for pages actually visited
-2. Elements MUST come from `browser_snapshot()` output
+2. Elements MUST come from `browser_snapshot()` output - **NO EXCEPTIONS**
 3. Validate methods against element type
 4. Add `waitAction` for dynamic elements
 5. Add `locatorChain: "first"` when multiple matches

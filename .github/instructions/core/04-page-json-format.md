@@ -1,5 +1,19 @@
 # Page JSON Format
 
+## ⚠️ NO COPYING FROM OTHER PROJECTS
+
+**Page JSONs MUST be created fresh for each project from live DOM inspection.**
+
+| ❌ NEVER | ✅ ALWAYS |
+|----------|----------|
+| Copy Page JSON from other project | Browse target app with MCP |
+| Reuse locators from similar project | Capture `browser_snapshot()` |
+| Use existing JSON as template | Create JSON from actual elements |
+
+**Locators are app-specific. Copied artifacts WILL fail.**
+
+---
+
 ## Standard Format
 ```json
 [{

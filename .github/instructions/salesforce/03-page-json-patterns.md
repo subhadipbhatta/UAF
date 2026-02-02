@@ -1,5 +1,24 @@
 # Salesforce Page JSON Patterns
 
+## ⚠️ NO COPYING FROM OTHER PROJECTS
+
+**NEVER copy Salesforce Page JSONs from other projects.**
+
+Even between Salesforce orgs, DOM structures differ due to:
+- Custom Lightning components
+- Different page layouts
+- Custom fields and objects
+- Org-specific configurations
+
+**Every Page JSON MUST be created from live DOM inspection of YOUR Salesforce org.**
+
+```
+❌ FORBIDDEN: Copy salesforce_health_crm/login_page.json to new project
+✅ REQUIRED:  Browse YOUR org → Snapshot → Create fresh JSON
+```
+
+---
+
 ## Complete Page JSON Example
 ```json
 [{

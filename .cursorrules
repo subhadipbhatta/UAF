@@ -10,6 +10,25 @@
 - NO explanatory comments beyond necessary code documentation
 - NO markdown explanations within generated code
 
+## ⚠️ NO ARTIFACT COPYING (CRITICAL)
+**NEVER copy artifacts from other projects.** Each project MUST generate its own:
+
+```
+❌ FORBIDDEN:
+- Copying Page JSONs from other projects
+- Reusing locators from existing projects
+- Copying feature files or step definitions
+- Using other project's Page Objects as templates
+
+✅ REQUIRED:
+- Browse the actual application using MCP tools
+- Capture DOM snapshot for each page
+- Generate Page JSON from live DOM inspection
+- Create artifacts specific to THIS project's URL
+```
+
+**Why:** Locators differ between applications, even similar ones. Copied artifacts will fail.
+
 ## Project Handling (MANDATORY)
 ALWAYS check if project exists first - NEVER manually create files:
 ```python
@@ -107,16 +126,52 @@ page.click_btn_save_button()  # Use actual method name
 
 **NEVER run tests until validation passes.**
 
+## ⚠️ SCENARIO COVERAGE (MANDATORY - DO FIRST)
+When user provides test steps:
+
+**1. COUNT ALL STEPS IMMEDIATELY**
+```
+User provided: 23 steps
+- Steps 1-10: Patient creation
+- Steps 11-13: Verification and search
+- Steps 14-19: Care Plan creation
+- Steps 20-23: Dashboard verification
+```
+
+**2. CREATE STEP TRACKER BEFORE ANY IMPLEMENTATION**
+```
+| # | Step | Status |
+|---|------|--------|
+| 1 | Login | ⏳ |
+| 2 | Navigate | ⏳ |
+| ... | ... | ⏳ |
+| 23 | Verify widget | ⏳ |
+Total: 0/23 implemented
+```
+
+**3. IMPLEMENT ALL STEPS - NO PARTIAL COMPLETION**
+```
+❌ WRONG: "Test passed" (but only 10/23 steps done)
+✅ RIGHT: "All 23 steps implemented. Test passed."
+```
+
+**4. UPDATE TRACKER DURING IMPLEMENTATION**
+- Mark each step as done when feature + step def complete
+- Report progress: "Completed 10/23 steps"
+- Continue until ALL steps verified
+
 ## Large Scenario Support (30+ Steps)
 - Support scenarios with 30+ steps through phased execution
+- **Phase 0: ANALYZE ALL STEPS** - Count, list, create tracker (MANDATORY)
 - Phase 1: E2E browse steps 1-15, create page JSONs, validate each
 - Phase 2: E2E browse steps 16-30+, create remaining page JSONs, validate each
-- Phase 3: Generate complete feature file (all steps), validate
-- Phase 4: Run POM generator, create step definitions
+- Phase 3: Generate complete feature file (ALL steps), validate
+- Phase 4: Run POM generator, create step definitions (ALL steps)
 - Phase 5: Final validation with `validate_project()`
 - Phase 6: Execute tests **(MANDATORY - NEVER SKIP)**
 - Phase 7: Fix failures and re-run until passing
 - Track progress explicitly between phases
+- **NEVER declare complete until all steps pass**
 
 ## Test Execution (MANDATORY)
 **ALWAYS run tests after generating all artifacts** - this is NOT optional:
@@ -197,10 +252,13 @@ When using `isDynamic: true`:
 
 ## Workflow
 ```
-User Steps → Verify MCP → Browse E2E → Scan DOM (snapshot) → Generate Page JSON → Generate Feature → Run POM → Generate Steps → Validate → Run Tests (MANDATORY) → Fix & Re-run if Failed
+User Steps → **ANALYZE & TRACK ALL STEPS** → Verify MCP → Browse E2E → Scan DOM (snapshot) → Generate Page JSON → Generate Feature (ALL steps) → Run POM → Generate Steps (ALL steps) → Validate → Run Tests (MANDATORY) → Fix & Re-run if Failed
 ```
 
-**CRITICAL**: The workflow is NOT complete until tests are executed. Artifact generation alone is insufficient.
+**CRITICAL**: 
+1. **ANALYZE ALL STEPS FIRST** - Count and track before implementation
+2. **IMPLEMENT ALL STEPS** - Partial completion is NOT acceptable
+3. **RUN TESTS** - Not complete until all steps execute and pass
 
 ## Required MCP Tools (@playwright/mcp)
 - `browser_navigate`: Navigate to URL

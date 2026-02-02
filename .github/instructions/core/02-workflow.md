@@ -2,10 +2,34 @@
 
 ## Pipeline
 ```
-User Steps → Verify MCP → Create Project (Scaffold) → Browse E2E → Scan DOM → Generate Page JSON → Validate → Generate Feature → Validate → Run POM → Generate Steps → Final Validate → Run Tests (MANDATORY) → Fix & Re-run if Failed
+User Steps → **ANALYZE STEPS (MANDATORY)** → Verify MCP → Create Project (Scaffold) → Browse E2E → Scan DOM → Generate Page JSON → Validate → Generate Feature → Validate → Run POM → Generate Steps → Final Validate → Run Tests (MANDATORY) → Fix & Re-run if Failed
 ```
 
-**⚠️ CRITICAL**: The pipeline is NOT complete until tests are executed. Validation alone is insufficient.
+**⚠️ CRITICAL**: 
+1. **ANALYZE ALL STEPS FIRST** - Before ANY implementation, count and track all user-provided steps
+2. The pipeline is NOT complete until ALL steps are implemented and tests pass
+3. Partial implementation is NEVER acceptable
+
+→ **See:** `07-scenario-coverage.md` for mandatory step tracking
+
+## ⚠️ NO ARTIFACT COPYING (MANDATORY)
+
+**NEVER copy artifacts from other projects.** Each project generates its own:
+
+| Action | ❌ FORBIDDEN | ✅ REQUIRED |
+|--------|--------------|-------------|
+| Page JSON | Copy from other project | Browse app → Capture DOM → Create JSON |
+| Locators | Reuse from similar project | Inspect live elements in target app |
+| Features | Copy existing feature | Write from user's scenario |
+| Step Defs | Copy from other project | Generate using Page Object methods |
+| POMs | Use other project's POMs | Run POM generator for THIS project |
+
+**Why:** Even similar apps have different DOM structures. Copied locators WILL fail.
+
+**Correct flow:**
+```
+1. MCP browse → 2. DOM snapshot → 3. Create Page JSON (from snapshot) → 4. Generate POM
+```
 
 ## Step 1: Verify MCP Setup
 Ensure Playwright MCP is running before starting.
@@ -293,6 +317,7 @@ If tests fail, the agent MUST:
 | Page JSON Format | `04-page-json-format.md` |
 | Feature & Steps | `05-bdd-generation.md` |
 | Debugging | `06-test-debugging.md` |
+| **Scenario Coverage** | `07-scenario-coverage.md` (**MANDATORY**) |
 
 ---
 

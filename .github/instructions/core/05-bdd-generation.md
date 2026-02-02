@@ -1,5 +1,17 @@
 # BDD Generation
 
+## ⚠️ NO ARTIFACT COPYING (CRITICAL)
+
+**NEVER copy feature files or step definitions from other projects.**
+
+| ❌ FORBIDDEN | ✅ REQUIRED |
+|--------------|-------------|
+| Copy feature file from other project | Write from user's scenario |
+| Copy step definitions | Generate using THIS project's Page Objects |
+| Reuse steps from similar scenario | Create fresh steps calling THIS project's POMs |
+
+---
+
 ## ⚠️ NO HARDCODED LOCATORS (ENFORCED)
 Step definitions **MUST NOT** contain any locators. Validation will **FAIL** if detected.
 

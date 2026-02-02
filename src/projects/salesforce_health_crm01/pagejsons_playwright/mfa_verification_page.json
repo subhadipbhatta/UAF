@@ -1,0 +1,75 @@
+[
+  {
+    "pageName": "MfaVerificationPage",
+    "operation": "create",
+    "parentClassName": "NA",
+    "childClassNames": "NA",
+    "locators": [
+      {
+        "elementName": "verification_heading",
+        "elementType": "Label",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "heading[name='Verify Your Identity']",
+        "elementActionMethods": "getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "verification_code_field",
+        "elementType": "TextBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "textbox[name='Verification Code']",
+        "elementActionMethods": "setText,getValue,clearText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementValue",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "verify_button",
+        "elementType": "Button",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "button[name='Verify']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "dont_ask_again_checkbox",
+        "elementType": "CheckBox",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "checkbox[name='Don\\'t ask again']",
+        "elementActionMethods": "check,unCheck,isChecked",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyIsChecked",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      },
+      {
+        "elementName": "resend_code_link",
+        "elementType": "Link",
+        "locatorIdentifierType": "role",
+        "locatorIdentifierValue": "link[name='Resend Code']",
+        "elementActionMethods": "click,getText",
+        "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+        "waitAction": {
+          "type": "wait_for_visible",
+          "timeout": 30000,
+          "state": "visible"
+        }
+      }
+    ]
+  }
+]

@@ -1,5 +1,21 @@
 # Web E2E Browsing
 
+## ⚠️ MANDATORY: Browse Before Creating Artifacts
+
+**NEVER copy Page JSONs or locators from other projects.**
+
+Every Page JSON MUST be created from:
+1. **Live browsing** of the target application
+2. **DOM snapshot** of the actual page
+3. **Element inspection** of real UI components
+
+```
+❌ FORBIDDEN: Copy login_page.json from project_A to project_B
+✅ REQUIRED:  Browse project_B's login → Snapshot → Create fresh JSON
+```
+
+---
+
 ## Start Browser
 ```
 mcp_playwright_browser_navigate(url="<target_url>")
