@@ -1,3 +1,8 @@
+---
+applyTo: src/projects/**/pagejsons_playwright/**/*.json
+exclude: src/projects/salesforce*/**
+---
+
 # Web Page JSON Creation
 
 ## ⚠️ NO COPYING FROM OTHER PROJECTS

@@ -1,3 +1,7 @@
+---
+applyTo: src/projects/**/tests/**, src/projects/**/pagejsons_playwright/**, src/projects/**/pageobjects/**
+---
+
 # Test Debugging
 
 ## ⚠️ Test Execution is MANDATORY

@@ -1,3 +1,7 @@
+---
+applyTo: src/projects/salesforce*/**/tests/**, src/projects/salesforce*/**/conftest.py
+---
+
 # Salesforce Wait Strategy
 
 ## ⚠️ CRITICAL: NEVER Use networkidle

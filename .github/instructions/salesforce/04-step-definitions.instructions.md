@@ -1,3 +1,7 @@
+---
+applyTo: src/projects/salesforce*/**/tests/**/*_steps.py
+---
+
 # Salesforce Step Definitions
 
 ## Key Rules

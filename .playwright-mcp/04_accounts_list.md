@@ -1,0 +1,155 @@
+- generic:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - link "Skip to Navigation" [ref=e5] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - link "Skip to Main Content" [ref=e6] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - generic [ref=e7]:
+        - button "Search" [ref=e11]:
+          - img [ref=e13]
+          - text: Search...
+        - navigation "Global Header" [ref=e16]:
+          - list [ref=e19]:
+            - listitem [ref=e20]:
+              - group [ref=e21]:
+                - button "Add favorite" [ref=e374] [cursor=pointer]:
+                  - generic [ref=e24]:
+                    - img [ref=e28]
+                    - tooltip "Add favorite"
+                - button "Favorites list" [ref=e32] [cursor=pointer]:
+                  - generic [ref=e33]:
+                    - img [ref=e37]
+                    - tooltip "Favorites list"
+            - listitem [ref=e40]:
+              - button "Global Actions" [ref=e46] [cursor=pointer]:
+                - generic [ref=e47]:
+                  - img [ref=e51]
+                  - tooltip "Global Actions"
+            - listitem [ref=e54]:
+              - button "Guidance Center" [ref=e56] [cursor=pointer]:
+                - generic [ref=e57]:
+                  - img [ref=e61]
+                  - tooltip "Guidance Center"
+            - listitem [ref=e64]:
+              - button "Salesforce Help" [ref=e67] [cursor=pointer]:
+                - generic [ref=e68]:
+                  - img [ref=e72]
+                  - tooltip "Salesforce Help"
+            - listitem [ref=e75]:
+              - button "Setup" [ref=e81] [cursor=pointer]:
+                - generic [ref=e82]:
+                  - img [ref=e86]
+                  - tooltip "Setup"
+            - listitem [ref=e89]:
+              - button "Notifications" [ref=e92] [cursor=pointer]:
+                - generic [ref=e93]:
+                  - img [ref=e98]
+                  - tooltip "Notifications"
+            - listitem [ref=e102]:
+              - button "View profile" [ref=e105] [cursor=pointer]:
+                - generic [ref=e106]:
+                  - tooltip "View profile"
+    - generic [ref=e110]:
+      - generic:
+        - generic [ref=e111]:
+          - generic [ref=e113]:
+            - generic [ref=e114]:
+              - navigation "App" [ref=e115]:
+                - button "App Launcher" [ref=e117] [cursor=pointer]:
+                  - generic [ref=e128]: App Launcher
+              - heading "Health Cloud Console" [level=1] [ref=e129]:
+                - generic "Health Cloud Console" [ref=e130]
+            - navigation "Global" [ref=e131]:
+              - link "Accounts" [active] [ref=e133] [cursor=pointer]:
+                - /url: /lightning/o/Account/list?filterName=__Recent
+                - generic [ref=e134]: Accounts
+              - button "Show Navigation Menu" [ref=e137] [cursor=pointer]:
+                - img [ref=e139]
+                - generic [ref=e142]: Show Navigation Menu
+          - navigation "Workspaces" [ref=e144]:
+            - tablist [ref=e145]:
+              - generic [ref=e147]: Press Spacebar to reorder tabs.
+        - main [ref=e375]:
+          - generic [ref=e379]:
+            - generic [ref=e381]:
+              - generic [ref=e382]:
+                - generic [ref=e384]:
+                  - img [ref=e388]
+                  - generic [ref=e389]:
+                    - heading "Accounts" [level=1] [ref=e393]
+                    - generic [ref=e394]:
+                      - generic [ref=e396] [cursor=pointer]:
+                        - heading "Accounts Recently Viewed" [level=1] [ref=e397]:
+                          - generic [ref=e398]: Accounts
+                          - generic [ref=e399]: Recently Viewed
+                        - 'button "Select a List View: Accounts" [ref=e402]':
+                          - img [ref=e404]
+                          - generic [ref=e407]: "Select a List View: Accounts"
+                      - generic "Recently Viewed" [ref=e408]:
+                        - button "This list is pinned." [disabled] [ref=e411] [cursor=pointer]:
+                          - img [ref=e413]
+                          - generic [ref=e416]: This list is pinned.
+                - list [ref=e419]:
+                  - listitem [ref=e420]:
+                    - button "New" [ref=e421] [cursor=pointer]:
+                      - generic "New" [ref=e422]
+                  - listitem [ref=e423]:
+                    - button "Discover Companies" [ref=e424] [cursor=pointer]:
+                      - generic "Discover Companies" [ref=e425]
+                  - listitem [ref=e426]:
+                    - button "Import" [ref=e427] [cursor=pointer]:
+                      - generic "Import" [ref=e428]
+                  - listitem [ref=e429]:
+                    - button "Assign Label" [ref=e430] [cursor=pointer]:
+                      - generic "Assign Label" [ref=e431]
+              - generic [ref=e432]:
+                - paragraph [ref=e434]:
+                  - generic [ref=e436]:
+                    - status "Recently Viewed" [ref=e437]: 0 items •
+                    - text: Updated a few seconds ago
+                - generic [ref=e443]:
+                  - generic [ref=e444]: Search this list...
+                  - generic [ref=e445]:
+                    - searchbox "Search this list..." [ref=e446]
+                    - img [ref=e447]
+                - generic [ref=e450]:
+                  - button "List View Controls" [ref=e454] [cursor=pointer]:
+                    - img [ref=e456]
+                    - img [ref=e460]
+                    - generic [ref=e463]: List View Controls
+                  - button "Select list display" [ref=e466] [cursor=pointer]:
+                    - img [ref=e468]
+                    - img [ref=e472]
+                    - generic [ref=e475]: Select list display
+                  - generic [ref=e477]:
+                    - button "Refresh" [ref=e480] [cursor=pointer]:
+                      - img [ref=e482]
+                      - generic [ref=e485]: Refresh
+                    - button "Column sort is disabled. To sort columns, a list view needs at least one row and two columns." [ref=e488] [cursor=pointer]:
+                      - img [ref=e490]
+                      - generic [ref=e493]: Column sort is disabled. To sort columns, a list view needs at least one row and two columns.
+                    - button "Inline Edit is disabled. To edit, filter by one record type." [ref=e496] [cursor=pointer]:
+                      - img [ref=e498]
+                      - generic [ref=e501]: Inline Edit is disabled. To edit, filter by one record type.
+                    - group [ref=e502]:
+                      - generic [ref=e504]:
+                        - generic:
+                          - generic:
+                            - button "Charts" [disabled]:
+                              - generic:
+                                - img
+                              - generic: Charts
+                        - generic:
+                          - generic:
+                            - button "Filters" [disabled]:
+                              - generic:
+                                - img
+                              - generic: Filters
+            - generic [ref=e512]:
+              - img [ref=e513]
+              - generic [ref=e580]:
+                - heading "Nothing to see here" [level=3] [ref=e581]
+                - paragraph [ref=e582]: There's nothing in your list yet. Try adding a new record.
+  - generic:
+    - status

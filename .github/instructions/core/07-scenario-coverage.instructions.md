@@ -1,3 +1,7 @@
+---
+applyTo: src/projects/**/features/**/*.feature, src/projects/**/tests/**/*_steps.py
+---
+
 # Scenario Coverage (MANDATORY)
 
 ## ⚠️ CRITICAL: Complete Coverage Required

@@ -1,0 +1,448 @@
+- generic:
+  - generic:
+    - generic [ref=e2]:
+      - generic [ref=e3]:
+        - link "Skip to Navigation" [ref=e4] [cursor=pointer]:
+          - /url: javascript:void(0);
+        - link "Skip to Main Content" [ref=e5] [cursor=pointer]:
+          - /url: javascript:void(0);
+        - generic [ref=e6]:
+          - button "Search" [ref=e10]:
+            - img [ref=e12]
+            - text: Search...
+          - navigation "Global Header" [ref=e15]:
+            - list [ref=e139]:
+              - listitem [ref=e140]:
+                - group [ref=e141]:
+                  - button "Add favorite" [ref=e1092] [cursor=pointer]:
+                    - generic [ref=e144]:
+                      - img [ref=e148]
+                      - tooltip "Add favorite"
+                  - button "Favorites list" [ref=e152] [cursor=pointer]:
+                    - generic [ref=e153]:
+                      - img [ref=e157]
+                      - tooltip "Favorites list"
+              - listitem [ref=e160]:
+                - button "Global Actions" [ref=e166] [cursor=pointer]:
+                  - generic [ref=e167]:
+                    - img [ref=e171]
+                    - tooltip "Global Actions"
+              - listitem [ref=e174]:
+                - button "Guidance Center" [ref=e176] [cursor=pointer]:
+                  - generic [ref=e177]:
+                    - img [ref=e181]
+                    - tooltip "Guidance Center"
+              - listitem [ref=e184]:
+                - button "Salesforce Help" [ref=e187] [cursor=pointer]:
+                  - generic [ref=e188]:
+                    - img [ref=e192]
+                    - tooltip "Salesforce Help"
+              - listitem [ref=e195]:
+                - button "Setup" [ref=e201] [cursor=pointer]:
+                  - generic [ref=e202]:
+                    - img [ref=e206]
+                    - tooltip "Setup"
+              - listitem [ref=e209]:
+                - button "Notifications" [ref=e212] [cursor=pointer]:
+                  - generic [ref=e213]:
+                    - img [ref=e218]
+                    - tooltip "Notifications"
+              - listitem [ref=e222]:
+                - button "View profile" [ref=e225] [cursor=pointer]:
+                  - generic [ref=e226]:
+                    - tooltip "View profile"
+      - generic [ref=e23]:
+        - generic:
+          - generic [ref=e24]:
+            - generic [ref=e26]:
+              - generic [ref=e27]:
+                - navigation "App" [ref=e28]:
+                  - button "App Launcher" [ref=e30] [cursor=pointer]:
+                    - generic [ref=e41]: App Launcher
+                - heading "Health Cloud Console" [level=1] [ref=e42]:
+                  - generic "Health Cloud Console" [ref=e43]
+              - navigation "Global" [ref=e44]:
+                - link "Accounts" [ref=e46] [cursor=pointer]:
+                  - /url: /lightning/o/Account/list?filterName=__Recent
+                  - generic [ref=e47]: Accounts
+                - button "Show Navigation Menu" [ref=e50] [cursor=pointer]:
+                  - img [ref=e52]
+                  - generic [ref=e55]: Show Navigation Menu
+            - navigation "Workspaces" [ref=e57]:
+              - tablist "Workspace tabs for Health Cloud Console" [ref=e440]:
+                - generic [ref=e60]: Press Spacebar to reorder tabs.
+                - tab "Account Johny Doe | Account" [selected] [ref=e1093] [cursor=pointer]:
+                  - generic "Account" [ref=e442]:
+                    - generic:
+                      - generic "Account":
+                        - generic:
+                          - generic:
+                            - img
+                          - generic: Account
+                  - generic [ref=e443]: Johny Doe | Account
+                - generic "Actions for Johny Doe | Account" [ref=e1095] [cursor=pointer]:
+                  - button "Actions for Johny Doe | Account" [ref=e1096]:
+                    - img [ref=e1098]
+                    - generic [ref=e1101]: Actions for Johny Doe | Account
+                - button "Close Johny Doe | Account" [ref=e1102] [cursor=pointer]:
+                  - img [ref=e447]
+                  - generic [ref=e450]: Close Johny Doe | Account
+                - status [ref=e451] [cursor=pointer]
+          - generic [ref=e62]:
+            - generic [ref=e64]:
+              - generic [ref=e453]:
+                - generic [ref=e454]:
+                  - generic [ref=e455]:
+                    - generic [ref=e461]:
+                      - generic [ref=e465] [cursor=pointer]:
+                        - heading "Accounts Recently Viewed" [level=1] [ref=e466]:
+                          - generic [ref=e467]: Accounts
+                          - generic [ref=e468]: Recently Viewed
+                        - 'button "Select a List View: Accounts" [ref=e471]':
+                          - img [ref=e473]
+                          - generic [ref=e476]: "Select a List View: Accounts"
+                      - generic "Recently Viewed" [ref=e478]:
+                        - button "This list is pinned." [disabled] [ref=e481] [cursor=pointer]:
+                          - img [ref=e483]
+                          - generic [ref=e486]: This list is pinned.
+                    - list [ref=e488]:
+                      - listitem [ref=e489]:
+                        - button "Show more actions" [ref=e494] [cursor=pointer]:
+                          - generic [ref=e496]:
+                            - generic [ref=e497]:
+                              - img
+                            - generic [ref=e498]: Show more actions
+                  - generic [ref=e499]:
+                    - paragraph [ref=e501]:
+                      - generic [ref=e503]:
+                        - status "Recently Viewed" [ref=e504]: 0 items •
+                        - text: Updated 4 minutes ago
+                    - generic [ref=e505]:
+                      - generic "Select list display" [ref=e508]:
+                        - button "Select list display" [ref=e509] [cursor=pointer]:
+                          - img [ref=e511]
+                          - img [ref=e515]
+                          - generic [ref=e518]: Select list display
+                      - button "Refresh" [ref=e523] [cursor=pointer]:
+                        - img [ref=e525]
+                        - generic [ref=e528]: Refresh
+                    - generic [ref=e534]:
+                      - generic [ref=e535]: Search this list...
+                      - generic [ref=e536]:
+                        - searchbox "Search this list..." [ref=e537]
+                        - img [ref=e538]
+                - generic [ref=e544]:
+                  - generic [ref=e545]:
+                    - checkbox "Select All" [ref=e547]
+                    - generic [ref=e549]: "Sorted by:"
+                    - text: Recently Viewed
+                    - generic [ref=e551]:
+                      - img [ref=e553]
+                      - generic [ref=e556]: Descending
+                    - button "Help" [ref=e560] [cursor=pointer]:
+                      - img [ref=e562]
+                      - generic [ref=e565]: Help
+                  - generic [ref=e566]:
+                    - generic [ref=e568]:
+                      - generic:
+                        - grid "Select an item from this list to open it."
+                    - generic [ref=e569]:
+                      - paragraph [ref=e570]:
+                        - generic [ref=e571]: You haven't viewed any Accounts recently.
+                      - paragraph [ref=e572]:
+                        - generic [ref=e573]: Try switching list views.
+              - button "Split view mode" [expanded] [ref=e575] [cursor=pointer]:
+                - img [ref=e577]
+                - generic [ref=e580]: Split view mode
+            - main [ref=e135]:
+              - tabpanel [ref=e581]:
+                - tabpanel [ref=e584]:
+                  - generic [ref=e1118]:
+                    - generic [ref=e1604]:
+                      - generic [ref=e1611]:
+                        - img [ref=e1614]
+                        - generic [ref=e1623]: Patient Card
+                        - link "Refresh patient card" [ref=e1627] [cursor=pointer]:
+                          - /url: javascript:void(0)
+                          - img [ref=e1631]
+                      - generic [ref=e1643]:
+                        - generic [ref=e1645]:
+                          - img "\"\"" [ref=e1646]
+                          - generic [ref=e1647]: "\"\""
+                        - generic [ref=e1651]: Johny Doe
+                        - generic [ref=e1661]:
+                          - generic [ref=e1662]: Gender
+                          - text: "-"
+                      - generic [ref=e1666]:
+                        - heading "Medications" [level=3] [ref=e1667]:
+                          - button "Medications" [expanded] [ref=e1668] [cursor=pointer]:
+                            - generic [ref=e1669]:
+                              - img [ref=e1672]
+                              - text: Medications
+                        - generic [ref=e1687]:
+                          - paragraph [ref=e1693]: There are no records for this section.
+                          - link "Refresh medication information" [ref=e1695] [cursor=pointer]:
+                            - /url: javascript:void(0)
+                            - img [ref=e1699]
+                          - button "Add New Medication" [ref=e1711] [cursor=pointer]:
+                            - generic [ref=e1712]: Add New Medication
+                      - generic [ref=e1716]:
+                        - heading "Health Conditions" [level=3] [ref=e1717]:
+                          - button "Health Conditions" [expanded] [ref=e1718] [cursor=pointer]:
+                            - generic [ref=e1719]:
+                              - img [ref=e1722]
+                              - text: Health Conditions
+                        - generic [ref=e1737]:
+                          - paragraph [ref=e1743]: There are no records for this section.
+                          - link "Refresh health condition information" [ref=e1745] [cursor=pointer]:
+                            - /url: javascript:void(0)
+                            - img [ref=e1749]
+                          - button "Add New Condition" [ref=e1761] [cursor=pointer]:
+                            - generic [ref=e1762]: Add New Condition
+                      - generic [ref=e1766]:
+                        - heading "Allergies" [level=3] [ref=e1767]:
+                          - button "Allergies" [expanded] [ref=e1768] [cursor=pointer]:
+                            - generic [ref=e1769]:
+                              - img [ref=e1772]
+                              - text: Allergies
+                        - generic [ref=e1787]:
+                          - paragraph [ref=e1793]: There are no records for this section.
+                          - link "Refresh allergy information" [ref=e1795] [cursor=pointer]:
+                            - /url: javascript:void(0)
+                            - img [ref=e1799]
+                          - button "Add New Allergy" [ref=e1811] [cursor=pointer]:
+                            - generic [ref=e1812]: Add New Allergy
+                      - generic [ref=e1816]:
+                        - heading "Last Encounters" [level=3] [ref=e1817]:
+                          - button "Last Encounters" [expanded] [ref=e1818] [cursor=pointer]:
+                            - generic [ref=e1819]:
+                              - img [ref=e1822]
+                              - text: Last Encounters
+                        - generic [ref=e1837]:
+                          - generic [ref=e1843]: There are no records for this section.
+                          - link "Refresh latest encounter information" [ref=e1845] [cursor=pointer]:
+                            - /url: javascript:void(0)
+                            - img [ref=e1849]
+                      - generic [ref=e1859]:
+                        - heading "Immunizations" [level=3] [ref=e1860]:
+                          - button "Immunizations" [expanded] [ref=e1861] [cursor=pointer]:
+                            - generic [ref=e1862]:
+                              - img [ref=e1865]
+                              - text: Immunizations
+                        - generic [ref=e1880]:
+                          - paragraph [ref=e1886]: There are no records for this section.
+                          - link "Refresh immunization information" [ref=e1888] [cursor=pointer]:
+                            - /url: javascript:void(0)
+                            - img [ref=e1892]
+                          - button "Add New Immunization" [ref=e1904] [cursor=pointer]:
+                            - generic [ref=e1905]: Add New Immunization
+                      - generic [ref=e1909]:
+                        - heading "Medical Procedures" [level=3] [ref=e1910]:
+                          - button "Medical Procedures" [expanded] [ref=e1911] [cursor=pointer]:
+                            - generic [ref=e1912]:
+                              - img [ref=e1915]
+                              - text: Medical Procedures
+                        - generic [ref=e1930]:
+                          - paragraph [ref=e1936]: There are no records for this section.
+                          - link "Refresh medical procedure information" [ref=e1938] [cursor=pointer]:
+                            - /url: javascript:void(0)
+                            - img [ref=e1942]
+                      - generic [ref=e1952]:
+                        - heading "Care Requests" [level=3] [ref=e1953]:
+                          - button "Care Requests" [expanded] [ref=e1954] [cursor=pointer]:
+                            - generic [ref=e1955]:
+                              - img [ref=e1958]
+                              - text: Care Requests
+                        - generic [ref=e1973]:
+                          - generic [ref=e1979]: There are no records for this section.
+                          - link "Refresh care request information" [ref=e1981] [cursor=pointer]:
+                            - /url: javascript:void(0)
+                            - img [ref=e1985]
+                    - generic [ref=e1123]:
+                      - generic [ref=e1126]:
+                        - article [ref=e1131]:
+                          - article [ref=e1136]:
+                            - heading "Action Launcher Action Launcher" [level=2] [ref=e1140]:
+                              - heading "Action Launcher Action Launcher" [level=2] [ref=e1143]:
+                                - img [ref=e1148]
+                                - generic [ref=e1151]: Action Launcher
+                                - generic [ref=e1152]: Action Launcher
+                            - combobox [expanded] [ref=e1160]:
+                              - generic [ref=e1161]:
+                                - textbox "search-box" [ref=e1162]:
+                                  - /placeholder: Search actions...
+                                - generic [ref=e1164]:
+                                  - img [ref=e1166]
+                                  - generic [ref=e1169]: Approved
+                        - generic [ref=e1173]:
+                          - heading "Tabs" [level=2] [ref=e1174]
+                          - generic [ref=e1176]:
+                            - tablist "Tabs" [ref=e1178]:
+                              - tab "Care Plan" [selected] [ref=e2014] [cursor=pointer]
+                              - tab "More Tabs" [ref=e1180]:
+                                - button "More Tabs" [ref=e1182] [cursor=pointer]:
+                                  - text: More
+                                  - img [ref=e1184]
+                                  - generic [ref=e1187]: Tabs
+                            - tabpanel "Care Plan" [ref=e2015]:
+                              - generic [ref=e2056]:
+                                - generic [ref=e2107]:
+                                  - generic [ref=e2118]:
+                                    - generic [ref=e2130]:
+                                      - generic [ref=e2132]: Care Plan Status
+                                      - generic [ref=e2133]:
+                                        - generic [ref=e2134]:
+                                          - combobox "Care Plan Status" [ref=e2135] [cursor=pointer]: All
+                                          - img [ref=e2138]
+                                        - status
+                                    - generic [ref=e2149]:
+                                      - button "Refresh" [ref=e2155] [cursor=pointer]:
+                                        - img [ref=e2157]
+                                      - button "New Care Plan" [ref=e2166] [cursor=pointer]:
+                                        - generic [ref=e2167]: New Care Plan
+                                  - dialog "Action" [ref=e2432]:
+                                    - generic [ref=e2433]:
+                                      - button "Close" [ref=e2434] [cursor=pointer]:
+                                        - img [ref=e2436]
+                                      - article [ref=e2460]:
+                                        - generic [ref=e2466]:
+                                          - list "Steps" [ref=e2467]:
+                                            - listitem [ref=e2468]:
+                                              - generic [ref=e2657]:
+                                                - button "Select care plan templates Completed" [ref=e2658] [cursor=pointer]:
+                                                  - img [ref=e2659]
+                                                  - generic [ref=e2661]: Select care plan templates Completed
+                                                - tooltip "Select care plan templates"
+                                            - listitem [ref=e2475]:
+                                              - generic [ref=e2662]:
+                                                - button "Select Care Plan Components In Progress" [ref=e2663] [cursor=pointer]:
+                                                  - generic [ref=e2664]: Select Care Plan Components In Progress
+                                                - generic [ref=e2666]: Select Care Plan Components
+                                          - progressbar "Steps" [ref=e2480]:
+                                            - generic [ref=e2481]: "Progress: 100%"
+                                        - generic [ref=e2482]:
+                                          - generic [ref=e2668]:
+                                            - heading "Select Care Plan Components" [active] [level=2] [ref=e2670]
+                                            - generic [ref=e2673]:
+                                              - generic [ref=e2680]:
+                                                - paragraph [ref=e2681]:
+                                                  - strong [ref=e2682]
+                                                - heading "Care Plan" [level=4] [ref=e2683]
+                                                - paragraph
+                                                - paragraph
+                                              - generic [ref=e2687]:
+                                                - generic [ref=e2689]: "*Care Plan Name"
+                                                - textbox "Care Plan Name" [ref=e2691]:
+                                                  - /placeholder: Name of the Care Plan
+                                              - group [ref=e2698]:
+                                                - generic [ref=e2703]:
+                                                  - generic [ref=e2705]: Start Date
+                                                  - generic [ref=e2706]:
+                                                    - textbox "Start Date" [ref=e2707]
+                                                    - button "Select Date" [ref=e2708] [cursor=pointer]:
+                                                      - img [ref=e2710]
+                                              - group [ref=e2720]:
+                                                - generic [ref=e2725]:
+                                                  - generic [ref=e2727]: End Date
+                                                  - generic [ref=e2728]:
+                                                    - textbox "End Date" [ref=e2729]
+                                                    - button "Select Date" [ref=e2730] [cursor=pointer]:
+                                                      - img [ref=e2732]
+                                              - generic [ref=e2744]:
+                                                - generic [ref=e2745]:
+                                                  - generic [ref=e2746]: Related Case
+                                                  - button "Related Case Help" [ref=e2750] [cursor=pointer]:
+                                                    - img [ref=e2752]
+                                                - combobox "Related Case" [ref=e2759]
+                                              - generic [ref=e2768]:
+                                                - generic [ref=e2769]:
+                                                  - generic [ref=e2770]: Related Clinical Service Request
+                                                  - button "Related Clinical Service Request Help" [ref=e2774] [cursor=pointer]:
+                                                    - img [ref=e2776]
+                                                - combobox "Related Clinical Service Request" [ref=e2783]
+                                              - generic [ref=e2803]:
+                                                - generic [ref=e2816]: Expand and select the items you want to add in the care plan.
+                                                - generic [ref=e2823]:
+                                                  - generic [ref=e2829]: Conditions (1)
+                                                  - generic [ref=e2859]:
+                                                    - link "Expand Total Hip Replacement Recovery" [ref=e2877] [cursor=pointer]:
+                                                      - /url: javascript:void(0)
+                                                      - button "Expand Total Hip Replacement Recovery" [ref=e2883]:
+                                                        - img [ref=e2885]
+                                                    - img [ref=e2898]
+                                                    - generic [ref=e2908]:
+                                                      - generic [ref=e2914]: Condition Name
+                                                      - generic [ref=e2918]: Total Hip Replacement Recovery
+                                                  - paragraph [ref=e2925]: Goals (0)
+                                                  - paragraph [ref=e2933]: Action Plans (1)
+                                                  - generic [ref=e2963]:
+                                                    - link "Expand Manage and reduce inflammation" [ref=e2981] [cursor=pointer]:
+                                                      - /url: javascript:void(0)
+                                                      - button "Expand Manage and reduce inflammation" [ref=e2987]:
+                                                        - img [ref=e2989]
+                                                    - img [ref=e3002]
+                                                    - generic [ref=e3012]:
+                                                      - generic [ref=e3018]: Action Plan Name
+                                                      - generic [ref=e3022]: Manage and reduce inflammation
+                                                  - paragraph [ref=e3029]: Social Determinants (1)
+                                                  - generic [ref=e3059]:
+                                                    - link "Expand Lack of Nutritional food Intake" [ref=e3077] [cursor=pointer]:
+                                                      - /url: javascript:void(0)
+                                                      - button "Expand Lack of Nutritional food Intake" [ref=e3083]:
+                                                        - img [ref=e3085]
+                                                    - img [ref=e3098]
+                                                    - generic [ref=e3108]:
+                                                      - generic [ref=e3114]: Social Determinant Name
+                                                      - generic [ref=e3118]: Lack of Nutritional food Intake
+                                          - generic [ref=e2642]:
+                                            - button "Previous" [ref=e3120] [cursor=pointer]:
+                                              - generic [ref=e3121]: Previous
+                                            - button "Save" [ref=e3122] [cursor=pointer]:
+                                              - generic [ref=e2645]: Save
+                                - generic [ref=e2069]:
+                                  - img "Image description" [ref=e2074]
+                                  - generic [ref=e2081]:
+                                    - strong [ref=e2089]: This person doesn’t have any care plans
+                                    - paragraph [ref=e2095]: When you create care plans for this person, you’ll see them here.
+                      - generic [ref=e1502]:
+                        - heading "Chatter Publisher" [level=2] [ref=e1503]
+                        - generic [ref=e1504]:
+                          - tablist [ref=e1505]:
+                            - tab "Post" [selected] [ref=e1506] [cursor=pointer]: Post
+                            - button "More" [ref=e1513] [cursor=pointer]
+                          - tabpanel [ref=e1514]:
+                            - generic [ref=e1516]:
+                              - button "Share an update..." [ref=e1517] [cursor=pointer]:
+                                - generic [ref=e1518]: Share an update...
+                              - button "Share" [ref=e1519] [cursor=pointer]:
+                                - generic [ref=e1520]: Share
+                        - region "Feed" [ref=e1521]:
+                          - generic [ref=e1525]:
+                            - generic [ref=e1526]:
+                              - button "Sort by:" [ref=e1529] [cursor=pointer]:
+                                - img [ref=e1531]
+                                - img [ref=e1535]
+                                - generic [ref=e1538]: "Sort by:"
+                              - generic [ref=e1539]:
+                                - generic [ref=e1544]:
+                                  - searchbox "Search this feed..." [ref=e1545]
+                                  - img [ref=e1546]
+                                - button "Refresh this feed" [ref=e1549] [cursor=pointer]:
+                                  - img [ref=e1551]
+                                  - generic [ref=e1554]: Refresh this feed
+                            - generic [ref=e1555]:
+                              - link "Skip Feed" [ref=e1556] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                              - generic [ref=e1557]:
+                                - list
+                                - figure "Collaborate here! Here's where you start talking with your colleagues about this record." [ref=e1560]:
+                                  - status [ref=e1561]:
+                                    - heading "Collaborate here!" [level=3] [ref=e1562]
+                                    - paragraph [ref=e1563]: Here's where you start talking with your colleagues about this record.
+                              - generic [ref=e1564]: End of Feed
+                            - status [ref=e1566]: Collaborate here!Here's where you start talking with your colleagues about this record.
+    - generic [ref=e138]:
+      - generic: Guidance Center
+      - generic: Global Actions
+  - generic:
+    - status

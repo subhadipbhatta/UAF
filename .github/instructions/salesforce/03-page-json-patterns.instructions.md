@@ -1,3 +1,7 @@
+---
+applyTo: src/projects/salesforce*/**/pagejsons_playwright/**/*.json
+---
+
 # Salesforce Page JSON Patterns
 
 ## ⚠️ NO COPYING FROM OTHER PROJECTS

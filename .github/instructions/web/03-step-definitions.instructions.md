@@ -1,3 +1,8 @@
+---
+applyTo: src/projects/**/tests/**/*_steps.py
+exclude: src/projects/salesforce*/**
+---
+
 # Web Step Definitions
 
 ## JSON-Driven Approach (REQUIRED)

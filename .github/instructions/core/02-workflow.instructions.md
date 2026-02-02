@@ -1,4 +1,56 @@
+---
+applyTo: src/projects/**/tests/**, src/projects/**/features/**, src/projects/**/pagejsons_playwright/**
+---
+
 # Workflow Pipeline
+
+## ⚠️ CRITICAL: All Work Done Directly By Main Agent
+
+**The main agent (you) MUST do ALL work. NO subagents, NO delegation.**
+
+**YOU (the main agent) perform ALL tasks directly:**
+- You browse applications with MCP tools directly
+- You create Page JSONs directly
+- You generate features and step definitions directly
+- You run tests and debug directly
+- You NEVER use runSubagent tool
+- You NEVER spawn additional agents
+- You NEVER delegate tasks to other agents
+
+**⚠️ CRITICAL: NO ARTIFACTS BEFORE PAGE JSONS COMPLETE**
+
+**ABSOLUTELY FORBIDDEN: Generating artifacts before all Page JSONs exist**
+
+❌ **DO NOT create these until ALL Page JSONs are done:**
+- Feature files (.feature) - requires page structure knowledge
+- Page Object Models - generated FROM Page JSONs
+- Step definitions - imports POM methods (which don't exist yet)
+- Test files - depends on all above artifacts
+
+✅ **MANDATORY workflow:**
+```
+Phase 1: Browse pages 1-3 → Create 3 Page JSONs → Validate
+Phase 2: Browse pages 4-5 → Create 2 Page JSONs → Validate
+Phase 3: Browse pages 6-7 → Create 2 Page JSONs → Validate
+✅ ALL 7 Page JSONs complete
+→ NOW generate: Feature file → POM → Step definitions → Tests
+```
+
+**Reason:** Feature files need to reference pages. POM generator reads Page JSONs to create Python classes. Step definitions import those classes. The dependency chain is: Page JSON → POM → Steps → Tests. Breaking this order creates invalid code.
+
+**⚠️ CRITICAL: Complete ALL Browsing Phases**
+
+❌ **NEVER:**
+- Stop browsing after 2-3 phases claiming "enough information"
+- Assume remaining pages without browsing them
+- Generate artifacts (features, POMs, steps) before ALL browsing is complete
+- Close browser and make up locators for remaining pages
+
+✅ **ALWAYS:**
+- Browse EVERY page needed for ALL scenario steps
+- Complete ALL planned phases before artifact generation
+- Capture actual elements from live application only
+- If scenario has 24 steps across 6 pages, browse ALL 6 pages
 
 ## Pipeline
 ```
@@ -30,6 +82,97 @@ User Steps → **ANALYZE STEPS (MANDATORY)** → Verify MCP → Create Project (
 ```
 1. MCP browse → 2. DOM snapshot → 3. Create Page JSON (from snapshot) → 4. Generate POM
 ```
+
+## Step 0: Plan Phases (NEW - MANDATORY FOR 6+ STEPS)
+
+**Before any MCP browsing, analyze scenario and create phased TODO:**
+
+```python
+# Step 0.1: Analyze scenario
+user_steps = parse_user_scenario()  # Count total steps
+total_pages = estimate_page_count(user_steps)
+
+# Step 0.2: Break into phases (max 3 pages per phase)
+if total_pages <= 5:
+    phases = [{"id": 1, "pages": ["all"], "steps": "1-{total}"}]
+else:
+    phases = [
+        {"id": 1, "name": "Login & Entry", "pages": ["login"], "steps": "1-3"},
+        {"id": 2, "name": "Account Creation", "pages": ["accounts_list", "new_account"], "steps": "4-8"},
+        {"id": 3, "name": "Patient Details", "pages": ["patient_detail", "care_plan"], "steps": "9-15"},
+        # ... continue based on scenario
+    ]
+
+# Step 0.3: Create TODO with detailed phases
+manage_todo_list(operation="write", todoList=[
+    # Phase 1
+    {"id": 1, "title": "Phase 1: Browse Login Page", "description": "Navigate and capture login form DOM", "status": "not-started"},
+    {"id": 2, "title": "Phase 1: Create login_page.json", "description": "Generate Page JSON from captured data", "status": "not-started"},
+    {"id": 3, "title": "Phase 1: Validate", "description": "Run validate_file() and fix errors", "status": "not-started"},
+    
+    # Phase 2
+    {"id": 4, "title": "Phase 2: Browse Account Pages", "description": "Browse accounts_list and new_account_form", "status": "not-started"},
+    {"id": 5, "title": "Phase 2: Create Page JSONs", "description": "Generate 2 Page JSONs", "status": "not-started"},
+    {"id": 6, "title": "Phase 2: Validate", "description": "Validate both Page JSONs", "status": "not-started"},
+    
+    # ... continue for all phases
+    
+    # Final phase
+    {"id": 97, "title": "Generate POM", "description": "Run auto_pom_generator_playwright.py", "status": "not-started"},
+    {"id": 98, "title": "Create Step Definitions", "description": "Write test_*_steps.py", "status": "not-started"},
+    {"id": 99, "title": "Run Tests", "description": "Execute pytest and verify passing", "status": "not-started"},
+])
+```
+
+**⚠️ CRITICAL RULES:**
+- **DO NOT start browsing until TODO is created**
+- **NEVER browse more than 3 pages in one phase**
+- **ALWAYS validate Page JSONs before moving to next phase**
+- **Update TODO status after each phase completion**
+
+### Phase Execution Pattern
+
+For each phase:
+```python
+# 1. Mark phase as in-progress
+update_todo(phase_id, "in-progress")
+
+# 2. Browse (max 3 pages) - browser stays open
+mcp_navigate(url)
+mcp_snapshot(filename)
+
+# 3. Create Page JSONs immediately
+create_page_json_from_snapshot()
+
+# 4. Validate before continuing
+result = validate_file(page_json)
+if not result.is_valid:
+    fix_errors_now()  # Don't proceed until valid
+
+# 5. Mark phase complete
+update_todo(phase_id, "completed")
+
+# 6. Save checkpoint
+print(f"✅ Phase {phase_id} complete: {page_count} Page JSONs validated")
+
+# ⚠️ BROWSER STAYS OPEN - Do NOT close between phases
+# Continue to next phase with same browser session
+```
+
+**Browser Management:**
+- **Keep browser open** throughout all browsing phases (1-5)
+- **Maintains state**: Login, navigation, session data
+- **Only close** after completing final browsing phase
+
+```python
+# After final browsing phase (e.g., Phase 5)
+print("✅ All browsing phases complete")
+mcp_playwright_browser_close()  # Now close browser
+
+# Continue with artifact generation
+```
+
+**Only proceed to next phase after current phase is marked complete.**
 
 ## Step 1: Verify MCP Setup
 Ensure Playwright MCP is running before starting.

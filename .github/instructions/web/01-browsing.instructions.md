@@ -1,3 +1,8 @@
+---
+applyTo: src/projects/**/pagejsons_playwright/**/*.json, src/projects/**/tests/**
+exclude: src/projects/salesforce*/**
+---
+
 # Web E2E Browsing
 
 ## ⚠️ MANDATORY: Browse Before Creating Artifacts

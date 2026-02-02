@@ -1,0 +1,318 @@
+- generic:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - link "Skip to Navigation" [ref=e5] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - link "Skip to Main Content" [ref=e6] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - generic [ref=e7]:
+        - button "Search" [ref=e11]:
+          - img [ref=e13]
+          - text: Search...
+        - navigation "Global Header" [ref=e16]:
+          - list [ref=e19]:
+            - listitem [ref=e20]:
+              - group [ref=e21]:
+                - button "This item doesn't support favorites" [ref=e584] [cursor=pointer]:
+                  - generic [ref=e24]:
+                    - img [ref=e28]
+                    - tooltip "This item doesn't support favorites"
+                - button "Favorites list" [ref=e32] [cursor=pointer]:
+                  - generic [ref=e33]:
+                    - img [ref=e37]
+                    - tooltip "Favorites list"
+            - listitem [ref=e40]:
+              - button "Global Actions" [ref=e46] [cursor=pointer]:
+                - generic [ref=e47]:
+                  - img [ref=e51]
+                  - tooltip "Global Actions"
+            - listitem [ref=e54]:
+              - button "Guidance Center" [ref=e56] [cursor=pointer]:
+                - generic [ref=e57]:
+                  - img [ref=e61]
+                  - tooltip "Guidance Center"
+            - listitem [ref=e64]:
+              - button "Salesforce Help" [ref=e67] [cursor=pointer]:
+                - generic [ref=e68]:
+                  - img [ref=e72]
+                  - tooltip "Salesforce Help"
+            - listitem [ref=e75]:
+              - button "Setup" [ref=e81] [cursor=pointer]:
+                - generic [ref=e82]:
+                  - img [ref=e86]
+                  - tooltip "Setup"
+            - listitem [ref=e89]:
+              - button "Notifications" [ref=e92] [cursor=pointer]:
+                - generic [ref=e93]:
+                  - img [ref=e98]
+                  - tooltip "Notifications"
+            - listitem [ref=e102]:
+              - button "View profile" [ref=e105] [cursor=pointer]:
+                - generic [ref=e106]:
+                  - tooltip "View profile"
+    - generic [ref=e110]:
+      - generic:
+        - generic [ref=e111]:
+          - generic [ref=e113]:
+            - generic [ref=e114]:
+              - navigation "App" [ref=e115]:
+                - button "App Launcher" [ref=e117] [cursor=pointer]:
+                  - generic [ref=e128]: App Launcher
+              - heading "Health Cloud Console" [level=1] [ref=e129]:
+                - generic "Health Cloud Console" [ref=e130]
+            - navigation "Global" [ref=e131]:
+              - link "Accounts" [ref=e133] [cursor=pointer]:
+                - /url: /lightning/o/Account/list?filterName=__Recent
+                - generic [ref=e134]: Accounts
+              - button "Show Navigation Menu" [ref=e137] [cursor=pointer]:
+                - img [ref=e139]
+                - generic [ref=e142]: Show Navigation Menu
+          - navigation "Workspaces" [ref=e144]:
+            - tablist "Workspace tabs for Health Cloud Console" [ref=e585]:
+              - generic [ref=e147]: Press Spacebar to reorder tabs.
+              - 'tab "Account New Account: Person Account" [selected] [ref=e765] [cursor=pointer]':
+                - generic "Account" [ref=e587]:
+                  - generic:
+                    - generic "Account":
+                      - generic:
+                        - generic:
+                          - img
+                        - generic: Account
+                - generic [ref=e588]: "New Account: Person Account"
+              - 'button "Close New Account: Person Account" [ref=e766] [cursor=pointer]':
+                - img [ref=e592]
+                - generic [ref=e595]: "Close New Account: Person Account"
+              - status [ref=e596] [cursor=pointer]
+        - generic [ref=e149]:
+          - generic [ref=e151]:
+            - generic [ref=e598]:
+              - generic [ref=e599]:
+                - generic [ref=e600]:
+                  - generic [ref=e606]:
+                    - generic [ref=e610] [cursor=pointer]:
+                      - heading "Accounts Recently Viewed" [level=1] [ref=e611]:
+                        - generic [ref=e612]: Accounts
+                        - generic [ref=e613]: Recently Viewed
+                      - 'button "Select a List View: Accounts" [ref=e616]':
+                        - img [ref=e618]
+                        - generic [ref=e621]: "Select a List View: Accounts"
+                    - generic "Recently Viewed" [ref=e623]:
+                      - button "This list is pinned." [disabled] [ref=e626] [cursor=pointer]:
+                        - img [ref=e628]
+                        - generic [ref=e631]: This list is pinned.
+                  - list [ref=e633]:
+                    - listitem [ref=e634]:
+                      - button "Show more actions" [ref=e639] [cursor=pointer]:
+                        - generic [ref=e641]:
+                          - generic [ref=e642]:
+                            - img
+                          - generic [ref=e643]: Show more actions
+                - generic [ref=e644]:
+                  - paragraph [ref=e646]:
+                    - generic [ref=e648]:
+                      - status "Recently Viewed" [ref=e649]: 0 items •
+                      - text: Updated a few seconds ago
+                  - generic [ref=e650]:
+                    - generic "Select list display" [ref=e653]:
+                      - button "Select list display" [ref=e654] [cursor=pointer]:
+                        - img [ref=e656]
+                        - img [ref=e660]
+                        - generic [ref=e663]: Select list display
+                    - button "Refresh" [ref=e668] [cursor=pointer]:
+                      - img [ref=e670]
+                      - generic [ref=e673]: Refresh
+                  - generic [ref=e679]:
+                    - generic [ref=e680]: Search this list...
+                    - generic [ref=e681]:
+                      - searchbox "Search this list..." [ref=e682]
+                      - img [ref=e683]
+              - generic [ref=e689]:
+                - generic [ref=e690]:
+                  - checkbox "Select All" [ref=e692]
+                  - generic [ref=e694]: "Sorted by:"
+                  - text: Recently Viewed
+                  - generic [ref=e696]:
+                    - img [ref=e698]
+                    - generic [ref=e701]: Descending
+                  - button "Help" [ref=e705] [cursor=pointer]:
+                    - img [ref=e707]
+                    - generic [ref=e710]: Help
+                - generic [ref=e711]:
+                  - generic [ref=e713]:
+                    - generic:
+                      - grid "Select an item from this list to open it."
+                  - generic [ref=e714]:
+                    - paragraph [ref=e715]:
+                      - generic [ref=e716]: You haven't viewed any Accounts recently.
+                    - paragraph [ref=e717]:
+                      - generic [ref=e718]: Try switching list views.
+            - button "Split view mode" [expanded] [ref=e720] [cursor=pointer]:
+              - img [ref=e722]
+              - generic [ref=e725]: Split view mode
+          - main [ref=e285]:
+            - tabpanel [ref=e726]:
+              - tabpanel [ref=e729]:
+                - generic [ref=e770]:
+                  - 'heading "New Account: Person Account" [level=2] [ref=e772]'
+                  - generic [ref=e774]:
+                    - generic [ref=e775]: "* = Required Information"
+                    - generic [ref=e777]:
+                      - generic [ref=e782]:
+                        - generic [ref=e784]:
+                          - heading "Account Information" [level=3] [ref=e785]:
+                            - generic [ref=e786]: Account Information
+                          - list [ref=e788]:
+                            - generic [ref=e789]:
+                              - generic [ref=e791]:
+                                - listitem [ref=e793]:
+                                  - generic [ref=e794]:
+                                    - generic [ref=e795]: Account Owner
+                                    - generic [ref=e807]: Pawan second
+                                - listitem [ref=e809]:
+                                  - generic [ref=e814]:
+                                    - generic [ref=e815]: Phone
+                                    - textbox "Phone" [active] [ref=e817]
+                              - generic [ref=e819]:
+                                - listitem [ref=e821]:
+                                  - group "Account Name required" [ref=e826]:
+                                    - generic [ref=e827]:
+                                      - text: "*Account Name"
+                                      - generic "required" [ref=e828]
+                                    - generic [ref=e830]:
+                                      - generic [ref=e834]:
+                                        - generic [ref=e836]: Salutation
+                                        - generic [ref=e840]:
+                                          - combobox "Salutation" [ref=e841] [cursor=pointer]:
+                                            - generic [ref=e842]: "--None--"
+                                          - img [ref=e846]
+                                        - status
+                                      - generic [ref=e852]:
+                                        - generic [ref=e853]: First Name
+                                        - textbox "First Name" [ref=e855]
+                                      - generic [ref=e859]:
+                                        - generic [ref=e860]: "*Last Name"
+                                        - textbox "Last Name" [ref=e862]
+                                - listitem [ref=e864]:
+                                  - generic [ref=e869]:
+                                    - generic [ref=e870]: Fax
+                                    - textbox "Fax" [ref=e872]
+                              - generic [ref=e874]:
+                                - listitem [ref=e876]:
+                                  - generic [ref=e881]:
+                                    - generic [ref=e882]: Email
+                                    - textbox "Email" [ref=e884]
+                                - listitem [ref=e886]:
+                                  - generic [ref=e891]:
+                                    - generic [ref=e892]: Website
+                                    - textbox "Website" [ref=e894]
+                        - generic [ref=e896]:
+                          - heading "Additional Information" [level=3] [ref=e897]:
+                            - generic [ref=e898]: Additional Information
+                          - list [ref=e900]:
+                            - generic [ref=e901]:
+                              - generic [ref=e903]:
+                                - listitem [ref=e905]:
+                                  - generic [ref=e912]:
+                                    - generic [ref=e914]: Type
+                                    - generic [ref=e918]:
+                                      - combobox "Type" [ref=e919] [cursor=pointer]:
+                                        - generic [ref=e920]: "--None--"
+                                      - img [ref=e924]
+                                    - status
+                                - listitem [ref=e928]:
+                                  - generic [ref=e934]:
+                                    - generic [ref=e935]: Operating Hours
+                                    - generic [ref=e940]:
+                                      - combobox "Operating Hours" [ref=e943]
+                                      - img [ref=e947]
+                                    - status
+                              - generic [ref=e951]:
+                                - listitem [ref=e953]:
+                                  - generic [ref=e960]:
+                                    - generic [ref=e962]: Industry
+                                    - generic [ref=e966]:
+                                      - combobox "Industry" [ref=e967] [cursor=pointer]:
+                                        - generic [ref=e968]: "--None--"
+                                      - img [ref=e972]
+                                    - status
+                                - listitem [ref=e976]:
+                                  - generic [ref=e981]:
+                                    - generic [ref=e982]: Employees
+                                    - spinbutton "Employees" [ref=e984]
+                              - listitem [ref=e989]:
+                                - generic [ref=e995]:
+                                  - generic [ref=e996]: Annual Revenue
+                                  - spinbutton "Annual Revenue" [ref=e998]
+                        - list [ref=e1002]:
+                          - listitem [ref=e1007]:
+                            - generic [ref=e1011]:
+                              - generic [ref=e1012]: Description
+                              - textbox "Description" [ref=e1014]
+                              - status
+                        - list [ref=e1018]:
+                          - generic [ref=e1021]:
+                            - listitem [ref=e1023]:
+                              - group "Billing Address" [ref=e1028]:
+                                - generic [ref=e1029]: Billing Address
+                                - generic [ref=e1031]:
+                                  - status [ref=e1032]
+                                  - generic [ref=e1036]:
+                                    - generic [ref=e1038]: Billing Country
+                                    - generic [ref=e1042]:
+                                      - combobox "Billing Country" [ref=e1045]: United States
+                                      - img [ref=e1049]
+                                    - status
+                                  - generic [ref=e1053]:
+                                    - generic [ref=e1054]: Billing Street
+                                    - textbox "Billing Street" [ref=e1056]
+                                    - status
+                                  - generic [ref=e1060]:
+                                    - generic [ref=e1061]: Billing City
+                                    - textbox "Billing City" [ref=e1063]
+                                  - generic [ref=e1064]:
+                                    - generic [ref=e1067]:
+                                      - generic [ref=e1068]: Billing Zip/Postal Code
+                                      - textbox "Billing Zip/Postal Code" [ref=e1070]
+                                    - generic [ref=e1073]:
+                                      - generic [ref=e1075]: Billing State/Province
+                                      - generic [ref=e1079]:
+                                        - combobox "Billing State/Province" [ref=e1082]: "--None--"
+                                        - img [ref=e1086]
+                                      - status
+                            - listitem [ref=e1090]:
+                              - group "Shipping Address" [ref=e1095]:
+                                - generic [ref=e1096]: Shipping Address
+                                - generic [ref=e1098]:
+                                  - status [ref=e1099]
+                                  - generic [ref=e1103]:
+                                    - generic [ref=e1105]: Shipping Country
+                                    - generic [ref=e1109]:
+                                      - combobox "Shipping Country" [ref=e1112]: United States
+                                      - img [ref=e1116]
+                                    - status
+                                  - generic [ref=e1120]:
+                                    - generic [ref=e1121]: Shipping Street
+                                    - textbox "Shipping Street" [ref=e1123]
+                                    - status
+                                  - generic [ref=e1127]:
+                                    - generic [ref=e1128]: Shipping City
+                                    - textbox "Shipping City" [ref=e1130]
+                                  - generic [ref=e1131]:
+                                    - generic [ref=e1134]:
+                                      - generic [ref=e1135]: Shipping Zip/Postal Code
+                                      - textbox "Shipping Zip/Postal Code" [ref=e1137]
+                                    - generic [ref=e1140]:
+                                      - generic [ref=e1142]: Shipping State/Province
+                                      - generic [ref=e1146]:
+                                        - combobox "Shipping State/Province" [ref=e1149]: "--None--"
+                                        - img [ref=e1153]
+                                      - status
+                      - generic [ref=e1160]:
+                        - generic "Cancel" [ref=e1161]:
+                          - button "Cancel" [ref=e1166] [cursor=pointer]
+                        - generic "Save & New" [ref=e1167]:
+                          - button "Save & New" [ref=e1172] [cursor=pointer]
+                        - generic "Save" [ref=e1173]:
+                          - button "Save" [ref=e1178] [cursor=pointer]
+  - generic:
+    - status

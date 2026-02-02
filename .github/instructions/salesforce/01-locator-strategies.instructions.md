@@ -1,3 +1,7 @@
+---
+applyTo: src/projects/salesforce*/**/*.json, src/projects/salesforce*/**/tests/**
+---
+
 # Salesforce Locator Strategies
 
 ## ⚠️ CRITICAL: Sibling and Child First Approach

@@ -279,7 +279,7 @@ class POMGeneratorPlaywright:
         py_builder_obj = PyModuleBuilder()
         count = 0
         for pom in self.poms_data:
-            pom_json_obj = POMJsonParser(pom[0])
+            pom_json_obj = POMJsonParser(pom)
             if self.validate_pom(pom_json_obj) and write:
                 self.process_a_pom(pom_json_obj, py_builder_obj, write)
             count += 1

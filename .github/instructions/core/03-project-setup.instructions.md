@@ -1,6 +1,29 @@
+---
+applyTo: src/projects/**, configuration/**
+---
+
 # Project Setup
 
 ## Using Project Scaffold
+
+### ⚠️ CRITICAL: Project Location Rules
+**Projects MUST be created in `src/projects/` folder ONLY**
+
+✅ **CORRECT - Do NOT pass output_dir:**
+```python
+scaffold.get_or_create_project(
+    project_name="my_project",
+    base_url="https://example.com",
+    environment="qa"  # Named parameter for environment config
+)
+# → Creates: src/projects/my_project/
+```
+
+❌ **WRONG - Passing 'qa' as positional arg (output_dir):**
+```python
+scaffold.get_or_create_project("my_project", "https://example.com", "qa")
+# → Creates: qa/my_project/ (WRONG LOCATION!)
+```
 
 ### Recommended: Get or Create Project
 **ALWAYS use `get_or_create_project()`** - handles existing projects safely:
@@ -10,11 +33,11 @@ from collab.ui.utils.project_scaffold import ProjectScaffold
 
 scaffold = ProjectScaffold()
 
-# Safe: Returns existing project or creates new one
+# Safe: Returns existing project or creates new one in src/projects/
 project_path, info = scaffold.get_or_create_project(
     project_name="my_project",
     base_url="https://example.com",
-    environment="qa"
+    environment="qa"  # This is environment config, NOT folder location
 )
 
 # Check what happened
@@ -46,13 +69,13 @@ print(f"Step Definitions: {info.step_def_count}")
 
 ### CLI Usage
 ```bash
-# Check if project exists
+# Check if project exists (creates in src/projects/ by default)
 python -m collab.ui.utils.project_scaffold.scaffold_manager info my_project
 
-# Get or create (recommended)
+# Get or create (recommended) - creates in src/projects/ folder
 python -m collab.ui.utils.project_scaffold.scaffold_manager get-or-create my_project https://example.com
 
-# Create new (fails if exists)
+# Create new (fails if exists) - creates in src/projects/ folder
 python -m collab.ui.utils.project_scaffold.scaffold_manager create my_project https://example.com
 
 # Force create (overwrites config files only)
@@ -67,7 +90,8 @@ python -m collab.ui.utils.project_scaffold.scaffold_manager add-environment src/
 |--------|---------|-------------|
 | project_name | Required | Project directory name |
 | base_url | Required | Application URL |
-| environment | qa | Environment config name |
+| output_dir | None (src/projects/) | ⚠️ Do NOT set - leave as None for src/projects/ |
+| environment | qa | Environment config name (NOT folder location!) |
 | browser_type | chromium | Browser (chromium, firefox, webkit) |
 | headless | false | Headless mode |
 | slow_mo | 500 | Slow motion delay (ms) |

@@ -1,3 +1,7 @@
+---
+applyTo: src/projects/**/pagejsons_playwright/**/*.json
+---
+
 # Page JSON Format
 
 ## ⚠️ NO COPYING FROM OTHER PROJECTS
