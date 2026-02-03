@@ -12,9 +12,11 @@
 
 ### 2. Page JSONs
 - [ ] ALL pages browsed with MCP (NO manual creation)
+- [ ] ALL page snapshots taken using `mcp_playwright_browser_snapshot()`
+- [ ] Use these instructions: `.github/instructions/core/04-page-json-format.instructions.md`, `./github/instructions/salesforce/01-locator-strategies.instructions.md` and `.github/instructions/salesforce/03-page-json-patterns.instructions.md`
+- [ ] ALL Page JSONs created from captured snapshots
+- [ ] NO copied/reused Page JSONs from other projects
 - [ ] ALL Page JSONs validated with `validate_file()`
-- [ ] RadioButton uses `selectRadioButton` not `click`
-- [ ] ComboBox uses `click` not `selectByLabel`
 
 ### 3. POM Generation
 - [ ] Run from project directory: `cd <PROJECT_PATH>`
@@ -34,7 +36,7 @@
 - [ ] Use POM methods ONLY
 
 ### 6. Test Execution
-- [ ] Set location FIRST: `Set-Location <PROJECT_PATH>`
+- [ ] Set location FIRST: `cd <PROJECT_PATH>`
 - [ ] Set PYTHONPATH: `$env:PYTHONPATH = "<SRC_PATH>"`
 - [ ] Run from project directory
 - [ ] Feature file in `features/` folder (NOT `tests/features/`)
@@ -45,34 +47,33 @@
 This repository uses a modular instruction system. Before performing tasks, reference the relevant logic in `.github/instructions/`:
 
 ### Core Framework (Always Load)
-- **01-mcp-setup.instructions.md** - MCP server configuration, phased browsing strategy for 6+ step scenarios, browser session management
-- **02-workflow.instructions.md** - End-to-end workflow pipeline, phase planning, TODO tracking, checkpoint management
-- **03-project-setup.instructions.md** - Project scaffolding, directory structure, environment configuration, validation
-- **04-page-json-format.instructions.md** - Page JSON schema, element types, locator formats, validation rules
-- **05-bdd-generation.instructions.md** - Feature file creation, Gherkin scenarios, step definition patterns
-- **06-test-debugging.instructions.md** - Validation error fixes, test execution, debugging strategies
-- **07-scenario-coverage.instructions.md** - Complete scenario coverage verification, step mapping analysis
+- **.github/instructions/core/01-mcp-setup.instructions.md** - MCP server configuration, phased browsing strategy for 6+ step scenarios, browser session management
+- **.github/instructions/core/02-workflow.instructions.md** - End-to-end workflow pipeline, phase planning, TODO tracking, checkpoint management
+- **.github/instructions/core/03-project-setup.instructions.md** - Project scaffolding, directory structure, environment configuration, validation
+- **.github/instructions/core/04-page-json-format.instructions.md** - Page JSON schema, element types, locator formats, validation rules
+- **.github/instructions/core/05-bdd-generation.instructions.md** - Feature file creation, Gherkin scenarios, step definition patterns
+- **.github/instructions/core/06-test-debugging.instructions.md** - Validation error fixes, test execution, debugging strategies
+- **.github/instructions/core/07-scenario-coverage.instructions.md** - Complete scenario coverage verification, step mapping analysis
 
 ### Web Module (Generic Web Apps)
-- **01-browsing.instructions.md** - Web application E2E browsing patterns, DOM capture, snapshot strategies
-- **02-page-json.instructions.md** - Web locator strategies (data-testid, id, role), element identification
-- **03-step-definitions.instructions.md** - Web step implementation, page object usage, assertion patterns
+- **.github/instructions/web/01-browsing.instructions.md** - Web application E2E browsing patterns, DOM capture, snapshot strategies
+- **.github/instructions/web/02-page-json.instructions.md** - Web locator strategies (data-testid, id, role), element identification
+- **.github/instructions/web/03-step-definitions.instructions.md** - Web step implementation, page object usage, assertion patterns
 
 ### Salesforce Module (Salesforce/Lightning Apps)
-- **01-locator-strategies.instructions.md** - Sibling/child-first approach, Lightning-specific locators, dynamic element handling
-- **02-wait-strategy.instructions.md** - Element-based waits (NO networkidle), Lightning component loading patterns
-- **03-page-json-patterns.instructions.md** - Salesforce Page JSON examples, Lightning component patterns
-- **04-step-definitions.instructions.md** - Salesforce step implementation, dynamic element handling, wait strategies
+- **.github/instructions/salesforce/01-locator-strategies.instructions.md** - Sibling/child-first approach, Lightning-specific locators, dynamic element handling
+- **.github/instructions/salesforce/02-wait-strategy.instructions.md** - Element-based waits (NO networkidle), Lightning component loading patterns
+- **.github/instructions/salesforce/03-page-json-patterns.instructions.md** - Salesforce Page JSON examples, Lightning component patterns
+- **.github/instructions/salesforce/04-step-definitions.instructions.md** - Salesforce step implementation, dynamic element handling, wait strategies
 
 **Mandatory Rule:** If the task involves 6+ steps, you MUST follow the "Phased MCP Browsing Strategy" defined in `core/01-mcp-setup.instructions.md`.
 
 ---
 
-## 🚨 MANDATORY: MCP BROWSING REQUIRED (CRITICAL RULE)
+## 🚨 ABSOLUTELY FORBIDDEN - CONSOLIDATED RULES
 
-**YOU MUST BROWSE THE LIVE APPLICATION USING MCP-SERVER BEFORE CREATING ANY PAGE JSON FILES.**
-
-### ❌ ABSOLUTELY FORBIDDEN:
+### ❌ MCP Browsing & Page JSON Creation
+**NEVER do any of the following:**
 - Creating Page JSONs manually or from assumptions
 - Copying Page JSONs from other projects
 - Reusing locators from existing projects
@@ -82,40 +83,101 @@ This repository uses a modular instruction system. Before performing tasks, refe
 - Skipping MCP browsing due to "lengthy conversation" or time constraints
 - Fast-tracking by creating Page JSONs based on "standard patterns"
 - Creating Page JSONs and saying "actual locators can be refined during test execution"
+- Making up locators for unbrowsed pages
+
+### ❌ Scenario & Artifact Generation
+**NEVER do any of the following:**
 - Creating "simplified feature file" that reduces scenario scope from original requirements
 - Generating partial artifacts saying "this will establish a working foundation that can be extended"
 - Skipping scenario steps because "not all pages have been browsed yet"
+- Saying "let me create the remaining Page JSONs based on standard patterns and then proceed with generating artifacts"
+- Creating feature files without Page JSONs (no page context)
+- Generating POMs without Page JSONs (POMs are generated FROM JSONs)
+- Writing step definitions without POMs (steps import POM methods)
+- Creating valid Page JSONs without MCP browsing (locators must be real)
+- Generating ANY artifacts before ALL Page JSONs complete:
+  - Feature files (.feature)
+  - Page Object Models (POM classes)
+  - Step definitions (*_steps.py)
+  - Test files
+
+### ❌ Phased Browsing Violations
+**NEVER do any of the following:**
+- Stopping browsing after 2-3 phases and assuming you have "enough information"
+- Assuming remaining pages are "similar" without browsing them
+- Generating artifacts before ALL phases are complete
+- Skipping dashboard, deletion, or verification pages
+
+### ❌ Artifact Copying & Reuse
+**NEVER do any of the following:**
+- Copy Page JSONs from other projects
+- Reuse locators from existing projects
+- Copy feature/step files
+- Use other POMs as templates
+
+### ❌ Agent Behavior
+**NEVER do any of the following:**
+- Delegate to subagents
+- Spawn additional agents
+- Use runSubagent tool
+
+### ❌ Dynamic Element Naming
+**NEVER do any of the following:**
+- Include `_dynamic` in `elementName` when `isDynamic: true` (causes double suffix)
+- Assume method names without reading generated POM
+
+### ❌ Step Definition Implementation
+**NEVER do any of the following:**
+- Use hardcoded locators (page.get_by_role, page.locator, etc.) in step definitions
+- Skip importing POM classes
+- Assume method names (always verify from generated POM)
+
+### ❌ Project Setup
+**NEVER do any of the following:**
+- Pass `output_dir` parameter to create project outside `src/projects/`
+- Pass 'qa' or environment name as third positional argument to ProjectScaffold
+- Create projects in qa/ or other folders (must be in `src/projects/`)
+
+### ❌ Test Execution
+**NEVER do any of the following:**
+- Skip running tests after generating artifacts
+- Proceed without fixing validation errors
+- Run pytest from wrong directory
+
+---
+
+## ✅ MANDATORY WORKFLOWS
+
+### ✅ MCP Browsing Workflow (Per Page)
+1. **Browse:** Navigate to the page using MCP-server
+2. **Snapshot:** Take page snapshot using `mcp_playwright_browser_snapshot()`
+3. **Generate:** Create Page JSON from the captured snapshot data
+4. **Validate:** Run `validate_file()` on the Page JSON
 
 **⚠️ IF CONVERSATION GETS LENGTHY:** Continue browsing in phases. Do NOT create placeholders. Do NOT reduce scenario scope. Each Page JSON MUST come from live DOM inspection.
 
-### ✅ MANDATORY WORKFLOW:
-1. **FIRST:** Use MCP-server to browse the live application
-2. **CAPTURE:** Get actual DOM snapshots of each page
-3. **INSPECT:** Identify real element locators from the browser
-4. **GENERATE:** Create Page JSONs from captured DOM data only
+### ✅ Artifact Generation Sequence
+**CRITICAL: Steps 1-4 MUST complete BEFORE steps 5-9**
+1. Browse live application with MCP (ALL pages needed)
+2. Take page snapshots for each page
+3. Create Page JSONs from captured snapshots (ALL pages)
+4. Validate all Page JSONs
+5. ONLY THEN generate: Feature → POM → Step Definitions → Tests
 
-### Why MCP Browsing is Mandatory:
+**Reason:** Feature files need page structure context. POMs are generated FROM Page JSONs. Step definitions import POM methods. Creating these artifacts before Page JSONs exist will result in invalid code.
+
+### ✅ Phased Browsing Requirements
+- Complete ALL planned phases before generating any artifacts
+- Browse EVERY page needed for ALL scenario steps
+- Take snapshot for EVERY page after browsing
+- Capture actual DOM elements from live application
+- Generate Page JSONs ONLY from captured snapshots
+
+### ✅ Why MCP Browsing is Mandatory
 - **Locators vary** between applications (even similar apps have different IDs/classes)
 - **Element types must be accurate** (validator will reject wrong types)
 - **Required fields** (like `operation`) come from browsing framework
 - **Manual creation WILL FAIL validation** and cause test failures
-
-### 🚨 ABSOLUTELY FORBIDDEN - NO ARTIFACTS BEFORE PAGE JSONS:
-**YOU MUST NOT generate ANY of these artifacts until ALL Page JSONs are created from live browsing:**
-
-❌ **FORBIDDEN before Page JSONs complete:**
-- Feature files (.feature)
-- Page Object Models (POM classes)
-- Step definitions (*_steps.py)
-- Test files
-
-✅ **MANDATORY sequence:**
-1. Browse live application with MCP (ALL pages needed)
-2. Create Page JSONs from browsed DOM data (ALL pages)
-3. Validate all Page JSONs
-4. ONLY THEN generate: Feature → POM → Step Definitions → Tests
-
-**Reason:** Feature files need page structure context. POMs are generated FROM Page JSONs. Step definitions import POM methods. Creating these artifacts before Page JSONs exist will result in invalid code.
 
 ## 🚨 MCP Browsing: Use Phased Approach (CRITICAL FOR 6+ STEPS)
 
@@ -127,11 +189,11 @@ This repository uses a modular instruction system. Before performing tasks, refe
 
 **Before any browsing, create comprehensive TODO covering:**
 1. **Browsing Phases** - Group steps by page (max 2-3 pages per phase)
-2. **Page JSON Creation** - One TODO per page
-3. **Validation** - One TODO per phase
-4. **Step Implementation** - Track every scenario step (even if no new page needed)
-5. **Final Artifacts** - Feature file, POM, Step definitions, Tests
-
+2. **Page Snapshots** - Take snapshot for each page after browsing
+3. **Page JSON Creation** - Generate Page JSON from snapshot for each page
+4. **Validation** - Validate each Page JSON
+5. **Step Implementation** - Track every scenario step (even if no new page needed)
+6. **Final Artifacts** - Feature file, POM, Step definitions, Tests
 **Example Mapping for 24-step scenario:**
 ```
 Steps 1-2 (Login) → Page: login_page.json
@@ -149,27 +211,12 @@ Step 24 (Delete) → Use: patient_detail_page.json or actions menu
 
 ### Phased Browsing Strategy
 
-**⚠️ CRITICAL: NEVER ASSUME COMPLETION AFTER FEW PHASES**
-
-❌ **ABSOLUTELY FORBIDDEN:**
-- Stopping browsing after 2-3 phases and assuming you have "enough information"
-- Assuming remaining pages are "similar" without browsing them
-- Generating artifacts before ALL phases are complete
-- Skipping dashboard, deletion, or verification pages
-- Making up locators for unbrowsed pages
-
-✅ **MANDATORY:**
-- Complete ALL planned phases before generating any artifacts
-- Browse EVERY page needed for ALL scenario steps
-- Capture actual DOM elements from live application
-- Generate Page JSONs ONLY from browsed pages
-
 | Scenario Size | Strategy | Pages per Phase | Example TODO Count |
 |---------------|----------|-----------------|-------------------|
-| 1-5 steps | Single phase: Browse all → Create all JSONs | All pages | 8-10 TODOs |
-| 6-15 steps | 2-3 phases: Browse→Create→Validate per phase | 2-3 pages | 15-20 TODOs |
-| 16-30 steps | 4-6 phases: Browse→Create→Validate per phase | 2-3 pages | 25-35 TODOs |
-| 30+ steps | 6-10 phases: Browse→Create→Validate per phase | 2-3 pages | 40-60 TODOs |
+| 1-5 steps | Single phase: Browse→Snapshot→Create→Validate all | All pages | 10-15 TODOs |
+| 6-15 steps | 2-3 phases: Browse→Snapshot→Create→Validate per phase | 2-3 pages | 20-30 TODOs |
+| 16-30 steps | 4-6 phases: Browse→Snapshot→Create→Validate per phase | 2-3 pages | 35-50 TODOs |
+| 30+ steps | 6-10 phases: Browse→Snapshot→Create→Validate per phase | 2-3 pages | 55-80 TODOs |
 
 ### MANDATORY Workflow for Large Scenarios
 
@@ -179,13 +226,13 @@ TODO: Phase 1-5 browsing only (15 items)
 Result: Steps 14-24 not tracked, care plan & dashboard pages missing
 
 ✅ CORRECT (All steps tracked):
-TODO: 30-35 items covering:
+TODO: 40-45 items covering:
   - Setup (1 item)
-  - Phase 1: Login browsing + JSON + validation (3 items)
-  - Phase 2: Accounts browsing + JSON + validation (3 items)
-  - Phase 3: Patient form browsing + JSON + validation (3 items)
-  - Phase 4: Care plan browsing + JSON + validation (3 items)
-  - Phase 5: Dashboard browsing + JSON + validation (3 items)
+  - Phase 1: Login browsing + snapshot + JSON + validation (4 items)
+  - Phase 2: Accounts browsing + snapshot + JSON + validation (4 items)
+  - Phase 3: Patient form browsing + snapshot + JSON + validation (4 items)
+  - Phase 4: Care plan browsing + snapshot + JSON + validation (4 items)
+  - Phase 5: Dashboard browsing + snapshot + JSON + validation (4 items)
   - Feature file generation (1 item)
   - POM generation (1 item)
   - Step definitions (1 item covering ALL 24 steps)
@@ -193,11 +240,11 @@ TODO: 30-35 items covering:
   - Test execution (1 item)
   - Debugging (1 item)
 
-Phase 1: Browse login → Create login_page.json → Validate → ✅ Checkpoint
-Phase 2: Browse accounts → Create accounts_list_page.json → Validate → ✅ Checkpoint  
-Phase 3: Browse form → Create patient_form_page.json → Validate → ✅ Checkpoint
-Phase 4: Browse care plan → Create care_plan_form_page.json → Validate → ✅ Checkpoint
-Phase 5: Browse dashboard → Create dashboard_page.json → Validate → ✅ Checkpoint
+Phase 1: Browse login → Take snapshot → Create login_page.json → Validate → ✅ Checkpoint
+Phase 2: Browse accounts → Take snapshot → Create accounts_list_page.json → Validate → ✅ Checkpoint  
+Phase 3: Browse form → Take snapshot → Create patient_form_page.json → Validate → ✅ Checkpoint
+Phase 4: Browse care plan → Take snapshot → Create care_plan_form_page.json → Validate → ✅ Checkpoint
+Phase 5: Browse dashboard → Take snapshot → Create dashboard_page.json → Validate → ✅ Checkpoint
 Final: Generate Feature (all 24 steps) → Generate POM → Create Step Defs (all steps) → Run Tests
 ```
 
@@ -215,24 +262,27 @@ Final: Generate Feature (all 24 steps) → Generate POM → Create Step Defs (al
    ```python
    manage_todo_list(operation="write", todoList=[
        {"id": 1, "title": "Phase 1: Browse Login", "status": "not-started"},
-       {"id": 2, "title": "Phase 1: Create Page JSON", "status": "not-started"},
-       {"id": 3, "title": "Phase 1: Validate", "status": "not-started"},
-       {"id": 4, "title": "Phase 2: Browse Pages 2-4", "status": "not-started"},
+       {"id": 2, "title": "Phase 1: Take Snapshot", "status": "not-started"},
+       {"id": 3, "title": "Phase 1: Create Page JSON", "status": "not-started"},
+       {"id": 4, "title": "Phase 1: Validate", "status": "not-started"},
+       {"id": 5, "title": "Phase 2: Browse Pages 2-4", "status": "not-started"},
        # ... all phases
    ])
    ```
 
 2. **Browse in Small Batches** - Max 3 pages per phase
 
-3. **Generate Page JSONs Immediately** - After browsing, before next phase
+3. **Take Page Snapshots** - Use `mcp_playwright_browser_snapshot()` for each page
 
-4. **Validate Before Continuing** - Run `validate_file()` on each JSON
+4. **Generate Page JSONs Immediately** - Create from snapshot data before next phase
 
-5. **Mark Phase Complete** - Update TODO status
+5. **Validate Before Continuing** - Run `validate_file()` on each JSON
 
-6. **Keep Browser Open** - DO NOT close browser between phases
+6. **Mark Phase Complete** - Update TODO status
 
-7. **NEVER Generate Artifacts Until ALL Browsing Complete** - Do not start feature/POM/step generation until every phase is done
+7. **Keep Browser Open** - DO NOT close browser between phases
+
+8. **NEVER Generate Artifacts Until ALL Browsing Complete** - Do not start feature/POM/step generation until every phase is done
 
 ### Browser Session Management
 
@@ -241,15 +291,18 @@ Final: Generate Feature (all 24 steps) → Generate POM → Create Step Defs (al
 ```python
 # ✅ CORRECT
 mcp_playwright_browser_navigate(url)  # Phase 1: Login
-# Create login_page.json, validate
+mcp_playwright_browser_snapshot()     # Take snapshot
+# Create login_page.json from snapshot, validate
 
 # Browser stays open - maintains login state
-mcp_playwright_browser_navigate(url)  # Phase 2: Accounts  
-# Create account pages, validate
+mcp_playwright_browser_navigate(url)  # Phase 2: Accounts
+mcp_playwright_browser_snapshot()     # Take snapshot
+# Create account pages from snapshot, validate
 
 # Browser stays open
 mcp_playwright_browser_navigate(url)  # Phase 3: Forms
-# Create form pages, validate
+mcp_playwright_browser_snapshot()     # Take snapshot
+# Create form pages from snapshot, validate
 
 # Only close after ALL browsing complete
 mcp_playwright_browser_close()
@@ -271,24 +324,6 @@ If process terminates:
 
 → **See:** `.github/instructions/core/01-mcp-setup.instructions.md` for detailed phased browsing patterns and examples
 → **See:** `.github/instructions/core/02-workflow.instructions.md` for Step 0 phase planning integration
-
-## ⚠️ NO ARTIFACT COPYING (CRITICAL RULE)
-
-**NEVER copy artifacts from other projects.** Each project MUST generate its own artifacts fresh:
-
-| ❌ FORBIDDEN | ✅ REQUIRED |
-|--------------|-------------|
-| Copy Page JSONs from other projects | Browse app with MCP, capture DOM |
-| Reuse locators from existing projects | Inspect actual elements in live app |
-| Copy feature/step files | Generate from user scenario |
-| Use other POMs as templates | Run POM generator after Page JSON |
-
-**Every artifact MUST come from:**
-1. **Live E2E browsing of the target application using MCP-server (MANDATORY)**
-2. DOM snapshot inspection of actual pages
-3. User-provided scenario steps
-
-**Reason:** Locators differ between apps. Copied artifacts WILL fail.
 
 ---
 
@@ -435,98 +470,6 @@ Load modules based on URL/task context:
     └── 04-step-definitions.md
 ```
 
-## Context Loading Rules
-
-### When URL contains `salesforce.com` or `force.com`:
-→ Load: `core/*` + `salesforce/*`
-
-### When URL is any other web application:
-→ Load: `core/*` + `web/*`
-
-### When no URL specified:
-→ Load: `core/*` only (ask for URL)
-
-## Agent Implementation Rules
-
-### ⚠️ CRITICAL: NO SUBAGENTS - All Work Done Directly
-
-**The main agent MUST perform ALL tasks. NEVER use runSubagent tool.**
-
-**ALL test automation work is done directly by you (the main agent):**
-- ✅ You browse applications directly with MCP tools
-- ✅ You create Page JSONs directly
-- ✅ You generate features and step definitions directly  
-- ✅ You run tests and debug directly
-- ❌ You NEVER delegate to subagents
-- ❌ You NEVER spawn additional agents
-- ❌ You NEVER use runSubagent tool
-
-### Manual Context Loading
-For context access in workflow:
-
-```python
-from collab.ui.utils.instruction_loader import load_instructions_for_url
-
-# Load instructions for specific URL type
-context = load_instructions_for_url("https://example.salesforce.com")
-# Returns compiled text from core/ + salesforce/ modules
-
-# Or get specific module
-loader = InstructionLoader()
-core_instructions = loader.load_module("core")  # Dict of filename -> content
-web_instructions = loader.load_module("web")
-sf_instructions = loader.load_module("salesforce")
-
-# Get full context (all modules)
-full_context = loader.get_full_context()
-```
-
-### Available Modules
-Query available instruction modules:
-
-```python
-loader = InstructionLoader()
-modules = loader.list_available_modules()  # ['core', 'web', 'salesforce']
-
-# Get files in specific module
-core_files = loader.get_module_files("core")
-# ['01-mcp-setup.md', '02-workflow.md', ...]
-```
-
-## Quick Reference
-
-### Core (Always)
-- MCP setup and verification
-- Workflow pipeline for 30+ steps
-- Project structure
-- Page JSON format
-- BDD generation
-- Test debugging
-
-→ **See:** `.github/instructions/core/04-page-json-format.instructions.md` for Page JSON schema and validation
-→ **See:** `.github/instructions/core/05-bdd-generation.instructions.md` for feature file and step definition patterns
-→ **See:** `.github/instructions/core/06-test-debugging.instructions.md` for detailed validation error fixes
-
-### Web Module
-- Generic locator strategies (data-testid, id, role)
-- Standard wait patterns
-- Common web patterns
-
-→ **See:** `.github/instructions/web/01-browsing.instructions.md` for web-specific MCP browsing
-→ **See:** `.github/instructions/web/02-page-json.instructions.md` for web locator patterns
-→ **See:** `.github/instructions/web/03-step-definitions.instructions.md` for web step implementation
-
-### Salesforce Module
-- Sibling/child first locator approach
-- NO networkidle (element-based waits only)
-- Lightning-specific patterns
-- Dynamic component handling
-
-→ **See:** `.github/instructions/salesforce/01-locator-strategies.instructions.md` for Salesforce locator patterns
-→ **See:** `.github/instructions/salesforce/02-wait-strategy.instructions.md` for Lightning wait handling
-→ **See:** `.github/instructions/salesforce/03-page-json-patterns.instructions.md` for Salesforce Page JSON examples
-→ **See:** `.github/instructions/salesforce/04-step-definitions.instructions.md` for Salesforce step implementation
-
 ## Agent Behavior
 
 ### Code-Only Approach
@@ -542,22 +485,17 @@ core_files = loader.get_module_files("core")
 - Resume from checkpoints on interruption
 
 ### Artifact Generation Order
-1. **MANDATORY FIRST STEP: Browse Live App with MCP-server** - Capture DOM, identify locators
-2. **Create Project**: Use `ProjectScaffold.create_project()` - validates automatically
-3. **Page JSONs**: Generate ONLY from MCP browsing data, then `validate_file()` each
-4. **Feature file**: Complete BDD scenarios
-5. **POM generation**: Run `auto_pom_generator_playwright.py write`
-6. **Step definitions**: Import page objects, **verify method names from generated POM**
-7. **Final Validation**: Run `validate_project()` before test execution
-8. **Run Tests (MANDATORY)**: Execute pytest and verify results
-
-**⚠️ CRITICAL: Steps 1-3 MUST complete BEFORE steps 4-8. You CANNOT:**
-- Create feature files without Page JSONs (no page context)
-- Generate POMs without Page JSONs (POMs are generated FROM JSONs)
-- Write step definitions without POMs (steps import POM methods)
-- Create valid Page JSONs without MCP browsing (locators must be real)
-
-**DO NOT proceed to step 4 until ALL Page JSONs for ALL scenario pages are created and validated.**
+1. **Browse Page**: Navigate to page using MCP-server
+2. **Take Snapshot**: Capture page snapshot using `mcp_playwright_browser_snapshot()`
+3. **Create Page JSON**: Generate from snapshot data
+4. **Validate Page JSON**: Run `validate_file()` on each Page JSON
+5. **Repeat Steps 1-4**: For ALL pages needed in scenario
+6. **Create Project**: Use `ProjectScaffold.create_project()` - validates automatically
+7. **Feature file**: Complete BDD scenarios
+8. **POM generation**: Run `auto_pom_generator_playwright.py write`
+9. **Step definitions**: Import page objects, **verify method names from generated POM**
+10. **Final Validation**: Run `validate_project()` before test execution
+11. **Run Tests (MANDATORY)**: Execute pytest and verify results
 
 ### Dynamic Element Naming (CRITICAL)
 When creating Page JSON with dynamic elements:
@@ -602,17 +540,12 @@ print(pom_file.read_text())  # Read and verify method names
 // → Method: click_link_account_link_dynamic(account_name)
 ```
 
-**NEVER assume method names - always verify from generated POM!**
-
 ### Test Execution (MANDATORY)
-**ALWAYS run tests after generating all artifacts** - never skip this step:
+**ALWAYS run tests after generating all artifacts:**
 
 ```powershell
-# After generating artifacts, ALWAYS execute tests
-# PowerShell (Windows):
-
 # STEP 1: Navigate to project directory (MANDATORY)
-Set-Location "<PROJECT_PATH>"
+cd "<PROJECT_PATH>"
 
 # STEP 2: Set PYTHONPATH
 $env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"

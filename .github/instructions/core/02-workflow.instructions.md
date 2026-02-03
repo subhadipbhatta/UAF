@@ -1,5 +1,7 @@
 ---
 applyTo: src/projects/**/tests/**, src/projects/**/features/**, src/projects/**/pagejsons_playwright/**
+description: This file defines the complete workflow pipeline for using MCP to create automated test artifacts, including critical rules and step-by-step instructions.
+name: Workflow Pipeline Instructions
 ---
 
 # Workflow Pipeline

@@ -1,6 +1,5 @@
 ---
-applyTo: src/projects/**/pagejsons_playwright/**/*.json
-exclude: src/projects/salesforce*/**
+applyTo: src/projects/Project*/pagejsons_playwright/**/*.json
 ---
 
 # Web Page JSON Creation
