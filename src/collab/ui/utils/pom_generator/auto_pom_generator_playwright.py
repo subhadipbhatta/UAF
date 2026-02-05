@@ -273,7 +273,12 @@ class POMGeneratorPlaywright:
 
         # getting json data dump for all files
         for file in self.json_files:
-            self.poms_data.append(self.get_json_data_dump(file))
+            dump = self.get_json_data_dump(file)
+            # Handle array format - extract first element if it's a list
+            if isinstance(dump, list) and len(dump) > 0:
+                self.poms_data.append(dump[0])
+            else:
+                self.poms_data.append(dump)
 
         # creating POMJson Parser object for each pom data and processing it
         py_builder_obj = PyModuleBuilder()

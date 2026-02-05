@@ -1,0 +1,68 @@
+{
+  "pageName": "OpportunitiesListPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "btn_new",
+      "elementType": "Button",
+      "locatorIdentifierType": "css_selector",
+      "locatorIdentifierValue": "button[name='New']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "waitAction": {"type": "wait_for_visible", "timeout": 30000},
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "heading_opportunities",
+      "elementType": "Label",
+      "locatorIdentifierType": "css_selector",
+      "locatorIdentifierValue": "h1:has-text('Opportunities')",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "waitAction": {"type": "wait_for_visible", "timeout": 30000},
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tb_search_list",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "css_selector",
+      "locatorIdentifierValue": "input[placeholder='Search this list...']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "waitAction": {"type": "wait_for_visible", "timeout": 30000},
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_refresh",
+      "elementType": "Button",
+      "locatorIdentifierType": "css_selector",
+      "locatorIdentifierValue": "button[title='Refresh']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "waitAction": {"type": "wait_for_visible", "timeout": 30000},
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "link_opportunity_name",
+      "elementType": "Link",
+      "locatorIdentifierType": "css_selector",
+      "locatorIdentifierValue": "a[title='${opportunity_name}']",
+      "elementActionMethods": "click,getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "waitAction": {"type": "wait_for_visible", "timeout": 30000},
+      "isDynamic": true,
+      "dynamicParameter": "opportunity_name"
+    }
+  ]
+}

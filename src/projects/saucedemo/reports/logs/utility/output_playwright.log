@@ -119,3 +119,9 @@
 26/01/26 05:31:27 PM: INFO: py_pom_writer: Line:557 Preserving custom methods from existing file: C:\Users\PawanKumarSingh\demo\hcsc_simplified\src\projects\saucedemo\pageobjects\pw_pages\LoginPage.py
 26/01/26 05:31:27 PM: INFO: py_pom_writer: Line:573 -- Playwright Pom processed and created : C:\Users\PawanKumarSingh\demo\hcsc_simplified\src\projects\saucedemo\pageobjects\pw_pages\LoginPage.py:-- (custom methods preserved)
 26/01/26 05:31:27 PM: INFO: process_all_poms: Line:269 --- Processing completed for 6 Playwright POM object(s) with combined Actions and Verifications. --- 
+04/02/26 09:46:25 PM: INFO: get_json_data_dump: Line:619 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo\pagejsons_playwright\cart_page.json Reading Playwright Json Files Data ########
+04/02/26 09:46:25 PM: INFO: get_json_data_dump: Line:619 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo\pagejsons_playwright\checkout_complete_page.json Reading Playwright Json Files Data ########
+04/02/26 09:46:25 PM: INFO: get_json_data_dump: Line:619 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo\pagejsons_playwright\checkout_info_page.json Reading Playwright Json Files Data ########
+04/02/26 09:46:25 PM: INFO: get_json_data_dump: Line:619 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo\pagejsons_playwright\checkout_overview_page.json Reading Playwright Json Files Data ########
+04/02/26 09:46:25 PM: INFO: get_json_data_dump: Line:619 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo\pagejsons_playwright\inventory_page.json Reading Playwright Json Files Data ########
+04/02/26 09:46:25 PM: INFO: get_json_data_dump: Line:619 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo\pagejsons_playwright\login_page.json Reading Playwright Json Files Data ########

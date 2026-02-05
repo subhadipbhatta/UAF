@@ -4,6 +4,8 @@
 env/
 venv/
 collab/ui/temp/*
+# Browser profile for persistent sessions (contains authentication data)
+.browser_profile/
 ### Python template
 # Byte-compiled / optimized / DLL files
 __pycache__/
