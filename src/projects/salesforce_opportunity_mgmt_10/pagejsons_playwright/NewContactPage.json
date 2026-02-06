@@ -1,0 +1,85 @@
+{
+  "pageName": "NewContactPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "tb_first_name",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@name='firstName']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tb_last_name",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@name='lastName']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tb_email",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@name='Email']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tb_phone",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@name='Phone']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tb_account_search",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[contains(@placeholder, 'Search Accounts')]",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "opt_account_value",
+      "elementType": "Option",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//lightning-base-combobox-item[contains(@data-value, '${account_name}')]",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "account_name"
+    },
+    {
+      "elementName": "btn_save",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@name='SaveEdit' and contains(@class, 'slds-button')]",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}

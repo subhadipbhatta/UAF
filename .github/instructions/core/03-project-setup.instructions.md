@@ -4,6 +4,68 @@ applyTo: src/projects/**, configuration/**
 
 # Project Setup
 
+## Configuration Templates (Preferred Method)
+
+### ⚠️ ALWAYS USE TEMPLATES FIRST
+
+**CRITICAL**: Use pre-tested configuration templates from `configuration/templates/` instead of generating files from scratch.
+
+### Template Files Available
+
+| Template | Copy To | Purpose |
+|----------|---------|---------|
+| `logger.ini.template` | `src/projects/<project>/configuration/common/logger.ini` | Logging configuration |
+| `pytest.ini.template` | `src/projects/<project>/pytest.ini` | Pytest runner config |
+| `config.ini.template` | `src/projects/<project>/configuration/common/config.ini` | Common settings |
+| `qa.ini.template` | `src/projects/<project>/configuration/environments/qa.ini` | QA environment |
+| `conftest.py.template` | `src/projects/<project>/tests/conftest.py` | Pytest fixtures |
+
+### Quick Setup Steps
+
+1. **Create project directories**:
+```bash
+mkdir -p src/projects/<project_name>/configuration/common
+mkdir -p src/projects/<project_name>/configuration/environments
+mkdir -p src/projects/<project_name>/tests
+```
+
+2. **Copy template files**:
+```bash
+# From configuration/templates/ to project directories
+cp configuration/templates/logger.ini.template src/projects/<project>/configuration/common/logger.ini
+cp configuration/templates/pytest.ini.template src/projects/<project>/pytest.ini
+cp configuration/templates/config.ini.template src/projects/<project>/configuration/common/config.ini
+cp configuration/templates/qa.ini.template src/projects/<project>/configuration/environments/qa.ini
+cp configuration/templates/conftest.py.template src/projects/<project>/tests/conftest.py
+```
+
+3. **Customize project-specific values**:
+   - Update credentials in `config.ini`
+   - Modify Salesforce org details in `qa.ini`
+   - Adjust timeouts if needed
+
+4. **Verify files are not empty**:
+```python
+# Always verify after copying
+assert Path("src/projects/<project>/configuration/common/logger.ini").stat().st_size > 0
+```
+
+### Benefits of Using Templates
+
+- ✅ **Pre-tested**: Templates are verified working configurations
+- ✅ **Consistent**: All projects use same structure
+- ✅ **Faster**: No need to generate from scratch
+- ✅ **Reliable**: Reduces configuration errors
+- ✅ **Maintainable**: Single source of truth
+
+### Template Documentation
+
+See `configuration/templates/README.md` for:
+- Detailed template descriptions
+- Modification guidelines
+- Troubleshooting tips
+- Best practices
+
 ## Using Project Scaffold
 
 ### ⚠️ CRITICAL: Project Location Rules

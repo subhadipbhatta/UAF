@@ -1,0 +1,27 @@
+# Common Configuration Template for Salesforce Automation Projects
+# Copy this file to: src/projects/<project_name>/configuration/common/config.ini
+# Modify the values based on your project needs
+
+[urls]
+# Salesforce login URL
+test.baseURI=https://login.salesforce.com
+
+# Add other URLs as needed
+# api.baseURI=https://your-instance.salesforce.com/services/data/v59.0
+
+[credentials]
+# Default Salesforce credentials (modify as needed)
+username=amit_mittal-qpmg@force.com
+password=epam@1234
+
+[browser]
+# Browser configuration
+headless=false
+slowmo=0
+timeout=30000
+
+[salesforce]
+# Salesforce-specific settings
+default_wait_time=5000
+page_load_timeout=60000
+element_wait_timeout=30000

@@ -1,5 +1,23 @@
 # READ ME
 
+## 🚀 Quick Start: New Project Setup
+
+**For Agents & Developers**: Create a new Salesforce automation project in **30 seconds**!
+
+```python
+# One command to create complete project with all configurations
+import shutil
+shutil.copytree("configuration/project_template", "src/projects/YOUR_PROJECT_NAME")
+```
+
+That's it! Everything is pre-configured and ready to use.
+
+📖 **See**: [`PROJECT_TEMPLATE_SUMMARY.md`](PROJECT_TEMPLATE_SUMMARY.md) for complete guide
+
+📖 **See**: [`QUICK_PROJECT_SETUP.md`](QUICK_PROJECT_SETUP.md) for step-by-step instructions
+
+---
+
 ## Overview
 
 This is a modern test automation framework using Playwright for UI automation and comprehensive REST API testing capabilities. The framework provides automatic Page Object Model (POM) generation from JSON definitions.

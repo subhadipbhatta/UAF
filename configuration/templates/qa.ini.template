@@ -1,0 +1,23 @@
+# QA Environment Configuration Template
+# Copy this file to: src/projects/<project_name>/configuration/environments/qa.ini
+# Modify the values based on your QA environment
+
+[qa_environment]
+# QA-specific base URL (if different from config.ini)
+base_url=https://login.salesforce.com
+
+# QA-specific credentials (override if needed)
+# username=qa_user@example.com
+# password=qa_password
+
+# Environment-specific settings
+environment_name=qa
+log_level=DEBUG
+screenshots_on_failure=true
+video_recording=false
+
+[qa_salesforce]
+# QA Salesforce org details
+org_id=
+sandbox_type=developer
+api_version=v59.0
