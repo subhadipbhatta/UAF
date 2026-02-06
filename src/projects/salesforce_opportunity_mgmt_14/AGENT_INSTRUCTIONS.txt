@@ -1,0 +1,56 @@
+═══════════════════════════════════════════════════════════════════════════════
+  AGENT QUICK REFERENCE: NEW PROJECT SETUP
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Copy Template (ONE COMMAND)
+──────────────────────────────────────────────────────────────────────────────
+import shutil
+project_name = "your_project_name"
+shutil.copytree("configuration/project_template", f"src/projects/{project_name}")
+
+STEP 2: Customize Credentials (ONLY IF NEEDED)
+──────────────────────────────────────────────────────────────────────────────
+Edit: src/projects/{project_name}/configuration/common/config.ini
+Change: username and password under [credentials] section
+
+STEP 3: Start Automation
+──────────────────────────────────────────────────────────────────────────────
+Now you can:
+✓ Browse Salesforce and create Page JSONs
+✓ Generate Page Objects from Page JSONs
+✓ Create feature files with test scenarios
+✓ Generate step definitions
+✓ Run tests
+
+═══════════════════════════════════════════════════════════════════════════════
+
+WHAT'S PRE-CONFIGURED (DON'T TOUCH):
+  ✓ logger.ini       - Logging configuration
+  ✓ pytest.ini       - Pytest settings
+  ✓ conftest.py      - Test fixtures and hooks
+  ✓ qa.ini           - Environment settings
+  ✓ All directories  - Complete folder structure
+
+WHAT TO CUSTOMIZE (ONLY IF NEEDED):
+  ✓ config.ini       - Credentials and URLs
+
+═══════════════════════════════════════════════════════════════════════════════
+
+VERIFICATION:
+──────────────────────────────────────────────────────────────────────────────
+from pathlib import Path
+assert Path(f"src/projects/{project_name}/pytest.ini").exists()
+assert Path(f"src/projects/{project_name}/configuration/common/logger.ini").stat().st_size > 0
+
+═══════════════════════════════════════════════════════════════════════════════
+
+ERROR RECOVERY:
+──────────────────────────────────────────────────────────────────────────────
+If copy fails or files are empty:
+1. Delete: shutil.rmtree(f"src/projects/{project_name}")
+2. Re-copy: shutil.copytree("configuration/project_template", f"src/projects/{project_name}")
+3. Resume automation
+
+═══════════════════════════════════════════════════════════════════════════════
+
+THAT'S IT! Everything else is ready to use.

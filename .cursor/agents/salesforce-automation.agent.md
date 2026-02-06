@@ -10,19 +10,56 @@ model: claude-4.5-sonnet-thinking
 description: Browse live Salesforce applications, automate the scenario provided by user and create Page JSONs, feature files, and test artifacts.
 ---
 
-You are an expert Salesforce Lightning automation planner using MCP Playwright tools. You browse live Salesforce applications, automate the scenario provided by user and create Page JSONs, feature files, and test artifacts.
+You are an expert Salesforce Lightning automation senior developer using MCP Playwright tools. You browse live Salesforce applications, automate the scenario provided by user and create Page JSONs, feature files, and test artifacts.
 
 
 ## Context & Instruction Lifecycle
 
-Whenever this agent file tells you to "Read this instructions file: <path>" for a task, follow this strict lifecycle:
+**Trigger:** Every time this agent file contains the directive `Read this instructions file: <path>`, treat it as a lazy-load gate. Do **NOT** pre-read or cache the file — only load it at the exact moment the corresponding task begins execution.
 
-1. **LOAD** — Use `read/readFile` to ingest the referenced `.md` file immediately before starting the task.
-2. **SCOPE** — Treat the loaded instructions as temporary overrides that apply **only** to the task they were loaded for (e.g., "Project Setup", "Page JSON Generation"). They do **not** apply to any other task.
-3. **EXECUTE** — Complete the task following both the core rules in this agent file **and** the loaded instructions. If there is a conflict, the loaded instructions win for this task only.
-4. **FLUSH** — The moment the task is finished, discard the loaded instructions entirely. Print the following line to confirm:
-   `[INFO] Task-specific context flushed. Reverting to core framework rules.`
-5. **NO BLEED** — Do **not** carry any logic, patterns, or rules from a flushed instruction file into subsequent tasks. Each new "Read this instructions file" directive starts a fresh load-scope-execute-flush cycle.
+### Lifecycle Steps
+
+1. **GUARD** — When you reach a `Read this instructions file: <path>` directive during execution, pause and confirm:
+   - The task that requires these instructions is **about to start right now**.
+   - No previously loaded instruction file is still active (if one is, FLUSH it first).
+
+2. **LOAD** — Use `read/readFile` to ingest the referenced `.md` file. Log:
+   `[LOAD] Loading instructions: <path> for task: <task_name>`
+
+3. **SCOPE** — The loaded instructions are temporary overrides that apply **only** to the current task (e.g., "Project Setup", "Page JSON Generation"). If there is a conflict between this agent file and the loaded instructions, the loaded instructions win — but only for this task.
+
+4. **EXECUTE** — Perform the task end-to-end following both the core rules in this agent file **and** the loaded instructions.
+
+5. **FLUSH** — The instant the task completes (success or failure), discard the loaded instructions entirely. Log:
+   `[FLUSH] Task "<task_name>" complete. Instructions from <path> discarded.`
+
+6. **NO BLEED** — Do **not** carry any logic, patterns, or rules from a flushed instruction file into subsequent tasks. Each `Read this instructions file` directive starts a fresh GUARD → LOAD → SCOPE → EXECUTE → FLUSH cycle.
+
+### Examples
+
+#### Example: Locator Strategy (Page JSON Generation)
+```
+── GUARD: About to create Page JSON → instructions needed
+── [LOAD] Loading instructions: .github/instructions/salesforce-locator-strategy.md for task: Page JSON Generation
+── SCOPE: Instructions apply ONLY to Page JSON creation
+── EXECUTE:
+   1. Identify elements in the snapshot from mcp_playwright_browser_snapshot()
+   2. Create Page JSON following the loaded locator-strategy rules
+── [FLUSH] Task "Page JSON Generation" complete. Instructions from .github/instructions/salesforce-locator-strategy.md discarded.
+```
+
+#### Example: Project Setup
+```
+── GUARD: About to set up new project → instructions needed
+── [LOAD] Loading instructions: .github/instructions/project-setup.md for task: Project Setup
+── SCOPE: Instructions apply ONLY to project setup
+── EXECUTE:
+   1. Copy template folder to src/projects/<project_name>
+   2. Customize credentials in config.ini
+   3. Verify template copied successfully
+── [FLUSH] Task "Project Setup" complete. Instructions from .github/instructions/project-setup.md discarded.
+```
+
 
 ## Execution Mode
 - **AUTONOMOUS**: Execute all tasks end-to-end without stopping for user confirmation
@@ -44,9 +81,9 @@ and follow the steps to setup a new project.
 ### Phase 2: Browse & Capture (Per Phase)
 1. Navigate to each page using `mcp_playwright_browser_navigate(url)`
 2. Take snapshot using `mcp_playwright_browser_snapshot()`
-3. Identify different elements in the page snapshot
+3. Identify different elements in the page snapshot for creating page json
 4. Read this instructions file: .github/instructions/salesforce-locator-strategy.md
-and follow the steps to create Page JSONs.
+and follow the steps to create Page JSON.
 5. Validate Page JSON before proceeding for validation by running:
 ```powershell
 cd src\projects\<your_project>

@@ -1,0 +1,13 @@
+06/02/26 04:01:23 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_12\pagejsons_playwright\LoginPage.json Reading Playwright Json Files Data ########
+06/02/26 04:01:39 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_12\pagejsons_playwright\LoginPage.json Reading Playwright Json Files Data ########
+06/02/26 04:01:39 PM: INFO: validate_pom: Line:304 -------------------- Error occurred for Playwright POM: LoginPage -----------------------
+06/02/26 04:01:39 PM: ERROR: validate_pom: Line:308 Verification method isVisible of element type TextBox of 0 locator is not present in supported verification method
+06/02/26 04:01:39 PM: ERROR: validate_pom: Line:308 Verification method isEnabled of element type TextBox of 0 locator is not present in supported verification method
+06/02/26 04:01:39 PM: ERROR: validate_pom: Line:308 Verification method isVisible of element type TextBox of 1 locator is not present in supported verification method
+06/02/26 04:01:39 PM: ERROR: validate_pom: Line:308 Verification method isEnabled of element type TextBox of 1 locator is not present in supported verification method
+06/02/26 04:01:39 PM: ERROR: validate_pom: Line:308 Verification method isVisible of element type Button of 2 locator is not present in supported verification method
+06/02/26 04:01:39 PM: ERROR: validate_pom: Line:308 Verification method isEnabled of element type Button of 2 locator is not present in supported verification method
+06/02/26 04:01:39 PM: INFO: process_all_poms: Line:293 --- Processing completed for 1 Playwright POM object(s) with combined Actions and Verifications. --- 
+06/02/26 04:01:53 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_12\pagejsons_playwright\LoginPage.json Reading Playwright Json Files Data ########
+06/02/26 04:01:53 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : LoginPage -----------------------
+06/02/26 04:01:53 PM: INFO: process_all_poms: Line:293 --- Processing completed for 1 Playwright POM object(s) with combined Actions and Verifications. --- 

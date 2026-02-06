@@ -1,0 +1,9 @@
+06/02/26 04:15:50 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\pagejsons_playwright\LoginPage.json Reading Playwright Json Files Data ########
+06/02/26 04:16:22 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\pagejsons_playwright\LoginPage.json Reading Playwright Json Files Data ########
+06/02/26 04:16:22 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : LoginPage -----------------------
+06/02/26 04:16:22 PM: INFO: process_all_poms: Line:293 --- Processing completed for 1 Playwright POM object(s) with combined Actions and Verifications. --- 
+06/02/26 04:17:54 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\pagejsons_playwright\ContactsListPage.json Reading Playwright Json Files Data ########
+06/02/26 04:17:54 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\pagejsons_playwright\LoginPage.json Reading Playwright Json Files Data ########
+06/02/26 04:17:54 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : ContactsListPage -----------------------
+06/02/26 04:17:54 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : LoginPage -----------------------
+06/02/26 04:17:54 PM: INFO: process_all_poms: Line:293 --- Processing completed for 2 Playwright POM object(s) with combined Actions and Verifications. --- 
