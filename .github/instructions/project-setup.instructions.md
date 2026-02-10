@@ -6,20 +6,15 @@ Following are the steps to setup a new project:
 
 #### Step 1: Copy Entire Template Folder (ONE COMMAND!)
 
-```python
-import shutil
-
-# Copy entire template folder to new project location
-project_name = "your_project_name"
-shutil.copytree(
-    "configuration/project_template",
-    f"src/projects/{project_name}"
-)
+Using PowerShell:
+```powershell
+$project_name = "your_project_name"
+Copy-Item -Path "configuration/project_template" -Destination "src/projects/$project_name" -Recurse
 ```
 
-Or using shell:
-```bash
-cp -r configuration/project_template src/projects/your_project_name
+Or using CMD:
+```cmd
+xcopy configuration\project_template src\projects\your_project_name\ /E /I /H
 ```
 
 #### Step 2: Customize ONLY Credentials (2 Values!)
@@ -35,14 +30,27 @@ Optional: Edit `src/projects/<project_name>/configuration/environments/qa.ini` f
 
 #### Step 3: Verify Template Copied Successfully
 
-```python
-from pathlib import Path
+Using PowerShell:
+```powershell
+$project_name = "your_project_name"
+$config_file = "src/projects/$project_name/configuration/common/config.ini"
 
-project_path = Path(f"src/projects/{project_name}")
-config_file = project_path / "configuration/common/config.ini"
+if (!(Test-Path $config_file)) {
+    Write-Error "Config file missing!"
+} elseif ((Get-Item $config_file).Length -eq 0) {
+    Write-Error "Config file is empty!"
+} else {
+    Write-Host "Template copied successfully!" -ForegroundColor Green
+}
+```
 
-assert config_file.exists(), "Config file missing!"
-assert config_file.stat().st_size > 0, "Config file is empty!"
+Or using CMD:
+```cmd
+if not exist "src\projects\your_project_name\configuration\common\config.ini" (
+    echo Error: Config file missing!
+) else (
+    echo Template copied successfully!
+)
 ```
 
 ### What's Included in Template
