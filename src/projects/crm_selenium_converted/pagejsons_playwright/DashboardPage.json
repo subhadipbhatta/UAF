@@ -1,0 +1,52 @@
+{
+  "pageName": "DashboardPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "mnu_dashboard",
+      "elementType": "MenuItem",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[normalize-space()='Dashboard']",
+      "elementActionMethods": "click,getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "mnu_clients",
+      "elementType": "MenuItem",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[normalize-space()='Clients']",
+      "elementActionMethods": "click,getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "mnu_projects",
+      "elementType": "MenuItem",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[normalize-space()='Projects']",
+      "elementActionMethods": "click,getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "mnu_tasks",
+      "elementType": "MenuItem",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[normalize-space()='Tasks']",
+      "elementActionMethods": "click,getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}

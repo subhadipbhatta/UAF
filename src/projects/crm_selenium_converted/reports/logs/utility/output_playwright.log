@@ -1,0 +1,7 @@
+10/02/26 04:08:22 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\crm_selenium_converted\pagejsons_playwright\DashboardPage.json Reading Playwright Json Files Data ########
+10/02/26 04:08:22 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\crm_selenium_converted\pagejsons_playwright\SignInPage.json Reading Playwright Json Files Data ########
+10/02/26 04:08:22 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : DashboardPage -----------------------
+10/02/26 04:08:22 PM: INFO: py_pom_writer: Line:735 -- Playwright Pom processed and created : C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\crm_selenium_converted\pageobjects\pw_pages\DashboardPage.py:--
+10/02/26 04:08:22 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : SignInPage -----------------------
+10/02/26 04:08:22 PM: INFO: py_pom_writer: Line:735 -- Playwright Pom processed and created : C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\crm_selenium_converted\pageobjects\pw_pages\SignInPage.py:--
+10/02/26 04:08:22 PM: INFO: process_all_poms: Line:293 --- Processing completed for 2 Playwright POM object(s) with combined Actions and Verifications. --- 
