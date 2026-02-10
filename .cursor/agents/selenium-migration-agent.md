@@ -46,9 +46,6 @@ Create a TODO list mapping each Java class to its output artifact.
 
 ## Phase 2: Generate Page JSONs
 
-LOAD `.github/instructions/selenium-conversion.instructions.md` for mapping rules.
-LOAD `.github/instructions/salesforce-locator-strategy.instructions.md` for Page JSON schema.
-
 For each Java Page Object class:
 
 1. Extract all `By` fields

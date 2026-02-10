@@ -1,4 +1,0 @@
-[    1752ms] [WARNING] An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing. @ https://login.salesforce.com/s.gif:0
-[    4358ms] [WARNING] PAL timed out before Evergage received campaign response @ https://c.salesforce.com/c2/public/exp/c360/pal/bundle.eac8db148673d3d61ce7.js:0
-[   32575ms] [WARNING] [Failed to fetch demandbase data: Error: demandbaseData event handling timed out] @ https://a.sfdcstatic.com/digital/@sfdc-www/clientlibs-web-components/v1-stable/geo-data.js:0
-[   32575ms] [WARNING] [Failed to fetch demandbase data: Error: demandbaseData event handling timed out] @ https://a.sfdcstatic.com/digital/@sfdc-www/clientlibs-web-components/v1-stable/geo-data.js:0

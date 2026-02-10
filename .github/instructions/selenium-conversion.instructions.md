@@ -240,6 +240,97 @@ class Test<ClassName>:
 
 ---
 
+## Reporting Conversion
+
+### Allure Annotation Mapping
+
+| Java Allure | Python pytest |
+|---|---|
+| `@Epic("Regression Test CRM")` | `@pytest.mark.regression` (custom marker in pytest.ini) |
+| `@Feature("Sign In Test")` | Docstring on test class or `@pytest.mark.sign_in` |
+| `@Story("Login with valid creds")` | Docstring on test method |
+| `@Step("Enter email")` | `logger.info("Step: Enter email")` |
+| `@Description("...")` | Docstring: `"""..."""` |
+| `@Severity(SeverityLevel.CRITICAL)` | `@pytest.mark.critical` |
+| `@Severity(SeverityLevel.NORMAL)` | `@pytest.mark.regression` |
+| `@Severity(SeverityLevel.MINOR)` | (no marker needed) |
+
+When `@Epic` or `@Feature` values are found, add matching markers to `pytest.ini`:
+```ini
+markers =
+    regression: Regression tests
+    smoke: Smoke tests
+    critical: Critical priority tests
+    sign_in: Sign in feature tests
+```
+
+### Logging Conversion
+
+| Java | Python |
+|---|---|
+| `LogUtils.info("msg")` | `logger.info("msg")` |
+| `LogUtils.error("msg")` | `logger.error("msg")` |
+| `LogUtils.warn("msg")` | `logger.warning("msg")` |
+| `LogUtils.pass("msg")` | `logger.info("PASS: msg")` |
+| `LogUtils.fail("msg")` | `logger.error("FAIL: msg")` |
+| `WebUI.logConsole("msg")` | `logger.info("msg")` |
+
+Logger is initialized at module level:
+```python
+from collab.core.utils.logger_factory import LoggerFactory
+logger = LoggerFactory.get_logger("TEST")
+```
+
+### Screenshot Configuration
+
+Update `config.ini` `[screenshots]` section based on Java `config.properties`:
+
+| Java config.properties | Python config.ini |
+|---|---|
+| `SCREENSHOT_PASSED_STEPS=yes` | `test.screenshot.capture = all` |
+| `SCREENSHOT_FAILED_STEPS=yes` | `test.screenshot.capture = failed` |
+| `SCREENSHOT_ALL_STEPS=yes` | `test.screenshot.capture = all` |
+| (no screenshot config) | `test.screenshot.capture = failed` (default) |
+
+Target `config.ini` section:
+```ini
+[screenshots]
+test.screenshot.capture = failed
+test.screenshot.directory = reports/screenshots/
+test.screenshot.appendtimestring = true
+```
+
+### Report Output Commands
+
+After conversion, the user can run tests with different report formats:
+
+```powershell
+# HTML report (pytest-html)
+pytest tests/ -v --html=reports/report.html --self-contained-html
+
+# Allure report (allure-pytest)
+pytest tests/ -v --alluredir=reports/allure
+allure serve reports/allure
+
+# JUnit XML (CI/CD integration)
+pytest tests/ -v --junitxml=reports/junit.xml
+
+# ReportPortal (requires rp_* config in pytest.ini)
+pytest tests/ -v --reportportal
+```
+
+### TestNG Listener and Retry Conversion
+
+| Java (TestNG) | Python (pytest) |
+|---|---|
+| `IRetryAnalyzer` (retry failed tests) | `pytest --reruns 2` (requires `pytest-rerunfailures`) |
+| `ITestListener.onTestFailure` | `pytest_runtest_makereport` hook in conftest.py |
+| `ITestListener.onTestStart` | `logger.info()` at start of test method |
+| `ITestListener.onTestSuccess` | Screenshot fixture (autouse) checks pass status |
+| `AnnotationTransformer` (apply retry to all) | `addopts = --reruns 2` in pytest.ini |
+
+---
+
 ## Conversion Checklist
 
 Before completing conversion, verify:
@@ -257,3 +348,7 @@ Before completing conversion, verify:
 - [ ] `Thread.sleep()` calls flagged with review comments
 - [ ] CSS-to-XPath conversions flagged if complex
 - [ ] Test class uses `page` and `prop` fixtures
+- [ ] Allure `@Epic`/`@Feature`/`@Severity` mapped to pytest markers
+- [ ] Markers added to `pytest.ini`
+- [ ] `config.ini` screenshot settings updated
+- [ ] Report commands documented for user
