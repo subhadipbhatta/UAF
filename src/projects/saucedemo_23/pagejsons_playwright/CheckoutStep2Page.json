@@ -1,0 +1,74 @@
+{
+  "pageName": "CheckoutStep2Page",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "lb_item_name",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//*[@data-test='inventory-item-name']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+      "locatorChain": "all",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_item_price",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//*[@data-test='inventory-item-price']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "all",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_subtotal",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//*[@data-test='subtotal-label']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_tax",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//*[@data-test='tax-label']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_total",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//*[@data-test='total-label']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_finish",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@data-test='finish']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}

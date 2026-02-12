@@ -1,0 +1,63 @@
+{
+  "pageName": "CheckoutStep1Page",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "tb_first_name",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@data-test='firstName']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tb_last_name",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@data-test='lastName']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tb_postal_code",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@data-test='postalCode']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_continue",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@data-test='continue']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "locatorIdentifierValue": "//*[@data-test='error']",
+      "isDynamic": false,
+      "locatorChain": "first",
+      "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "dynamicParameter": "",
+      "elementActionMethods": "getText",
+      "elementName": "lb_error_message"
+    }
+  ]
+}

@@ -117,8 +117,20 @@ class Test<FeatureName>:
         assert dashboard.is_present_lb_welcome_message(), "Dashboard did not load"
 ```
 
+### Test File Organization — One File Per Functional Area
+
+Each file covers ONE functional area. Different areas go in separate files.
+
+**Decision logic:**
+1. Identify the functional area of each scenario
+2. File exists for that area? → add method to existing class. No? → create new file + class
+3. Same area, different scenarios → same file. Different areas → separate files
+
+**Naming:** `test_<area>.py` with `Test<Area>` class. Derive `<area>` from the primary function being tested.
+
+> 3 scenarios across 3 areas → 3 files. 2 scenarios in the same area → 1 file, 2 methods.
+
 **Rules:**
-- One test class per feature/flow
 - Method names: `test_<snake_case_scenario>`
 - Fixtures: `page` (Playwright page) and `prop` (ConfigReader)
 - Page objects: instantiate per page, e.g. `LoginPage(page)`

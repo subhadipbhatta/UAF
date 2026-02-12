@@ -1,0 +1,10 @@
+2026-02-12 19:38:21 - [INFO] - TEST - test_checkout.py:144 - Step: Navigate to SauceDemo login page
+2026-02-12 19:38:23 - [INFO] - TEST - test_checkout.py:150 - Step: Login with standard_user / secret_sauce
+2026-02-12 19:38:23 - [INFO] - TEST - test_checkout.py:157 - Step: Add Sauce Labs Onesie ($7.99) to cart
+2026-02-12 19:38:23 - [INFO] - TEST - test_checkout.py:160 - Step: Navigate to cart
+2026-02-12 19:38:23 - [INFO] - TEST - test_checkout.py:165 - Step: Click Checkout
+2026-02-12 19:38:23 - [INFO] - TEST - test_checkout.py:170 - Step: Enter First Name: John
+2026-02-12 19:38:23 - [INFO] - TEST - test_checkout.py:172 - Step: Enter Last Name: Doe
+2026-02-12 19:38:23 - [INFO] - TEST - test_checkout.py:174 - Step: Enter Zip Code: 12345
+2026-02-12 19:38:23 - [INFO] - TEST - test_checkout.py:176 - Step: Click Continue
+2026-02-12 19:38:23 - [INFO] - TEST - test_checkout.py:181 - Step: Verify Checkout Overview shows correct item and price
