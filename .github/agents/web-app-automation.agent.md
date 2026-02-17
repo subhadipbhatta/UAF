@@ -18,8 +18,8 @@ You are an expert web automation senior developer using MCP Playwright tools. Yo
 | Task Name | Load Trigger | Instruction File | Discard Trigger |
 |-----------|--------------|------------------|------------------|
 | Project Setup | Starting a NEW project | `.github/instructions/project-setup.instructions.md` | Project folder verified & credentials configured |
-| Page JSON Schema | After snapshot, before creating JSON | `.github/instructions/page-json-format.instructions.md` | All Page JSONs validated successfully |
-| Web Locators | After snapshot, before creating JSON | `.github/instructions/web-locator-strategy.instructions.md` | All Page JSONs validated successfully |
+| Page JSON Schema | After snapshot, before creating JSON | `.github/instructions/page-json-format.instructions.md` | Page JSON file Cerated |
+| Web Locators | After snapshot, before creating JSON | `.github/instructions/web-locator-strategy.instructions.md` | Page JSON file Created |
 | Fixture Setup | After ALL Page JSONs validated | `.github/instructions/web-fixture-setup.instructions.md` | conftest.py file(s) saved successfully |
 
 **Rules:** Load ONLY at Load Trigger. Flush IMMEDIATELY at Discard Trigger. Never pre-load. Never carry across tasks.
@@ -239,13 +239,45 @@ LOAD `web-fixture-setup.instructions.md` → Generate conftest file(s) following
    $env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; python -c "from collab.ui.utils.project_scaffold.artifact_validator import validate_project; r = validate_project('.'); print(r)"
    ```
 2. Fix any errors and re-validate.
-3. Report conversion summary to user including:
-   - Pages captured and Page JSONs created
-   - POM classes generated
-   - Test files generated (UI and/or API)
-   - Report commands available:
-     - `pytest tests/ -v --html=reports/report.html --self-contained-html`
-     - `pytest tests/ -v --junitxml=reports/junit.xml`
+3. Generate a summary report as `reports/generation_summary.md` inside the project folder with:
+
+   ```markdown
+   # UI Test Generation Summary
+
+   **URL:** <app_url>
+   **Project:** <project_path>
+   **Generated:** <timestamp>
+
+   ## Pages Captured
+
+   | Page | Page JSON | POM Class | Locators |
+   |------|-----------|-----------|----------|
+   | LoginPage | `LoginPage.json` | `LoginPage.py` | 5 |
+
+   ## Tests
+
+   | File | Class | Test Methods |
+   |------|-------|-------------|
+   | `test_checkout.py` | `TestCheckout` | `test_complete_purchase` |
+
+   ## Files Generated
+
+   - `pagejsons_playwright/LoginPage.json`
+   - `pageobjects/pw_pages/LoginPage.py`
+   - ...
+
+   ## Validation
+
+   - Artifact validator: ✅ PASSED
+   - POM generation: ✅ PASSED
+
+   ## Run Commands
+
+   ```
+   pytest tests/ -v --html=reports/report.html --self-contained-html
+   pytest tests/ -v --junitxml=reports/junit.xml
+   ```
+   ```
 
 
 ## Mandatory Rules

@@ -174,7 +174,45 @@ For API tests, create separate `tests/api/conftest.py` with `client`, `logger`, 
    $env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; python -c "from collab.ui.utils.project_scaffold.artifact_validator import validate_project; r = validate_project('.'); print(r)"
    ```
 2. Fix any errors and re-validate.
-3. Report conversion summary to user.
+3. Generate a summary report as `reports/generation_summary.md` inside the project folder with:
+
+   ```markdown
+   # Selenium-to-Pytest Conversion Summary
+
+   **Project:** <project_path>
+   **Generated:** <timestamp>
+
+   ## Java Source Files Converted
+
+   | Java Class | Type | Output |
+   |-----------|------|--------|
+   | `LoginPage.java` | Page Object | `LoginPage.json` → `LoginPage.py` |
+   | `LoginTest.java` | Test Class | `test_login.py` |
+
+   ## Pages
+
+   | Page JSON | POM Class | Locators |
+   |-----------|-----------|----------|
+   | `LoginPage.json` | `LoginPage.py` | 5 |
+
+   ## Tests
+
+   | File | Class | Test Methods |
+   |------|-------|-------------|
+   | `test_login.py` | `TestLogin` | `test_login_success`, `test_login_failure` |
+
+   ## Validation
+
+   - Artifact validator: ✅ PASSED
+   - POM generation: ✅ PASSED
+
+   ## Run Commands
+
+   ```
+   pytest tests/ -v --html=reports/report.html --self-contained-html
+   pytest tests/ -v --junitxml=reports/junit.xml
+   ```
+   ```
 
 ---
 

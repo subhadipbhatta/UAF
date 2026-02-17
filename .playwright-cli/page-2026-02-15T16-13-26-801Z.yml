@@ -1,0 +1,108 @@
+- generic [ref=e287]:
+  - generic [ref=e288]:
+    - generic [ref=e289]:
+      - generic [ref=e290]:
+        - generic [ref=e291]:
+          - button "Open Menu" [ref=e292] [cursor=pointer]
+          - img "Open Menu" [ref=e293]
+        - generic [ref=e295]: Swag Labs
+      - generic [ref=e298]:
+        - generic [ref=e299]: Products
+        - generic [ref=e301] [cursor=pointer]:
+          - generic [ref=e302]: Name (A to Z)
+          - combobox [ref=e303]:
+            - option "Name (A to Z)" [selected]
+            - option "Name (Z to A)"
+            - option "Price (low to high)"
+            - option "Price (high to low)"
+    - generic [ref=e307]:
+      - generic [ref=e308]:
+        - link "Sauce Labs Backpack" [ref=e310] [cursor=pointer]:
+          - /url: "#"
+          - img "Sauce Labs Backpack" [ref=e311]
+        - generic [ref=e312]:
+          - generic [ref=e313]:
+            - link "Sauce Labs Backpack" [ref=e314] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e315]: Sauce Labs Backpack
+            - generic [ref=e316]: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.
+          - generic [ref=e317]:
+            - generic [ref=e318]: $29.99
+            - button "Add to cart" [ref=e319] [cursor=pointer]
+      - generic [ref=e320]:
+        - link "Sauce Labs Bike Light" [ref=e322] [cursor=pointer]:
+          - /url: "#"
+          - img "Sauce Labs Bike Light" [ref=e323]
+        - generic [ref=e324]:
+          - generic [ref=e325]:
+            - link "Sauce Labs Bike Light" [ref=e326] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e327]: Sauce Labs Bike Light
+            - generic [ref=e328]: A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.
+          - generic [ref=e329]:
+            - generic [ref=e330]: $9.99
+            - button "Add to cart" [ref=e331] [cursor=pointer]
+      - generic [ref=e332]:
+        - link "Sauce Labs Bolt T-Shirt" [ref=e334] [cursor=pointer]:
+          - /url: "#"
+          - img "Sauce Labs Bolt T-Shirt" [ref=e335]
+        - generic [ref=e336]:
+          - generic [ref=e337]:
+            - link "Sauce Labs Bolt T-Shirt" [ref=e338] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e339]: Sauce Labs Bolt T-Shirt
+            - generic [ref=e340]: Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.
+          - generic [ref=e341]:
+            - generic [ref=e342]: $15.99
+            - button "Add to cart" [ref=e343] [cursor=pointer]
+      - generic [ref=e344]:
+        - link "Sauce Labs Fleece Jacket" [ref=e346] [cursor=pointer]:
+          - /url: "#"
+          - img "Sauce Labs Fleece Jacket" [ref=e347]
+        - generic [ref=e348]:
+          - generic [ref=e349]:
+            - link "Sauce Labs Fleece Jacket" [ref=e350] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e351]: Sauce Labs Fleece Jacket
+            - generic [ref=e352]: It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.
+          - generic [ref=e353]:
+            - generic [ref=e354]: $49.99
+            - button "Add to cart" [ref=e355] [cursor=pointer]
+      - generic [ref=e356]:
+        - link "Sauce Labs Onesie" [ref=e358] [cursor=pointer]:
+          - /url: "#"
+          - img "Sauce Labs Onesie" [ref=e359]
+        - generic [ref=e360]:
+          - generic [ref=e361]:
+            - link "Sauce Labs Onesie" [ref=e362] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e363]: Sauce Labs Onesie
+            - generic [ref=e364]: Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.
+          - generic [ref=e365]:
+            - generic [ref=e366]: $7.99
+            - button "Add to cart" [ref=e367] [cursor=pointer]
+      - generic [ref=e368]:
+        - link "Test.allTheThings() T-Shirt (Red)" [ref=e370] [cursor=pointer]:
+          - /url: "#"
+          - img "Test.allTheThings() T-Shirt (Red)" [ref=e371]
+        - generic [ref=e372]:
+          - generic [ref=e373]:
+            - link "Test.allTheThings() T-Shirt (Red)" [ref=e374] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e375]: Test.allTheThings() T-Shirt (Red)
+            - generic [ref=e376]: This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.
+          - generic [ref=e377]:
+            - generic [ref=e378]: $15.99
+            - button "Add to cart" [ref=e379] [cursor=pointer]
+  - contentinfo [ref=e380]:
+    - list [ref=e381]:
+      - listitem [ref=e382]:
+        - link "Twitter" [ref=e383] [cursor=pointer]:
+          - /url: https://twitter.com/saucelabs
+      - listitem [ref=e384]:
+        - link "Facebook" [ref=e385] [cursor=pointer]:
+          - /url: https://www.facebook.com/saucelabs
+      - listitem [ref=e386]:
+        - link "LinkedIn" [ref=e387] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/sauce-labs/
+    - generic [ref=e388]: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy

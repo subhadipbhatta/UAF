@@ -12,8 +12,8 @@ You are an expert Salesforce Lightning automation senior developer using MCP Pla
 | Task Name | Load Trigger | Instruction File | Discard Trigger |
 |-----------|--------------|------------------|-----------------|
 | Project Setup | Starting a NEW project | `.github/instructions/project-setup.instructions.md` | Project folder verified & credentials configured |
-| Page JSON Schema | After snapshot, before creating JSON | `.github/instructions/page-json-format.instructions.md` | Page JSON file validated successfully |
-| Salesforce Locators | After snapshot, before creating JSON | `.github/instructions/salesforce-locator-strategy.instructions.md` | Page JSON file validated successfully |
+| Page JSON Schema | After snapshot, before creating JSON | `.github/instructions/page-json-format.instructions.md` | Page JSON file Cerated |
+| Salesforce Locators | After snapshot, before creating JSON | `.github/instructions/salesforce-locator-strategy.instructions.md` | Page JSON file Created |
 | Conftest Generation | After ALL Page JSONs validated | `.github/instructions/salesforce-fixture-setup.md` | conftest.py file saved successfully |
 
 **Rules:** Load ONLY at Load Trigger. Flush IMMEDIATELY at Discard Trigger. Never pre-load. Never carry across tasks.
@@ -96,5 +96,66 @@ def login(page, login_page):
     page.wait_for_url("**/lightning/**", timeout=30000)
 ```
 
-Mandatory:
-- Never deviate from the todo list; if running out of tokens, start a new session and continue.
+## Phase 4: Validate
+
+1. Run artifact validator:
+   ```powershell
+   cd src\projects\<your_project>
+   $env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; python ../../collab/ui/utils/pom_generator/auto_pom_generator_playwright.py validate
+   ```
+2. Fix any errors and re-validate.
+3. Generate a summary report as `reports/generation_summary.md` inside the project folder with:
+
+   ```markdown
+   # Salesforce Test Generation Summary
+
+   **Org URL:** <salesforce_url>
+   **Project:** <project_path>
+   **Generated:** <timestamp>
+
+   ## Pages Captured
+
+   | Page | Page JSON | POM Class | Locators |
+   |------|-----------|-----------|----------|
+   | LoginPage | `LoginPage.json` | `LoginPage.py` | 5 |
+
+   ## Features
+
+   | Feature File | Scenarios |
+   |-------------|-----------|
+   | `create_contact.feature` | `Create a new contact` |
+
+   ## Step Definitions
+
+   | File | Steps |
+   |------|-------|
+   | `test_create_contact.py` | 5 |
+
+   ## Files Generated
+
+   - `pagejsons_playwright/LoginPage.json`
+   - `pageobjects/pw_pages/LoginPage.py`
+   - `features/create_contact.feature`
+   - ...
+
+   ## Validation
+
+   - Artifact validator: ✅ PASSED
+   - POM generation: ✅ PASSED
+
+   ## Run Commands
+
+   ```
+   pytest tests/ -v --html=reports/report.html --self-contained-html
+   pytest tests/ -v --junitxml=reports/junit.xml
+   ```
+   ```
+
+## Mandatory Rules
+
+- NEVER deviate from the todo list; if running out of tokens, start a new session and continue
+- NEVER skip live browsing — Phase 2 is mandatory for every scenario
+- ALWAYS use XPath locators (follow `salesforce-locator-strategy.instructions.md`)
+- ALWAYS validate Page JSONs before generating artifacts
+- ALWAYS use `page.wait_for_url()` after Salesforce navigation — NEVER use `networkidle`
+- NEVER pre-load instruction files — load only at exact trigger from mapping table

@@ -1,0 +1,466 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.0 Chrome/140.0.7339.249 Electron/38.7.2 Safari/537.36" version="29.3.0">
+  <diagram id="web-app-automation-detail" name="Web App Automation Agent">
+    <mxGraphModel dx="1426" dy="1241" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontColor=#1a1a2e;" value="&lt;b&gt;🌐 web-app-automation Agent — Internal Workflow &amp; Instruction File Interactions&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="850" x="150" y="-30" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#666666;fontStyle=2;" value="Output: Pure pytest (class TestX / def test_*) — NOT BDD — Execution Mode: AUTONOMOUS" vertex="1">
+          <mxGeometry height="25" width="650" x="250" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="user_input" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;shadow=1;" value="&lt;b&gt;👤 User Input&lt;/b&gt;&lt;br&gt;Automation Scenario&lt;br&gt;(Steps + URL + Credentials)" vertex="1">
+          <mxGeometry height="80" width="230" x="460" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="decision_project" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;shadow=1;" value="&lt;b&gt;New or Existing&lt;br&gt;Project?&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="170" x="490" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_decision" edge="1" parent="1" source="user_input" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;strokeWidth=2;" target="decision_project">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inst_files_header" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#7f6000;" value="&lt;b&gt;📄 Instruction Files (.github/instructions/)&lt;/b&gt;&lt;br&gt;&lt;i&gt;Lazy-loaded: GUARD → LOAD → SCOPE → EXECUTE → FLUSH&lt;/i&gt;" vertex="1">
+          <mxGeometry height="40" width="370" x="760" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="inst_project_setup" parent="1" style="shape=document;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=8;rounded=1;shadow=1;size=0.15;" value="&lt;b&gt;📋 project-setup.instructions.md&lt;/b&gt;&lt;br&gt;&lt;hr size=&quot;1&quot;&gt;&lt;b&gt;Contains:&lt;/b&gt;&lt;br&gt;• Copy configuration/project_template/&lt;br&gt;• Create folder structure&lt;br&gt;• Update config.ini with credentials&lt;br&gt;• Create __init__.py files&lt;br&gt;• Verify pytest.ini" vertex="1">
+          <mxGeometry height="130" width="260" x="880" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="inst_page_json" parent="1" style="shape=document;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;spacingLeft=8;rounded=1;shadow=1;size=0.15;" value="&lt;b&gt;📋 page-json-format.instructions.md&lt;/b&gt;&lt;br&gt;&lt;hr size=&quot;1&quot;&gt;&lt;b&gt;Contains:&lt;/b&gt;&lt;br&gt;• 9 required keys per locator&lt;br&gt;• elementName, elementType, locatorIdentifierType&lt;br&gt;• locatorIdentifierValue (XPath)&lt;br&gt;• elementActionMethods, elementVerificationMethods&lt;br&gt;• locatorChain, isDynamic, dynamicParameter&lt;br&gt;• Valid element types &amp; prefixes" vertex="1">
+          <mxGeometry height="145" width="260" x="880" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="inst_web_locator" parent="1" style="shape=document;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;spacingLeft=8;rounded=1;shadow=1;size=0.15;" value="&lt;b&gt;📋 web-locator-strategy.instructions.md&lt;/b&gt;&lt;br&gt;&lt;hr size=&quot;1&quot;&gt;&lt;b&gt;Contains:&lt;/b&gt;&lt;br&gt;• XPath mandatory for all web apps&lt;br&gt;• Priority: data-test &gt; id &gt; name&lt;br&gt;  &gt; aria-label &gt; structural&lt;br&gt;• Dynamic locator patterns (${param})&lt;br&gt;• isDynamic: true rules&lt;br&gt;• Multi-element (all) patterns" vertex="1">
+          <mxGeometry height="140" width="260" x="880" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="inst_fixture" parent="1" style="shape=document;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;spacingLeft=8;rounded=1;shadow=1;size=0.15;" value="&lt;b&gt;📋 web-fixture-setup.instructions.md&lt;/b&gt;&lt;br&gt;&lt;hr size=&quot;1&quot;&gt;&lt;b&gt;Contains:&lt;/b&gt;&lt;br&gt;• PlaywrightManager (session-scoped)&lt;br&gt;• page fixture (function-scoped)&lt;br&gt;• prop fixture (session-scoped ConfigReader)&lt;br&gt;• take_screenshot_as_per_status (autouse)&lt;br&gt;• pytest_runtest_makereport hook&lt;br&gt;• config.ini [browser]/[waits]/[screenshots]" vertex="1">
+          <mxGeometry height="140" width="260" x="880" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="phase1_box" parent="1" style="swimlane;startSize=25;fillColor=#ece4f2;strokeColor=#9673a6;rounded=1;shadow=1;html=1;collapsible=0;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="230" width="370" x="30" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="phase1_title" parent="phase1_box" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#4a235a;" value="&lt;b&gt;Phase 1: Analyze &amp; Plan&lt;/b&gt;&lt;br&gt;&lt;i&gt;⚠️ NO instruction files loaded here&lt;/i&gt;" vertex="1">
+          <mxGeometry height="35" width="350" x="10" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_s1" parent="phase1_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" value="1. Parse user scenario, count steps" vertex="1">
+          <mxGeometry height="28" width="340" x="15" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_s2" parent="phase1_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" value="2. Classify functional area (Login / Cart / Checkout / Search...)" vertex="1">
+          <mxGeometry height="28" width="340" x="15" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_s3" parent="phase1_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" value="3. Create TODO list with all phases and steps" vertex="1">
+          <mxGeometry height="28" width="340" x="15" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_s4" parent="phase1_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" value="4. Identify pages &amp; API endpoints in scenario" vertex="1">
+          <mxGeometry height="28" width="340" x="15" y="141" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_s5" parent="phase1_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" value="5. Read existing Page JSONs &amp; test files (if existing project)" vertex="1">
+          <mxGeometry height="28" width="340" x="15" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec_p1" edge="1" parent="1" source="decision_project" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;strokeWidth=2;fontSize=10;fontStyle=1;" target="phase1_box" value="Existing">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="220" />
+              <mxPoint x="460" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="new_project" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=8;shadow=1;" value="&lt;b&gt;New Project Setup&lt;/b&gt;&lt;br&gt;[LOAD] project-setup.instructions.md&lt;br&gt;Copy template → Update config.ini&lt;br&gt;Create folder structure → Verify&lt;br&gt;[FLUSH] project-setup complete" vertex="1">
+          <mxGeometry height="80" width="260" x="530" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec_new" edge="1" parent="1" source="decision_project" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d6b656;strokeWidth=2;fontSize=10;fontStyle=1;" target="new_project" value="New">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_new_inst" edge="1" parent="1" source="new_project" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d6b656;strokeWidth=1;dashed=1;fontSize=9;fontColor=#7f6000;" target="inst_project_setup" value="&lt;b&gt;[LOAD]&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_flush_new" edge="1" parent="1" source="inst_project_setup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#999999;strokeWidth=1;dashed=1;fontSize=9;fontColor=#999999;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="new_project" value="[FLUSH]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="90" />
+              <mxPoint x="810" y="90" />
+              <mxPoint x="810" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="merge1" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#333333;strokeColor=#333333;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="560" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p1_merge" edge="1" parent="1" source="phase1_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#666666;strokeWidth=1;" target="merge1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="410" />
+              <mxPoint x="570" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_new_merge" edge="1" parent="1" source="new_project" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#666666;strokeWidth=1;" target="merge1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phase2_box" parent="1" style="swimlane;startSize=25;fillColor=#fce4ec;strokeColor=#b85450;rounded=1;shadow=1;html=1;collapsible=0;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="260" width="780" x="30" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="phase2_title" parent="phase2_box" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#b85450;" value="&lt;b&gt;Phase 2: Browse &amp; Capture (Per Page) 🔴 MANDATORY FOR EVERY SCENARIO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="25" width="760" x="10" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_navigate" parent="phase2_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;shadow=1;" value="&lt;b&gt;Navigate&lt;/b&gt;&lt;br&gt;mcp_playwright_browser_navigate(url)" vertex="1">
+          <mxGeometry height="45" width="230" x="15" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_snapshot" parent="phase2_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;shadow=1;" value="&lt;b&gt;Snapshot / Inspect DOM&lt;/b&gt;&lt;br&gt;mcp_playwright_browser_snapshot()&lt;br&gt;mcp_playwright_browser_evaluate()" vertex="1">
+          <mxGeometry height="45" width="240" x="265" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_load" parent="phase2_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;shadow=1;" value="&lt;b&gt;[LOAD]&lt;/b&gt;&lt;br&gt;page-json-format.instructions.md&lt;br&gt;+ web-locator-strategy.instructions.md" vertex="1">
+          <mxGeometry height="50" width="240" x="525" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_decision" parent="phase2_box" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;Page JSON&lt;br&gt;exists?&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="110" x="15" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_create" parent="phase2_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;Create New Page JSON&lt;/b&gt;&lt;br&gt;XPath locators with 9 keys each&lt;br&gt;Save to pagejsons_playwright/" vertex="1">
+          <mxGeometry height="55" width="200" x="155" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_update" parent="phase2_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;Update Existing Page JSON&lt;/b&gt;&lt;br&gt;APPEND new locators only&lt;br&gt;NEVER remove existing ones" vertex="1">
+          <mxGeometry height="55" width="200" x="155" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_validate" parent="phase2_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;shadow=1;" value="&lt;b&gt;Validate Page JSONs&lt;/b&gt;&lt;br&gt;auto_pom_generator_playwright.py validate&lt;br&gt;Fix errors → Re-validate until pass" vertex="1">
+          <mxGeometry height="55" width="245" x="385" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_flush" parent="phase2_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#999999;fontSize=10;" value="&lt;b&gt;[FLUSH]&lt;/b&gt;&lt;br&gt;Both instruction files discarded" vertex="1">
+          <mxGeometry height="40" width="245" x="385" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_automate" parent="phase2_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="&lt;b&gt;Automate Actions&lt;/b&gt;&lt;br&gt;click / type / verify&lt;br&gt;→ Navigate to next page" vertex="1">
+          <mxGeometry height="55" width="115" x="650" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_loop" edge="1" parent="phase2_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;strokeWidth=1;dashed=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" value="Repeat for&#xa;each page">
+          <mxGeometry relative="1" x="-0.0005" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="702" y="240" />
+              <mxPoint x="9" y="240" />
+              <mxPoint x="9" y="80" />
+            </Array>
+            <mxPoint x="701.5" y="170" as="sourcePoint" />
+            <mxPoint x="9" y="80" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2e1" edge="1" parent="phase2_box" source="p2_navigate" style="rounded=1;strokeWidth=1;strokeColor=#b85450;" target="p2_snapshot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2e2" edge="1" parent="phase2_box" source="p2_snapshot" style="rounded=1;strokeWidth=1;strokeColor=#b85450;" target="p2_load">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2e3" edge="1" parent="phase2_box" source="p2_load" style="rounded=1;strokeWidth=1;strokeColor=#b85450;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="p2_decision">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="645" y="95" />
+              <mxPoint x="70" y="95" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2e4" edge="1" parent="phase2_box" source="p2_decision" style="rounded=1;strokeWidth=1;strokeColor=#b85450;fontSize=9;" target="p2_create" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2e5" edge="1" parent="phase2_box" source="p2_decision" style="rounded=1;strokeWidth=1;strokeColor=#d6b656;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="p2_update" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2e6" edge="1" parent="phase2_box" source="p2_create" style="rounded=1;strokeWidth=1;strokeColor=#82b366;" target="p2_validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2e7" edge="1" parent="phase2_box" source="p2_update" style="rounded=1;strokeWidth=1;strokeColor=#82b366;" target="p2_validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2e8" edge="1" parent="phase2_box" source="p2_validate" style="rounded=1;strokeWidth=1;strokeColor=#666666;" target="p2_flush">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2e9" edge="1" parent="phase2_box" source="p2_flush" style="rounded=1;strokeWidth=1;strokeColor=#b85450;" target="p2_automate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="205" />
+              <mxPoint x="650" y="143" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_merge_p2" edge="1" parent="1" source="merge1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;strokeWidth=2;" target="phase2_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="450" />
+              <mxPoint x="420" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p2_load_json" edge="1" parent="1" source="phase2_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;strokeWidth=1;dashed=1;fontSize=9;fontColor=#b85450;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="inst_page_json" value="[LOAD]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="520" />
+              <mxPoint x="840" y="443" />
+            </Array>
+            <mxPoint x="810" y="520" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p2_load_loc" edge="1" parent="1" source="phase2_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;strokeWidth=1;dashed=1;fontSize=9;fontColor=#b85450;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="inst_web_locator" value="[LOAD]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="600" />
+            </Array>
+            <mxPoint x="810" y="600" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_flush_json" edge="1" parent="1" source="inst_page_json" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#cccccc;strokeWidth=1;dashed=1;fontSize=8;fontColor=#999999;exitX=0;exitY=1;exitDx=0;exitDy=0;" target="phase2_box" value="[FLUSH]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="515" />
+              <mxPoint x="860" y="700" />
+              <mxPoint x="810" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phase3_box" parent="1" style="swimlane;startSize=25;fillColor=#ece4f2;strokeColor=#9673a6;rounded=1;shadow=1;html=1;collapsible=0;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="130" width="380" x="30" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="phase3_title" parent="phase3_box" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#4a235a;" value="&lt;b&gt;Phase 3: Generate POM Classes&lt;/b&gt;" vertex="1">
+          <mxGeometry height="25" width="360" x="10" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_run" parent="phase3_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;shadow=1;" value="&lt;b&gt;Run POM Generator&lt;/b&gt;&lt;br&gt;auto_pom_generator_playwright.py &lt;b&gt;write&lt;/b&gt;&lt;br&gt;Generates Python classes from Page JSONs" vertex="1">
+          <mxGeometry height="45" width="350" x="15" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_verify" parent="phase3_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="&lt;b&gt;Verify Output&lt;/b&gt; — Files in pageobjects/pw_pages/&lt;br&gt;LoginPage.py, ProductsPage.py, CartPage.py..." vertex="1">
+          <mxGeometry height="38" width="350" x="15" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="p3e1" edge="1" parent="phase3_box" source="p3_run" style="rounded=1;strokeWidth=1;strokeColor=#9673a6;" target="p3_verify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p2_p3" edge="1" parent="1" source="phase2_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#9673a6;strokeWidth=2;" target="phase3_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pom_gen_detail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#9673a6;fontSize=9;align=left;spacingLeft=8;dashed=1;" value="&lt;b&gt;🔧 POM Generator Output&lt;/b&gt;&lt;br&gt;&lt;hr size=&quot;1&quot;&gt;input_text_tb_*(text) — type TextBox&lt;br&gt;click_btn_*() — click Button&lt;br&gt;click_link_*() — click Link&lt;br&gt;get_text_lb_*() — get Label text&lt;br&gt;drop_down_select_*() — DropDown&lt;br&gt;is_present_*() — verify present&lt;br&gt;click_*_dynamic(param) — dynamic elem" vertex="1">
+          <mxGeometry height="145" width="210" x="440" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p3_detail" edge="1" parent="1" source="phase3_box" style="rounded=1;strokeWidth=1;strokeColor=#9673a6;dashed=1;" target="pom_gen_detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phase4_box" parent="1" style="swimlane;startSize=25;fillColor=#ece4f2;strokeColor=#9673a6;rounded=1;shadow=1;html=1;collapsible=0;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="240" width="780" x="30" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="phase4_title" parent="phase4_box" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#4a235a;" value="&lt;b&gt;Phase 4: Generate Pytest Test Files — One File Per Functional Area&lt;/b&gt;" vertex="1">
+          <mxGeometry height="25" width="760" x="10" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_decision" parent="phase4_box" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;Test file for&lt;br&gt;this area?&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="110" x="15" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_new_file" parent="phase4_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="&lt;b&gt;Create NEW test file&lt;/b&gt;&lt;br&gt;test_&lt;functional_area&gt;.py&lt;br&gt;class Test&lt;FunctionalArea&gt;" vertex="1">
+          <mxGeometry height="50" width="190" x="155" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_add_method" parent="phase4_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;Add test method to EXISTING file&lt;/b&gt;&lt;br&gt;Append def test_*(self, page, prop)" vertex="1">
+          <mxGeometry height="45" width="190" x="155" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p4e1" edge="1" parent="phase4_box" source="p4_decision" style="rounded=1;strokeWidth=1;strokeColor=#9673a6;fontSize=9;" target="p4_new_file" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4e2" edge="1" parent="phase4_box" source="p4_decision" style="rounded=1;strokeWidth=1;strokeColor=#d6b656;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="p4_add_method" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_structure" parent="phase4_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;Test Method Structure&lt;/b&gt;&lt;br&gt;&lt;hr size=&quot;1&quot;&gt;&lt;code&gt;def test_scenario_name(self, page, prop):&lt;/code&gt;&lt;br&gt;  logger.info(&quot;Step: ...&quot;)&lt;br&gt;  base_url = prop.environment.get(...)&lt;br&gt;  page.goto(base_url)&lt;br&gt;  page.wait_for_load_state(&#39;domcontentloaded&#39;)&lt;br&gt;  login = LoginPage(page)&lt;br&gt;  login.input_text_tb_username(...)&lt;br&gt;  assert result == expected" vertex="1">
+          <mxGeometry height="135" width="250" x="380" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_table" parent="phase4_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#deebf7;strokeColor=#5b9bd5;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;File Mapping&lt;/b&gt;&lt;br&gt;&lt;hr size=&quot;1&quot;&gt;Login → test_login.py&lt;br&gt;Checkout → test_checkout.py&lt;br&gt;Cart → test_cart.py&lt;br&gt;Search → test_search.py&lt;br&gt;Dashboard → test_dashboard.py" vertex="1">
+          <mxGeometry height="115" width="120" x="650" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_rules" parent="phase4_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;Rules:&lt;/b&gt; ✅ One test class per file  ✅ page + prop fixtures  ✅ logger.info per step  ✅ assert statements  ✅ URLs from config  ✅ wait_for_load_state(&#39;domcontentloaded&#39;)  ❌ NEVER networkidle  ❌ NEVER hardcode URLs" vertex="1">
+          <mxGeometry height="35" width="750" x="15" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="phase45" parent="phase4_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#999999;fontSize=10;dashed=1;" value="&lt;b&gt;Phase 4.5: API Scaffolding (If scenario includes API endpoints)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="25" width="750" x="15" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p3_p4" edge="1" parent="1" source="phase3_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#9673a6;strokeWidth=2;" target="phase4_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phase45_box" parent="1" style="swimlane;startSize=25;fillColor=#fff3e0;strokeColor=#ff9800;rounded=1;shadow=1;html=1;collapsible=0;fontSize=11;dashed=1;" value="" vertex="1">
+          <mxGeometry height="320" width="280" x="1190" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="phase45_title" parent="phase45_box" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#e65100;" value="&lt;b&gt;Phase 4.5: API Test Scaffolding&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Optional — If scenario includes API endpoints)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="35" width="270" x="10" as="geometry" />
+        </mxCell>
+        <mxCell id="api_client" parent="phase45_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ff9800;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;1. path_objects/client.py&lt;/b&gt;&lt;br&gt;API client wrapper class&lt;br&gt;Initializes all resource handlers" vertex="1">
+          <mxGeometry height="50" width="260" x="10" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="api_resource" parent="phase45_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ff9800;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;2. path_objects/&amp;lt;resource&amp;gt;.py&lt;/b&gt;&lt;br&gt;Endpoint methods with @Methods.* decorators&lt;br&gt;GET, POST, PUT, DELETE operations" vertex="1">
+          <mxGeometry height="50" width="260" x="10" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="api_helper" parent="phase45_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ff9800;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;3. path_objects/helpers/&amp;lt;resource&amp;gt;_helper.py&lt;/b&gt;&lt;br&gt;Helper methods for common sequences&lt;br&gt;Reusable API workflows" vertex="1">
+          <mxGeometry height="50" width="260" x="10" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="api_test" parent="phase45_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ff9800;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;4. tests/api/test_&amp;lt;resource&amp;gt;.py&lt;/b&gt;&lt;br&gt;Pytest test class for API tests&lt;br&gt;client fixture → assertions" vertex="1">
+          <mxGeometry height="50" width="260" x="10" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="api_pattern" parent="phase45_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#ff9800;fontSize=8;align=left;spacingLeft=8;fontFamily=Courier New;" value="&lt;b&gt;Test Pattern:&lt;/b&gt;&lt;br&gt;&lt;code&gt;def test_get_all(self, client):&lt;br&gt;  res = client.resource.get_all()&lt;br&gt;  assert res.is_status_code(200)&lt;/code&gt;" vertex="1">
+          <mxGeometry height="50" width="260" x="10" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="api_e1" edge="1" parent="phase45_box" source="api_client" style="rounded=1;strokeWidth=1;strokeColor=#ff9800;" target="api_resource">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="api_e2" edge="1" parent="phase45_box" source="api_resource" style="rounded=1;strokeWidth=1;strokeColor=#ff9800;" target="api_helper">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="api_e3" edge="1" parent="phase45_box" source="api_helper" style="rounded=1;strokeWidth=1;strokeColor=#ff9800;" target="api_test">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="api_e4" edge="1" parent="phase45_box" source="api_test" style="rounded=1;strokeWidth=1;strokeColor=#ff9800;" target="api_pattern">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p4_api" edge="1" parent="1" source="phase4_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#ff9800;strokeWidth=1;dashed=1;fontSize=8;fontColor=#e65100;" target="phase45_box" value="If API&#xa;endpoints&lt;">
+          <mxGeometry relative="1" x="-0.1" y="20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="850" y="1060" />
+              <mxPoint x="850" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phase5_box" parent="1" style="swimlane;startSize=25;fillColor=#e8f5e9;strokeColor=#82b366;rounded=1;shadow=1;html=1;collapsible=0;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="160" width="500" x="30" y="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="phase5_title" parent="phase5_box" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#2e7d32;" value="&lt;b&gt;Phase 5: Generate conftest.py&lt;/b&gt;" vertex="1">
+          <mxGeometry height="25" width="480" x="10" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_load" parent="phase5_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="&lt;b&gt;[LOAD]&lt;/b&gt; web-fixture-setup.instructions.md" vertex="1">
+          <mxGeometry height="30" width="280" x="15" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_ui" parent="phase5_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;spacingLeft=8;" value="&lt;b&gt;UI conftest (tests/conftest.py)&lt;/b&gt;&lt;br&gt;playwright_manager (session) → page (function)&lt;br&gt;prop (session) → screenshot fixtures (autouse)" vertex="1">
+          <mxGeometry height="50" width="280" x="15" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_api" parent="phase5_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#999999;fontSize=10;align=left;spacingLeft=8;dashed=1;" value="&lt;b&gt;API conftest (optional)&lt;/b&gt;&lt;br&gt;tests/api/conftest.py&lt;br&gt;client + logger + config" vertex="1">
+          <mxGeometry height="50" width="170" x="315" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_flush" parent="phase5_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#999999;fontSize=10;" value="&lt;b&gt;[FLUSH]&lt;/b&gt; fixture-setup instructions discarded" vertex="1">
+          <mxGeometry height="25" width="280" x="15" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="p5e1" edge="1" parent="phase5_box" source="p5_load" style="rounded=1;strokeWidth=1;strokeColor=#82b366;" target="p5_ui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5e2" edge="1" parent="phase5_box" source="p5_ui" style="rounded=1;strokeWidth=1;strokeColor=#82b366;" target="p5_flush">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p4_p5" edge="1" parent="1" source="phase4_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;strokeWidth=2;" target="phase5_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p5_load_inst" edge="1" parent="1" source="phase5_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;strokeWidth=1;dashed=1;fontSize=9;fontColor=#2e7d32;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="inst_fixture" value="[LOAD]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="1300" />
+              <mxPoint x="840" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phase6_box" parent="1" style="swimlane;startSize=25;fillColor=#e8f5e9;strokeColor=#82b366;rounded=1;shadow=1;html=1;collapsible=0;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="140" width="500" x="30" y="1420" as="geometry" />
+        </mxCell>
+        <mxCell id="phase6_title" parent="phase6_box" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#2e7d32;" value="&lt;b&gt;Phase 6: Validate &amp; Report ✅&lt;/b&gt;" vertex="1">
+          <mxGeometry height="25" width="480" x="10" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_validate" parent="phase6_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;shadow=1;" value="&lt;b&gt;Run Artifact Validator&lt;/b&gt;&lt;br&gt;validate_project(&#39;.&#39;) → Fix errors → Re-validate" vertex="1">
+          <mxGeometry height="38" width="350" x="15" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_report" parent="phase6_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;align=left;spacingLeft=8;" value="&lt;b&gt;Report to User&lt;/b&gt;&lt;br&gt;• Pages captured &amp; Page JSONs created&lt;br&gt;• POM classes generated&lt;br&gt;• Test files generated (UI / API)&lt;br&gt;• Run: pytest tests/ -v --html=reports/report.html" vertex="1">
+          <mxGeometry height="63" width="350" x="15" y="77" as="geometry" />
+        </mxCell>
+        <mxCell id="p6e1" edge="1" parent="phase6_box" source="p6_validate" style="rounded=1;strokeWidth=1;strokeColor=#82b366;" target="p6_report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p5_p6" edge="1" parent="1" source="phase5_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;strokeWidth=2;" target="phase6_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lifecycle_box" parent="1" style="swimlane;startSize=25;fillColor=#fff8e1;strokeColor=#d6b656;rounded=1;shadow=1;html=1;collapsible=0;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="230" width="280" x="880" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="lifecycle_title" parent="lifecycle_box" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#7f6000;" value="&lt;b&gt;Instruction Lifecycle Protocol&lt;/b&gt;" vertex="1">
+          <mxGeometry height="25" width="270" x="5" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="lc1" parent="lifecycle_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="1. &lt;b&gt;GUARD&lt;/b&gt; — Is Load Trigger met?" vertex="1">
+          <mxGeometry height="25" width="260" x="10" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="lc2" parent="lifecycle_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="2. &lt;b&gt;LOAD&lt;/b&gt; — readFile instruction → [LOAD] msg" vertex="1">
+          <mxGeometry height="25" width="260" x="10" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="lc3" parent="lifecycle_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#deebf7;strokeColor=#5b9bd5;fontSize=10;" value="3. &lt;b&gt;SCOPE&lt;/b&gt; — Apply ONLY to current task" vertex="1">
+          <mxGeometry height="25" width="260" x="10" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="lc4" parent="lifecycle_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="4. &lt;b&gt;EXECUTE&lt;/b&gt; — Perform task with instructions" vertex="1">
+          <mxGeometry height="25" width="260" x="10" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="lc5" parent="lifecycle_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#999999;fontSize=10;" value="5. &lt;b&gt;FLUSH&lt;/b&gt; — Discard instructions → [FLUSH] msg" vertex="1">
+          <mxGeometry height="25" width="260" x="10" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="lc6" parent="lifecycle_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#333333;fontSize=10;fontStyle=1;" value="6. &lt;b&gt;NO BLEED&lt;/b&gt; — Flushed = dead. Fresh load each time." vertex="1">
+          <mxGeometry height="25" width="260" x="10" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="rules_box" parent="1" style="swimlane;startSize=25;fillColor=#fce4ec;strokeColor=#b85450;rounded=1;shadow=1;html=1;collapsible=0;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="130" width="600" x="560" y="1420" as="geometry" />
+        </mxCell>
+        <mxCell id="rules_title" parent="rules_box" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#b85450;" value="&lt;b&gt;⛔ Mandatory Rules&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="590" x="5" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="rules_never" parent="rules_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;NEVER:&lt;/b&gt;&lt;br&gt;❌ Generate BDD / .feature files&lt;br&gt;❌ Skip live browsing (Phase 2)&lt;br&gt;❌ Pre-load instruction files&lt;br&gt;❌ Guess locators from memory&lt;br&gt;❌ Use networkidle / hardcode URLs&lt;br&gt;❌ Mix functional areas in one file" vertex="1">
+          <mxGeometry height="95" width="280" x="10" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="rules_always" parent="rules_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;spacingLeft=8;" value="&lt;b&gt;ALWAYS:&lt;/b&gt;&lt;br&gt;✅ XPath locators (from live snapshot)&lt;br&gt;✅ Validate Page JSONs before POM gen&lt;br&gt;✅ Regenerate POMs after JSON changes&lt;br&gt;✅ wait_for_load_state(&#39;domcontentloaded&#39;)&lt;br&gt;✅ logger.info(&quot;Step: ...&quot;) per action&lt;br&gt;✅ Read URLs from config (prop)" vertex="1">
+          <mxGeometry height="95" width="280" x="310" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="swimlane;startSize=22;fillColor=#f5f5f5;strokeColor=#666666;rounded=1;fontSize=10;html=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="250" width="200" x="1170" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_title" parent="legend" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="&lt;b&gt;Legend&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="190" x="5" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" parent="legend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" value="Live Browsing (Mandatory)" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="legend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" value="Instruction Load / Decision" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" parent="legend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;" value="POM / Framework Processing" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" parent="legend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" value="Validation / Output" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="109" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" parent="legend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" value="User Input / Reporting" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="l6" parent="legend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ff9800;fontSize=9;dashed=1;" value="API Scaffolding (Optional)" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="l7" parent="legend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#999999;fontSize=9;dashed=1;" value="Optional / Conditional" vertex="1">
+          <mxGeometry height="22" width="180" x="10" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="l8" parent="legend" style="shape=document;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;size=0.15;" value="📄 Instruction File (Document)" vertex="1">
+          <mxGeometry height="25" width="180" x="10" y="217" as="geometry" />
+        </mxCell>
+        <mxCell id="inst_phase_label1" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=9;fontColor=#7f6000;fontStyle=2;" value="&lt;b&gt;Phase 1&lt;/b&gt; (New only)" vertex="1">
+          <mxGeometry height="20" width="100" x="1155" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="inst_phase_label2" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=9;fontColor=#b85450;fontStyle=2;" value="&lt;b&gt;Phase 2&lt;/b&gt; (Per page)" vertex="1">
+          <mxGeometry height="20" width="100" x="1155" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="inst_phase_label3" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=9;fontColor=#2e7d32;fontStyle=2;" value="&lt;b&gt;Phase 5&lt;/b&gt; (Once)" vertex="1">
+          <mxGeometry height="20" width="100" x="1155" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="bracket1" edge="1" parent="1" source="inst_project_setup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#d6b656;strokeWidth=1;dashed=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="inst_phase_label1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bracket2" edge="1" parent="1" source="inst_page_json" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#b85450;strokeWidth=1;dashed=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=1;exitDx=0;exitDy=0;" target="inst_phase_label2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bracket3" edge="1" parent="1" source="inst_web_locator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#b85450;strokeWidth=1;dashed=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0;exitDx=0;exitDy=0;" target="inst_phase_label2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bracket4" edge="1" parent="1" source="inst_fixture" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#82b366;strokeWidth=1;dashed=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="inst_phase_label3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp_tools" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;spacingLeft=8;shadow=1;" value="&lt;b&gt;🎭 MCP Playwright Tools Used&lt;/b&gt;&lt;br&gt;&lt;hr size=&quot;1&quot;&gt;mcp_playwright_browser_navigate(url)&lt;br&gt;mcp_playwright_browser_snapshot()&lt;br&gt;mcp_playwright_browser_evaluate(js)&lt;br&gt;mcp_playwright_browser_click(ref)&lt;br&gt;mcp_playwright_browser_type(ref, text)&lt;br&gt;mcp_playwright_browser_run_code(code)&lt;br&gt;mcp_playwright_browser_close()" vertex="1">
+          <mxGeometry height="140" width="260" x="560" y="1220" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
