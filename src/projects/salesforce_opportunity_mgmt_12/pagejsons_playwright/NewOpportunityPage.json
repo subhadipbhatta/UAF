@@ -1,0 +1,140 @@
+{
+  "pageName": "NewOpportunityPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "tb_opportunity_name",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//label[text()='Opportunity Name']/ancestor::lightning-input//input",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "cmb_account",
+      "elementType": "ComboBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//label[text()='Account Name']/ancestor::lightning-grouped-combobox//input[@role='combobox']",
+      "elementActionMethods": "click,typeAndSelect",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "opt_account_value",
+      "elementType": "Option",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//lightning-base-combobox-item[@data-value='${account_name}']//span[@class='slds-truncate']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "account_name"
+    },
+    {
+      "elementName": "tb_close_date",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//label[text()='Close Date']/ancestor::lightning-input//input",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "cmb_stage",
+      "elementType": "ComboBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//label[text()='Stage']/ancestor::lightning-combobox//button[@aria-label='Stage']",
+      "elementActionMethods": "click,selectOption",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "opt_stage_value",
+      "elementType": "Option",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//lightning-base-combobox-item[@data-value='${stage_value}']//span[@class='slds-truncate']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "stage_value"
+    },
+    {
+      "elementName": "tb_amount",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//label[contains(text(),'Amount')]/ancestor::lightning-input//input",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "cmb_type",
+      "elementType": "ComboBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//label[text()='Type']/ancestor::lightning-combobox//button[@aria-label='Type']",
+      "elementActionMethods": "click,selectOption",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "opt_type_value",
+      "elementType": "Option",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//lightning-base-combobox-item[@data-value='${type_value}']//span[@class='slds-truncate']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "type_value"
+    },
+    {
+      "elementName": "tb_probability",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//label[contains(text(),'Probability')]/ancestor::lightning-input//input",
+      "elementActionMethods": "getValue",
+      "elementVerificationMethods": "verifyElementValue",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_save",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@name='SaveEdit']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_cancel",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@name='CancelEdit']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}

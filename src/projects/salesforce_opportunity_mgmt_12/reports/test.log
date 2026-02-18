@@ -1,0 +1,84 @@
+2026-02-18 10:55:34 - [INFO] - TEST - conftest.py:26 - ================================================================================
+2026-02-18 10:55:34 - [INFO] - TEST - conftest.py:27 - TEST SESSION STARTED
+2026-02-18 10:55:34 - [INFO] - TEST - conftest.py:28 - ================================================================================
+2026-02-18 10:55:34 - [INFO] - TEST - conftest.py:38 - Loading configuration properties
+2026-02-18 10:55:34 - [INFO] - TEST - conftest.py:40 - Configuration loaded successfully
+2026-02-18 10:55:36 - [INFO] - TEST - test_create_and_delete_opportunity.py:37 - Step 1: Login to Salesforce
+2026-02-18 10:55:37 - [INFO] - TEST - conftest.py:30 - ================================================================================
+2026-02-18 10:55:37 - [INFO] - TEST - conftest.py:31 - TEST SESSION COMPLETED
+2026-02-18 10:55:37 - [INFO] - TEST - conftest.py:32 - ================================================================================
+2026-02-18 10:56:09 - [INFO] - TEST - conftest.py:26 - ================================================================================
+2026-02-18 10:56:09 - [INFO] - TEST - conftest.py:27 - TEST SESSION STARTED
+2026-02-18 10:56:09 - [INFO] - TEST - conftest.py:28 - ================================================================================
+2026-02-18 10:56:09 - [INFO] - TEST - conftest.py:38 - Loading configuration properties
+2026-02-18 10:56:09 - [INFO] - TEST - conftest.py:40 - Configuration loaded successfully
+2026-02-18 10:56:10 - [INFO] - TEST - test_create_and_delete_opportunity.py:37 - Step 1: Login to Salesforce
+2026-02-18 10:56:13 - [INFO] - TEST - conftest.py:30 - ================================================================================
+2026-02-18 10:56:13 - [INFO] - TEST - conftest.py:31 - TEST SESSION COMPLETED
+2026-02-18 10:56:13 - [INFO] - TEST - conftest.py:32 - ================================================================================
+2026-02-18 10:57:06 - [INFO] - TEST - conftest.py:26 - ================================================================================
+2026-02-18 10:57:06 - [INFO] - TEST - conftest.py:27 - TEST SESSION STARTED
+2026-02-18 10:57:06 - [INFO] - TEST - conftest.py:28 - ================================================================================
+2026-02-18 10:57:06 - [INFO] - TEST - conftest.py:38 - Loading configuration properties
+2026-02-18 10:57:06 - [INFO] - TEST - conftest.py:40 - Configuration loaded successfully
+2026-02-18 10:57:07 - [INFO] - TEST - test_create_and_delete_opportunity.py:37 - Step 1: Login to Salesforce
+2026-02-18 10:57:33 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Successfully logged into Salesforce
+2026-02-18 10:57:33 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step 2: Navigate to Opportunities
+2026-02-18 10:58:05 - [INFO] - TEST - conftest.py:30 - ================================================================================
+2026-02-18 10:58:05 - [INFO] - TEST - conftest.py:31 - TEST SESSION COMPLETED
+2026-02-18 10:58:05 - [INFO] - TEST - conftest.py:32 - ================================================================================
+2026-02-18 11:09:04 - [INFO] - TEST - conftest.py:26 - ================================================================================
+2026-02-18 11:09:04 - [INFO] - TEST - conftest.py:27 - TEST SESSION STARTED
+2026-02-18 11:09:04 - [INFO] - TEST - conftest.py:28 - ================================================================================
+2026-02-18 11:09:04 - [INFO] - TEST - conftest.py:38 - Loading configuration properties
+2026-02-18 11:09:04 - [INFO] - TEST - conftest.py:40 - Configuration loaded successfully
+2026-02-18 11:09:06 - [INFO] - TEST - test_create_and_delete_opportunity.py:37 - Step 1: Login to Salesforce
+2026-02-18 11:09:14 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Successfully logged into Salesforce
+2026-02-18 11:09:14 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step 2: Navigate to Opportunities
+2026-02-18 11:09:46 - [INFO] - TEST - conftest.py:30 - ================================================================================
+2026-02-18 11:09:46 - [INFO] - TEST - conftest.py:31 - TEST SESSION COMPLETED
+2026-02-18 11:09:46 - [INFO] - TEST - conftest.py:32 - ================================================================================
+2026-02-18 12:22:52 - [INFO] - TEST - conftest.py:26 - ================================================================================
+2026-02-18 12:22:52 - [INFO] - TEST - conftest.py:27 - TEST SESSION STARTED
+2026-02-18 12:22:52 - [INFO] - TEST - conftest.py:28 - ================================================================================
+2026-02-18 12:22:52 - [INFO] - TEST - conftest.py:38 - Loading configuration properties
+2026-02-18 12:22:52 - [INFO] - TEST - conftest.py:40 - Configuration loaded successfully
+2026-02-18 12:22:53 - [INFO] - TEST - test_create_and_delete_opportunity.py:37 - Step 1: Login to Salesforce
+2026-02-18 12:22:59 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Successfully logged into Salesforce
+2026-02-18 12:22:59 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step 2: Navigate to Opportunities
+2026-02-18 12:23:31 - [INFO] - TEST - conftest.py:30 - ================================================================================
+2026-02-18 12:23:31 - [INFO] - TEST - conftest.py:31 - TEST SESSION COMPLETED
+2026-02-18 12:23:31 - [INFO] - TEST - conftest.py:32 - ================================================================================
+2026-02-18 12:24:31 - [INFO] - TEST - conftest.py:26 - ================================================================================
+2026-02-18 12:24:31 - [INFO] - TEST - conftest.py:27 - TEST SESSION STARTED
+2026-02-18 12:24:31 - [INFO] - TEST - conftest.py:28 - ================================================================================
+2026-02-18 12:24:31 - [INFO] - TEST - conftest.py:38 - Loading configuration properties
+2026-02-18 12:24:31 - [INFO] - TEST - conftest.py:40 - Configuration loaded successfully
+2026-02-18 12:24:32 - [INFO] - TEST - test_create_and_delete_opportunity.py:37 - Step 1: Login to Salesforce
+2026-02-18 12:24:38 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Successfully logged into Salesforce
+2026-02-18 12:24:38 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step 2: Navigate to Opportunities
+2026-02-18 12:25:10 - [INFO] - TEST - conftest.py:30 - ================================================================================
+2026-02-18 12:25:10 - [INFO] - TEST - conftest.py:31 - TEST SESSION COMPLETED
+2026-02-18 12:25:10 - [INFO] - TEST - conftest.py:32 - ================================================================================
+2026-02-18 12:25:41 - [INFO] - TEST - conftest.py:26 - ================================================================================
+2026-02-18 12:25:41 - [INFO] - TEST - conftest.py:27 - TEST SESSION STARTED
+2026-02-18 12:25:41 - [INFO] - TEST - conftest.py:28 - ================================================================================
+2026-02-18 12:25:41 - [INFO] - TEST - conftest.py:38 - Loading configuration properties
+2026-02-18 12:25:41 - [INFO] - TEST - conftest.py:40 - Configuration loaded successfully
+2026-02-18 12:25:42 - [INFO] - TEST - test_create_and_delete_opportunity.py:37 - Step 1: Login to Salesforce
+2026-02-18 12:25:47 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Successfully logged into Salesforce
+2026-02-18 12:25:47 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step 2: Navigate to Opportunities
+2026-02-18 12:26:19 - [INFO] - TEST - conftest.py:30 - ================================================================================
+2026-02-18 12:26:19 - [INFO] - TEST - conftest.py:31 - TEST SESSION COMPLETED
+2026-02-18 12:26:19 - [INFO] - TEST - conftest.py:32 - ================================================================================
+2026-02-18 12:28:16 - [INFO] - TEST - conftest.py:26 - ================================================================================
+2026-02-18 12:28:16 - [INFO] - TEST - conftest.py:27 - TEST SESSION STARTED
+2026-02-18 12:28:16 - [INFO] - TEST - conftest.py:28 - ================================================================================
+2026-02-18 12:28:16 - [INFO] - TEST - conftest.py:38 - Loading configuration properties
+2026-02-18 12:28:16 - [INFO] - TEST - conftest.py:40 - Configuration loaded successfully
+2026-02-18 12:28:17 - [INFO] - TEST - test_create_and_delete_opportunity.py:37 - Step 1: Login to Salesforce
+2026-02-18 12:28:23 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Successfully logged into Salesforce
+2026-02-18 12:28:23 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step 2: Navigate to Opportunities
+2026-02-18 12:28:55 - [INFO] - TEST - conftest.py:30 - ================================================================================
+2026-02-18 12:28:55 - [INFO] - TEST - conftest.py:31 - TEST SESSION COMPLETED
+2026-02-18 12:28:55 - [INFO] - TEST - conftest.py:32 - ================================================================================

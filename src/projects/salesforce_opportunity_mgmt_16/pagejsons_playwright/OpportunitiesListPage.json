@@ -1,0 +1,74 @@
+{
+  "pageName": "OpportunitiesListPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "btn_new",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[.//span[text()='New'] or @name='New']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tb_search_list",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[contains(@placeholder, 'Search this list')]",
+      "elementActionMethods": "setText,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "link_opportunity",
+      "elementType": "Link",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//a[@data-refid='recordId' and contains(@href, '/Opportunity/')]//span[contains(text(), '${opportunity_name}')]",
+      "elementActionMethods": "click,getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "opportunity_name"
+    },
+    {
+      "elementName": "grd_opportunities",
+      "elementType": "Grid",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//table[contains(@class, 'slds-table')]",
+      "elementActionMethods": "getRowCount",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_item_count",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[@class='countSortedByFilteredBy']//span",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_refresh",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[contains(@title, 'Refresh') or .//span[text()='Refresh']]",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}

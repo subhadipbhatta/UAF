@@ -1,0 +1,107 @@
+{
+  "pageName": "OpportunityDetailPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "lb_opportunity_name",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[contains(@class,'custom-truncate')]/lightning-formatted-text[text()='${opportunity_name}']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText,verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "opportunity_name"
+    },
+    {
+      "elementName": "lb_account_name",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[text()='Account Name']/ancestor::force-highlights-details-item//a[@data-refid='recordId']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText,verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_stage",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[text()='Stage']/ancestor::force-highlights-details-item//lightning-formatted-text",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText,verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_amount",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[text()='Amount']/ancestor::force-highlights-details-item//lightning-formatted-number",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText,verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_close_date",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[text()='Close Date']/ancestor::force-highlights-details-item//lightning-formatted-text",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText,verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_show_more_actions",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@title='Show more actions']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "mnu_delete",
+      "elementType": "MenuItem",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//a[@role='menuitem' and @title='Delete']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_delete_confirm",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@title='Delete' and contains(@class,'slds-button')]",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_success_message",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[contains(@class,'toastMessage')]/descendant::div[@part='message']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText,verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}

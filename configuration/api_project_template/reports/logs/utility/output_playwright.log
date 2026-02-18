@@ -1,0 +1,10 @@
+25/01/26 07:23:36 PM: INFO: get_json_data_dump: Line:454 ######## C:\Users\PawanKumarSingh\demo\hcsc_simplified\src\projects\booksdemo\pagejsons_playwright\bookstore_page.json Reading Playwright Json Files Data ########
+25/01/26 07:23:36 PM: INFO: validate_pom: Line:272 -------------------- Error occurred for Playwright POM: BookStorePage -----------------------
+25/01/26 07:23:36 PM: ERROR: validate_pom: Line:276 Verification method verifyElementText of element type Div of 4 locator is not present in supported verification method
+25/01/26 07:23:36 PM: ERROR: validate_pom: Line:276 Verification method verifyElementText of element type Div of 5 locator is not present in supported verification method
+25/01/26 07:23:36 PM: ERROR: validate_pom: Line:276 Verification method verifyElementText of element type Div of 6 locator is not present in supported verification method
+25/01/26 07:23:36 PM: INFO: process_all_poms: Line:261 --- Processing completed for 1 Playwright POM object(s) with combined Actions and Verifications. --- 
+25/01/26 07:23:49 PM: INFO: get_json_data_dump: Line:454 ######## C:\Users\PawanKumarSingh\demo\hcsc_simplified\src\projects\booksdemo\pagejsons_playwright\bookstore_page.json Reading Playwright Json Files Data ########
+25/01/26 07:23:49 PM: INFO: validate_pom: Line:267 -------------------- No Error occurred, Successfully validated Playwright POM : BookStorePage -----------------------
+25/01/26 07:23:49 PM: INFO: py_pom_writer: Line:469 -- Playwright Pom processed and created : C:\Users\PawanKumarSingh\demo\hcsc_simplified\src\projects\booksdemo\pageobjects\pw_pages\BookStorePage.py:--
+25/01/26 07:23:49 PM: INFO: process_all_poms: Line:261 --- Processing completed for 1 Playwright POM object(s) with combined Actions and Verifications. --- 

@@ -1,0 +1,9 @@
+2026/02/17-21:34:06.746 5890 Reusing MANIFEST C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/02/17-21:34:06.746 5890 Recovering log #7
+2026/02/17-21:34:06.747 5890 Reusing old log C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb/000007.log 
+2026/02/17-21:34:07.962 af60 Compacting 1@1 + 1@2 files
+2026/02/17-21:34:07.980 af60 Generated table #10@1: 448 keys, 890152 bytes
+2026/02/17-21:34:07.980 af60 Compacted 1@1 + 1@2 files => 890152 bytes
+2026/02/17-21:34:07.987 af60 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/02/17-21:34:07.991 af60 Delete type=2 #5
+2026/02/17-21:34:07.991 af60 Delete type=2 #8

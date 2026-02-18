@@ -1,0 +1,151 @@
+{
+  "pageName": "OpportunityDetailPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "lb_opportunity_name",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//h1[contains(@class, 'slds-page-header__title')]//span[contains(@class, 'uiOutputText')]",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_account_name",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[text()='Account Name']/ancestor::div[contains(@class, 'slds-form-element')]//a",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_close_date",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[text()='Close Date']/ancestor::div[contains(@class, 'slds-form-element')]//lightning-formatted-text",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_stage",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[text()='Stage']/ancestor::div[contains(@class, 'slds-form-element')]//lightning-formatted-text",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_amount",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[text()='Amount']/ancestor::div[contains(@class, 'slds-form-element')]//lightning-formatted-text",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_probability",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[text()='Probability (%)']/ancestor::div[contains(@class, 'slds-form-element')]//lightning-formatted-text",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_type",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//span[text()='Type']/ancestor::div[contains(@class, 'slds-form-element')]//lightning-formatted-text",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyElementText",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_edit",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@name='Edit' or text()='Edit']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_show_more_actions",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[contains(@class, 'slds-button') and contains(@title, 'more actions')]",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "mnu_delete",
+      "elementType": "MenuItem",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//a[@title='Delete' or .//span[text()='Delete']]",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_delete_confirm",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@title='Delete' or text()='Delete']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tab_details",
+      "elementType": "Tab",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//a[@data-tab-name='detailTab' or contains(text(), 'Details')]",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsSelected",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tab_related",
+      "elementType": "Tab",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//a[@data-tab-name='relatedListsTab' or contains(text(), 'Related')]",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsSelected",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}

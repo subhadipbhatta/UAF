@@ -1,0 +1,114 @@
+2026-02-17 21:26:16 - [INFO] - BDD_TEST - conftest.py:232 - SCENARIO STARTED: Create a new opportunity and verify its details
+2026-02-17 21:26:16 - [INFO] - BDD_TEST - conftest.py:50 - ================================================================================
+2026-02-17 21:26:16 - [INFO] - BDD_TEST - conftest.py:51 - BDD TEST SESSION STARTED
+2026-02-17 21:26:16 - [INFO] - BDD_TEST - conftest.py:52 - ================================================================================
+2026-02-17 21:26:16 - [INFO] - BDD_TEST - conftest.py:62 - Loading configuration properties
+2026-02-17 21:26:16 - [INFO] - BDD_TEST - conftest.py:64 - Configuration loaded successfully
+2026-02-17 21:26:16 - [INFO] - BDD_TEST - conftest.py:71 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-17 21:26:16 - [INFO] - BDD_TEST - conftest.py:122 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:26:17 - [INFO] - BDD_TEST - conftest.py:139 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:26:17 - [INFO] - BDD_TEST - conftest.py:187 - Initializing LoginPage page object
+2026-02-17 21:26:17 - [INFO] - BDD_TEST - test_opportunity_management.py:18 - Navigating to Salesforce login page
+2026-02-17 21:27:01 - [INFO] - BDD_TEST - test_opportunity_management.py:34 - Successfully logged into Salesforce
+2026-02-17 21:27:01 - [INFO] - BDD_TEST - conftest.py:194 - Initializing SalesforceNavigation page object
+2026-02-17 21:27:01 - [INFO] - BDD_TEST - test_opportunity_management.py:42 - Navigating to Opportunities page
+2026-02-17 21:27:05 - [ERROR] - BDD_TEST - conftest.py:224 - STEP FAILED: Given I navigate to the Opportunities page
+2026-02-17 21:27:05 - [ERROR] - BDD_TEST - conftest.py:225 - Feature: Salesforce Opportunity Management, Scenario: Create a new opportunity and verify its details
+2026-02-17 21:27:05 - [ERROR] - BDD_TEST - conftest.py:226 - Error: Replacement index 1 out of range for positional args tuple
+2026-02-17 21:27:05 - [INFO] - BDD_TEST - conftest.py:238 - SCENARIO COMPLETED: Create a new opportunity and verify its details
+2026-02-17 21:27:05 - [INFO] - BDD_TEST - conftest.py:143 - Closing persistent browser context (profile saved automatically)
+2026-02-17 21:27:05 - [INFO] - BDD_TEST - conftest.py:147 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:27:05 - [INFO] - BDD_TEST - conftest.py:232 - SCENARIO STARTED: Delete an existing opportunity
+2026-02-17 21:27:05 - [INFO] - BDD_TEST - conftest.py:71 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-17 21:27:05 - [INFO] - BDD_TEST - conftest.py:122 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:27:06 - [INFO] - BDD_TEST - conftest.py:139 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:27:06 - [INFO] - BDD_TEST - conftest.py:187 - Initializing LoginPage page object
+2026-02-17 21:27:06 - [INFO] - BDD_TEST - test_opportunity_management.py:18 - Navigating to Salesforce login page
+2026-02-17 21:27:10 - [INFO] - BDD_TEST - test_opportunity_management.py:34 - Successfully logged into Salesforce
+2026-02-17 21:27:10 - [INFO] - BDD_TEST - conftest.py:194 - Initializing SalesforceNavigation page object
+2026-02-17 21:27:10 - [INFO] - BDD_TEST - test_opportunity_management.py:42 - Navigating to Opportunities page
+2026-02-17 21:27:14 - [ERROR] - BDD_TEST - conftest.py:224 - STEP FAILED: Given I navigate to the Opportunities page
+2026-02-17 21:27:14 - [ERROR] - BDD_TEST - conftest.py:225 - Feature: Salesforce Opportunity Management, Scenario: Delete an existing opportunity
+2026-02-17 21:27:14 - [ERROR] - BDD_TEST - conftest.py:226 - Error: Replacement index 1 out of range for positional args tuple
+2026-02-17 21:27:14 - [INFO] - BDD_TEST - conftest.py:238 - SCENARIO COMPLETED: Delete an existing opportunity
+2026-02-17 21:27:14 - [INFO] - BDD_TEST - conftest.py:143 - Closing persistent browser context (profile saved automatically)
+2026-02-17 21:27:14 - [INFO] - BDD_TEST - conftest.py:147 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:27:14 - [INFO] - BDD_TEST - conftest.py:54 - ================================================================================
+2026-02-17 21:27:14 - [INFO] - BDD_TEST - conftest.py:55 - BDD TEST SESSION COMPLETED
+2026-02-17 21:27:14 - [INFO] - BDD_TEST - conftest.py:56 - ================================================================================
+2026-02-17 21:28:38 - [INFO] - BDD_TEST - conftest.py:232 - SCENARIO STARTED: Create a new opportunity and verify its details
+2026-02-17 21:28:38 - [INFO] - BDD_TEST - conftest.py:50 - ================================================================================
+2026-02-17 21:28:38 - [INFO] - BDD_TEST - conftest.py:51 - BDD TEST SESSION STARTED
+2026-02-17 21:28:38 - [INFO] - BDD_TEST - conftest.py:52 - ================================================================================
+2026-02-17 21:28:38 - [INFO] - BDD_TEST - conftest.py:62 - Loading configuration properties
+2026-02-17 21:28:38 - [INFO] - BDD_TEST - conftest.py:64 - Configuration loaded successfully
+2026-02-17 21:28:38 - [INFO] - BDD_TEST - conftest.py:71 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-17 21:28:38 - [INFO] - BDD_TEST - conftest.py:122 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:28:39 - [INFO] - BDD_TEST - conftest.py:139 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:28:39 - [INFO] - BDD_TEST - conftest.py:187 - Initializing LoginPage page object
+2026-02-17 21:28:39 - [INFO] - BDD_TEST - test_opportunity_management.py:18 - Navigating to Salesforce login page
+2026-02-17 21:28:45 - [INFO] - BDD_TEST - test_opportunity_management.py:34 - Successfully logged into Salesforce
+2026-02-17 21:28:45 - [INFO] - BDD_TEST - conftest.py:194 - Initializing SalesforceNavigation page object
+2026-02-17 21:28:45 - [INFO] - BDD_TEST - test_opportunity_management.py:42 - Navigating to Opportunities page
+2026-02-17 21:29:19 - [ERROR] - BDD_TEST - conftest.py:224 - STEP FAILED: Given I navigate to the Opportunities page
+2026-02-17 21:29:19 - [ERROR] - BDD_TEST - conftest.py:225 - Feature: Salesforce Opportunity Management, Scenario: Create a new opportunity and verify its details
+2026-02-17 21:29:19 - [ERROR] - BDD_TEST - conftest.py:226 - Error: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("//mark[contains(text(), 'Opportunities')]/ancestor::a").first
+
+2026-02-17 21:29:19 - [INFO] - BDD_TEST - conftest.py:238 - SCENARIO COMPLETED: Create a new opportunity and verify its details
+2026-02-17 21:29:19 - [INFO] - BDD_TEST - conftest.py:143 - Closing persistent browser context (profile saved automatically)
+2026-02-17 21:29:19 - [INFO] - BDD_TEST - conftest.py:147 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:29:19 - [INFO] - BDD_TEST - conftest.py:54 - ================================================================================
+2026-02-17 21:29:19 - [INFO] - BDD_TEST - conftest.py:55 - BDD TEST SESSION COMPLETED
+2026-02-17 21:29:19 - [INFO] - BDD_TEST - conftest.py:56 - ================================================================================
+2026-02-17 21:31:47 - [INFO] - BDD_TEST - conftest.py:232 - SCENARIO STARTED: Create a new opportunity and verify its details
+2026-02-17 21:31:47 - [INFO] - BDD_TEST - conftest.py:50 - ================================================================================
+2026-02-17 21:31:47 - [INFO] - BDD_TEST - conftest.py:51 - BDD TEST SESSION STARTED
+2026-02-17 21:31:47 - [INFO] - BDD_TEST - conftest.py:52 - ================================================================================
+2026-02-17 21:31:47 - [INFO] - BDD_TEST - conftest.py:62 - Loading configuration properties
+2026-02-17 21:31:47 - [INFO] - BDD_TEST - conftest.py:64 - Configuration loaded successfully
+2026-02-17 21:31:47 - [INFO] - BDD_TEST - conftest.py:71 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-17 21:31:47 - [INFO] - BDD_TEST - conftest.py:122 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:31:48 - [INFO] - BDD_TEST - conftest.py:139 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:31:48 - [INFO] - BDD_TEST - conftest.py:187 - Initializing LoginPage page object
+2026-02-17 21:31:48 - [INFO] - BDD_TEST - test_opportunity_management.py:18 - Navigating to Salesforce login page
+2026-02-17 21:31:54 - [INFO] - BDD_TEST - test_opportunity_management.py:34 - Successfully logged into Salesforce
+2026-02-17 21:31:54 - [INFO] - BDD_TEST - conftest.py:194 - Initializing SalesforceNavigation page object
+2026-02-17 21:31:54 - [INFO] - BDD_TEST - test_opportunity_management.py:42 - Navigating to Opportunities page
+2026-02-17 21:32:07 - [ERROR] - BDD_TEST - conftest.py:224 - STEP FAILED: Given I navigate to the Opportunities page
+2026-02-17 21:32:07 - [ERROR] - BDD_TEST - conftest.py:225 - Feature: Salesforce Opportunity Management, Scenario: Create a new opportunity and verify its details
+2026-02-17 21:32:07 - [ERROR] - BDD_TEST - conftest.py:226 - Error: Page.wait_for_selector: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("//lightning-formatted-rich-text//mark[contains(text(), 'Opportunities')] | //one-app-launcher-menu-item//mark[contains(text(), 'Opportunities')]") to be visible
+
+2026-02-17 21:32:07 - [INFO] - BDD_TEST - conftest.py:238 - SCENARIO COMPLETED: Create a new opportunity and verify its details
+2026-02-17 21:32:07 - [INFO] - BDD_TEST - conftest.py:143 - Closing persistent browser context (profile saved automatically)
+2026-02-17 21:32:07 - [INFO] - BDD_TEST - conftest.py:147 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:32:07 - [INFO] - BDD_TEST - conftest.py:54 - ================================================================================
+2026-02-17 21:32:07 - [INFO] - BDD_TEST - conftest.py:55 - BDD TEST SESSION COMPLETED
+2026-02-17 21:32:07 - [INFO] - BDD_TEST - conftest.py:56 - ================================================================================
+2026-02-17 21:34:00 - [INFO] - BDD_TEST - conftest.py:232 - SCENARIO STARTED: Create a new opportunity and verify its details
+2026-02-17 21:34:01 - [INFO] - BDD_TEST - conftest.py:50 - ================================================================================
+2026-02-17 21:34:01 - [INFO] - BDD_TEST - conftest.py:51 - BDD TEST SESSION STARTED
+2026-02-17 21:34:01 - [INFO] - BDD_TEST - conftest.py:52 - ================================================================================
+2026-02-17 21:34:01 - [INFO] - BDD_TEST - conftest.py:62 - Loading configuration properties
+2026-02-17 21:34:01 - [INFO] - BDD_TEST - conftest.py:64 - Configuration loaded successfully
+2026-02-17 21:34:01 - [INFO] - BDD_TEST - conftest.py:71 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-17 21:34:01 - [INFO] - BDD_TEST - conftest.py:122 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:34:01 - [INFO] - BDD_TEST - conftest.py:139 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:34:01 - [INFO] - BDD_TEST - conftest.py:187 - Initializing LoginPage page object
+2026-02-17 21:34:01 - [INFO] - BDD_TEST - test_opportunity_management.py:18 - Navigating to Salesforce login page
+2026-02-17 21:34:07 - [INFO] - BDD_TEST - test_opportunity_management.py:34 - Successfully logged into Salesforce
+2026-02-17 21:34:07 - [INFO] - BDD_TEST - conftest.py:194 - Initializing SalesforceNavigation page object
+2026-02-17 21:34:07 - [INFO] - BDD_TEST - test_opportunity_management.py:42 - Navigating to Opportunities page
+2026-02-17 21:34:09 - [INFO] - BDD_TEST - test_opportunity_management.py:62 - Successfully navigated to Opportunities page
+2026-02-17 21:34:09 - [INFO] - BDD_TEST - conftest.py:201 - Initializing OpportunitiesListPage page object
+2026-02-17 21:34:09 - [INFO] - BDD_TEST - test_opportunity_management.py:81 - Clicking New button to create opportunity
+2026-02-17 21:34:12 - [INFO] - BDD_TEST - test_opportunity_management.py:86 - New Opportunity modal opened
+2026-02-17 21:34:12 - [INFO] - BDD_TEST - conftest.py:238 - SCENARIO COMPLETED: Create a new opportunity and verify its details
+2026-02-17 21:34:12 - [INFO] - BDD_TEST - conftest.py:143 - Closing persistent browser context (profile saved automatically)
+2026-02-17 21:34:12 - [INFO] - BDD_TEST - conftest.py:147 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_16\browser_profile
+2026-02-17 21:34:12 - [INFO] - BDD_TEST - conftest.py:54 - ================================================================================
+2026-02-17 21:34:12 - [INFO] - BDD_TEST - conftest.py:55 - BDD TEST SESSION COMPLETED
+2026-02-17 21:34:12 - [INFO] - BDD_TEST - conftest.py:56 - ================================================================================

@@ -1,0 +1,52 @@
+{
+  "pageName": "SalesforceNavigation",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "btn_app_launcher",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[contains(@class, 'appLauncher') or @title='App Launcher']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tb_app_search",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[contains(@placeholder, 'Search apps')]",
+      "elementActionMethods": "setText,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "link_app_item",
+      "elementType": "Link",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//mark[contains(text(), '${app_name}')]/ancestor::a",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "app_name"
+    },
+    {
+      "elementName": "link_opportunities_nav",
+      "elementType": "Link",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//a[@title='Opportunities' or .//span[text()='Opportunities']]",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}

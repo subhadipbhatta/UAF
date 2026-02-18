@@ -1,0 +1,6 @@
+2026/02/18-12:28:22.840 a194 Reusing MANIFEST C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_12\browser_data\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/02/18-12:28:22.841 a194 Recovering log #7
+2026/02/18-12:28:22.846 a194 Reusing old log C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_12\browser_data\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb/000007.log 
+2026/02/18-12:28:27.657 a158 Level-0 table #13: started
+2026/02/18-12:28:27.684 a158 Level-0 table #13: 2212094 bytes OK
+2026/02/18-12:28:27.688 a158 Delete type=0 #7

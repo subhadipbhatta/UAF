@@ -11,10 +11,34 @@ import sys
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from collab.core.utils.settings_loader import Settings
+# Add framework src to Python path
+framework_src = project_root.parent.parent
+sys.path.insert(0, str(framework_src))
 
-# Initialize settings
-Settings.initialize()
+from collab.core.utils.config_reader import ConfigReader
+from collab.core.utils.logger_factory import LoggerFactory
+
+
+@pytest.fixture(scope='session')
+def logger():
+    """Session-level logger"""
+    log = LoggerFactory.get_logger("TEST")
+    log.info("=" * 80)
+    log.info("TEST SESSION STARTED")
+    log.info("=" * 80)
+    yield log
+    log.info("=" * 80)
+    log.info("TEST SESSION COMPLETED")
+    log.info("=" * 80)
+
+
+@pytest.fixture(scope='session')
+def prop(logger):
+    """Load configuration properties"""
+    logger.info("Loading configuration properties")
+    ConfigReader.load_all_configs()
+    logger.info("Configuration loaded successfully")
+    return ConfigReader
 
 
 @pytest.fixture(scope="session")
@@ -74,12 +98,6 @@ def page(browser):
     yield page
     
     page.close()
-
-
-@pytest.fixture(scope="session")
-def base_url():
-    """Get base URL from settings"""
-    return Settings.get_setting("test.baseURI", "https://login.salesforce.com")
 
 
 def pytest_configure(config):

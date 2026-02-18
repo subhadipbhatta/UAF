@@ -1,0 +1,21 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e6]:
+      - img [ref=e7]
+      - generic [ref=e8]: Salesforce
+    - heading "Verify Your Identity" [level=2] [ref=e9]
+    - generic [ref=e11]:
+      - paragraph [ref=e12]:
+        - text: You're trying to
+        - strong [ref=e13]: log in to Salesforce
+        - text: . To make sure your Salesforce account is secure, we have to verify your identity.
+        - text: Enter the verification code we emailed to pa**************@**am.com.
+      - text: Verification Code
+      - textbox "Verification Code" [ref=e15]
+      - button "Verify" [ref=e16] [cursor=pointer]
+      - generic [ref=e17]:
+        - checkbox "Don't ask again" [checked] [ref=e18]
+        - generic [ref=e19]: Don't ask again
+      - link "Resend Code" [ref=e20] [cursor=pointer]:
+        - /url: /_ui/identity/verification/method/EmailVerificationStartUi/e?vcsrf=pDWXxXEGZY5AAbYyvOkZAGf2qE6ZR5DIj8z-o0Xf0k54w8UPyJXBCxV4A8alhWM3vBLY6oBhTFwzKK8X2qWrYWnRTZ-rIqdq18APD3yvZKK4ksMUQnselGeRlDL8Tc-jH94mvPGhPV7wtvNNspMbx4qZwtZs5i-UavIY_WARD1NH7OnEASk0g73MxsYjHhMfTNsdCaO9n_L9dN8Ojpe7X3xoBSvs5i4W3QP2TGDYKCWPksDftlAhq5jthWapxKBWfGFLNknR22jqi9BOLbdCZxw7985_7tovC0KyYuUqfHAfn5BDY7kYs1a4mBHew-p9fxZ4grU2X5pwZKoOjgyzeSK_ccpQWtwxK3ea7oMjz4eE5m1W_6IELulm3WPweGFB3danopcc1PjKT6LpVB1iPxjNHmvwTgGQ_duyrPtCC54Hcxqlxf2F1c4g4Fw0GTMIzMR0LLjOpO28jaBB60ycaKbOxPW9ooSiLSLZLlluANe8jp4JvRt21PhtkN4ha7yMLJLIEn3qIkKLaVaIFXkFXolvwjjitt_QsLeu4wPBRKiysgwlr6GfEyhQ6Ty6tk-BWfZVxAInarwQL9XulgoHVfZVcqmgJrtPTsOi97epONC4byPgUcRj7d99dAhXsysX6UvLs8c50NZLi-uBCnyRdGeEP8leq1t3jLIe1lSWrc0%3D&vpol=ic&vflid=0&vfgrp=1412998998&retURL=%2Fsecur%2Ffrontdoor.jsp%3Fallp%3D1%26cshc%3DN000009doP0N00000srhfe%26apv%3D1%26display%3Dpage%26ucs%3D1&vir=1
+  - generic [ref=e21]: © 2026 Salesforce, Inc. All rights reserved.

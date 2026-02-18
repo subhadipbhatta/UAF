@@ -10,6 +10,7 @@
       "locatorIdentifierType": "xpath",
       "locatorIdentifierValue": "//input[@id='username']",
       "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
       "locatorChain": "first",
       "isDynamic": false,
       "dynamicParameter": ""
@@ -20,6 +21,7 @@
       "locatorIdentifierType": "xpath",
       "locatorIdentifierValue": "//input[@id='password']",
       "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
       "locatorChain": "first",
       "isDynamic": false,
       "dynamicParameter": ""
@@ -30,6 +32,7 @@
       "locatorIdentifierType": "xpath",
       "locatorIdentifierValue": "//input[@id='Login' and @type='submit']",
       "elementActionMethods": "click",
+      "elementVerificationMethods": "",
       "locatorChain": "first",
       "isDynamic": false,
       "dynamicParameter": ""

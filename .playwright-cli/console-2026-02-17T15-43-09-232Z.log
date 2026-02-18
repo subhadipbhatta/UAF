@@ -1,0 +1,6 @@
+[    2402ms] [WARNING] An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing. @ https://login.salesforce.com/s.gif:0
+[    3071ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://c.salesforce.com/login-messages/promos.html:0
+[   77897ms] [WARNING] ComponentProfiler: Component-level profiling has not been enabled. @ https://b.static.lightning.force.com/ind138.sfdc-y37hzm/aurafile/%7B%22mode%22%3A%22PROD%22%2C%22dfs%22%3A%22c%22%2C%22app%22%3A%22one%3Aone%22%2C%22ls%22%3A1%2C%22lrmc%22%3A%22551347034%22%2C%22ln%22%3A1%7D/vImx_tKQvdrm6-TZjx6luQ/apppart3-4.js:2055
+[  152038ms] [WARNING] <lightning-input> The role attribute value is invalid. Options are: 'combobox' @ https://b.static.lightning.force.com/ind138.sfdc-y37hzm/aurafile/%7B%22mode%22%3A%22PROD%22%2C%22dfs%22%3A%22c%22%2C%22app%22%3A%22one%3Aone%22%2C%22ls%22%3A1%2C%22lrmc%22%3A%22551347034%22%2C%22ln%22%3A1%7D/VHvpb1sBjzN7iF8lKFYoKg/apppart4-4.js:2570
+[ 7276755ms] [WARNING] An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing. @ https://amazoncominc70.my.salesforce.com/s.gif:0
+[ 7277116ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://c.salesforce.com/login-messages/in/promos.html:0

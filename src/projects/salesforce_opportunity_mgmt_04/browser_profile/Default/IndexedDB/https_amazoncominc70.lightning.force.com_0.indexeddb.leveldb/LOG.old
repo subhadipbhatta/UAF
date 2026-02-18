@@ -1,0 +1,6 @@
+2026/02/17-22:03:21.663 c84 Creating DB C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb since it was missing.
+2026/02/17-22:03:21.672 c84 Reusing MANIFEST C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile\Default\IndexedDB\https_amazoncominc70.lightning.force.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/02/17-22:03:22.148 1c58 Level-0 table #5: started
+2026/02/17-22:03:22.157 1c58 Level-0 table #5: 11767 bytes OK
+2026/02/17-22:03:22.168 1c58 Delete type=0 #3
+2026/02/17-22:03:22.168 c84 Manual compaction at level-0 from '\x00\x08\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x09\x00\x00\x00' @ 0 : 0; will stop at (end)

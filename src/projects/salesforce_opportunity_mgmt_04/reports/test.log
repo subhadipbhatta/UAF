@@ -1,0 +1,90 @@
+2026-02-17 22:01:59 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-17 22:01:59 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-17 22:01:59 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-17 22:01:59 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-17 22:01:59 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-17 22:01:59 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-17 22:01:59 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-17 22:02:00 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-17 22:02:00 - [INFO] - TEST - test_opportunity_management.py:15 - Step: Login to Salesforce
+2026-02-17 22:02:00 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-17 22:02:02 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-17 22:02:02 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-17 22:02:02 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-17 22:02:02 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-17 22:02:56 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-17 22:02:56 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-17 22:02:56 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-17 22:02:56 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-17 22:02:56 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-17 22:02:57 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-17 22:02:57 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-17 22:02:57 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-17 22:02:57 - [INFO] - TEST - test_opportunity_management.py:15 - Step: Login to Salesforce
+2026-02-17 22:03:22 - [INFO] - TEST - test_opportunity_management.py:28 - Step: Navigate to Opportunities tab
+2026-02-17 22:03:25 - [INFO] - TEST - test_opportunity_management.py:36 - Step: Click New button
+2026-02-17 22:03:55 - [INFO] - TEST - test_opportunity_management.py:40 - Step: Fill opportunity details
+2026-02-17 22:03:55 - [INFO] - TEST - test_opportunity_management.py:43 - Step: Enter opportunity name
+2026-02-17 22:04:26 - [INFO] - TEST - test_opportunity_management.py:46 - Step: Select account - Edge Communications
+2026-02-17 22:05:57 - [INFO] - TEST - test_opportunity_management.py:52 - Step: Enter close date - 30 days from today
+2026-02-17 22:06:57 - [INFO] - TEST - test_opportunity_management.py:57 - Step: Select stage - Proposal/Price Quote
+2026-02-17 22:07:57 - [INFO] - TEST - test_opportunity_management.py:61 - Step: Enter amount - 50000
+2026-02-17 22:08:27 - [INFO] - TEST - test_opportunity_management.py:64 - Step: Select type - Existing Business
+2026-02-17 22:09:27 - [INFO] - TEST - test_opportunity_management.py:68 - Step: Enter probability - 75
+2026-02-17 22:09:57 - [INFO] - TEST - test_opportunity_management.py:71 - Step: Click Save
+2026-02-17 22:10:57 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-17 22:10:58 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-17 22:10:58 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-17 22:10:58 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-17 22:10:58 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 12:49:23 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 12:49:23 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 12:49:23 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 12:49:23 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 12:49:23 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 12:49:24 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 12:49:24 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 12:49:24 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 12:49:24 - [INFO] - TEST - test_create_and_delete_opportunity.py:28 - ================================================================================
+2026-02-18 12:49:24 - [INFO] - TEST - test_create_and_delete_opportunity.py:29 - TEST: Create and Delete Opportunity
+2026-02-18 12:49:24 - [INFO] - TEST - test_create_and_delete_opportunity.py:30 - ================================================================================
+2026-02-18 12:49:24 - [INFO] - TEST - test_create_and_delete_opportunity.py:33 - Step 1: Login to Salesforce
+2026-02-18 12:49:26 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 12:49:26 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 12:49:26 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 12:49:26 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 12:49:26 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 13:00:39 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 13:00:39 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 13:00:39 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 13:00:39 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 13:00:39 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 13:00:40 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 13:00:40 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 13:00:40 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 13:00:40 - [INFO] - TEST - test_create_and_delete_opportunity.py:28 - ================================================================================
+2026-02-18 13:00:40 - [INFO] - TEST - test_create_and_delete_opportunity.py:29 - TEST: Create and Delete Opportunity
+2026-02-18 13:00:40 - [INFO] - TEST - test_create_and_delete_opportunity.py:30 - ================================================================================
+2026-02-18 13:00:40 - [INFO] - TEST - test_create_and_delete_opportunity.py:33 - Step 1: Login to Salesforce
+2026-02-18 13:00:42 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 13:00:43 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 13:00:43 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 13:00:43 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 13:00:43 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 13:16:26 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 13:16:26 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 13:16:26 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 13:16:26 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 13:16:26 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 13:16:27 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 13:16:27 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 13:16:27 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 13:16:27 - [INFO] - TEST - test_create_and_delete_opportunity.py:14 - Step: Login to Salesforce
+2026-02-18 13:16:33 - [INFO] - TEST - test_create_and_delete_opportunity.py:30 - Step: Navigate to Opportunities list
+2026-02-18 13:16:34 - [INFO] - TEST - test_create_and_delete_opportunity.py:36 - Step: Click New to create opportunity
+2026-02-18 13:16:36 - [INFO] - TEST - test_create_and_delete_opportunity.py:42 - Step: Fill in opportunity details
+2026-02-18 13:17:37 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 13:17:38 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 13:17:38 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 13:17:38 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 13:17:38 - [INFO] - TEST - conftest.py:49 - ================================================================================
