@@ -10,101 +10,7 @@ For Salesforce, `locatorIdentifierType` MUST be `"xpath"`. NEVER use `"css_selec
 
 ---
 
-## CRITICAL WORKFLOW: Snapshot → Extract → Validate
-
-**MANDATORY SEQUENCE** for creating every locator:
-
-1. **TAKE SNAPSHOT** - Use `mcp_playwright_browser_snapshot()` on the actual page where the element exists
-2. **FIND ELEMENT** - Locate the exact element in the snapshot output by searching for visible text, titles, or labels
-3. **EXTRACT HTML** - Copy the complete HTML tag structure from the snapshot (including all attributes)
-4. **BUILD XPATH** - Create XPath based on the actual HTML structure, not assumptions
-5. **VERIFY TYPE** - Map the HTML tag/role to correct `elementType` using the table below
-6. **TEST LOCATOR** - Before saving JSON, verify the XPath works using browser developer tools or `mcp_playwright_browser_evaluate()`
-
-**NEVER:**
-- Create locators from memory or assumptions
-- Guess element tags based on visual appearance or test prompt language
-- Skip snapshot verification
-- Reuse locators from different pages without verification
-
----
-
-## CRITICAL: Verify Element Type from DOM — Never Trust Test Prompts or Visual Appearance
-
-**ALWAYS** determine `elementType` by inspecting the actual HTML tag in the page snapshot or DOM. **NEVER** assume the element type based on:
-- What the test scenario calls it ("button", "dropdown", "link")
-- What user prompt implies ("Click Delete button")
-- Visual appearance (something that looks like a button might be a `<div>` or `<a>`)
-- Element position or styling
-
-### Why This Matters
-
-Test prompts use casual language ("click the Delete button") but the real DOM element may be a completely different tag. Using the wrong `elementType` causes:
-- Wrong prefix in `elementName` (e.g. `btn_` instead of `mnu_`)
-- Wrong `elementActionMethods` (validation failure)
-- Wrong generated POM method signatures
-
-### Element Type Resolution Rules
-
-**Step 1:** Take a snapshot or inspect the DOM for the target element.
-
-**Step 2:** Map the actual HTML tag/role to the correct `elementType` using this table:
-
-| Actual HTML Tag / Attribute | Correct `elementType` | Prefix | Example XPath |
-|---|---|---|---|
-| `<button>` | Button | `btn_` | `//button[@name='Save']` |
-| `<div title="X">` (acting as button) | Div | `div_` | `//div[@title='New']` |
-| `<div role="button">` | Button | `btn_` | `//div[@role='button' and @title='New']` |
-| `<input type="text">`, `<input type="password">`, `<input>` (no type) | TextBox | `tb_` | `//input[@name='Name']` |
-| `<a>` (anchor tag) | Link | `link_` | `//a[@title='Edge Communications']` |
-| `<a role="menuitem">` | MenuItem | `mnu_` | `//a[@role='menuitem' and @title='Delete']` |
-| `<div>` (generic container) | Div | `div_` | `//div[@data-aura-rendered-by]` |
-| `<span>`, `<p>`, `<lightning-formatted-text>` (read-only text) | Label | `lb_` | `//span[text()='Stage']` |
-| `<table>` | Grid | `grd_` | `//table[contains(@class,'slds-table')]` |
-| `<select>` | DropDown | `dd_` | `//select[@name='Country']` |
-| `<input type="checkbox">` | CheckBox | `chk_` | `//input[@type='checkbox']` |
-| `<input type="radio">` | RadioButton | `rb_` | `//input[@type='radio']` |
-| `<textarea>` | TextArea | `ta_` | `//textarea[@name='Description']` |
-| `<button>` with combobox `aria-*` attributes | ComboBox | `cmb_` | `//button[@aria-label='Stage']` |
-| `<lightning-base-combobox-item>`, `<li role="option">` | Option | `opt_` | `//lightning-base-combobox-item[@data-value='X']` |
-| `<img>` | Image | `img_` | `//img[@alt='Profile']` |
-| `<iframe>` | Iframe | `iframe_` | `//iframe[@title='Chat']` |
-
-**Step 3:** If the tag is ambiguous (e.g. a `<div>` acting as a button), check for:
-- `role="button"` → use **Button** (`btn_`)
-- `role="menuitem"` → use **MenuItem** (`mnu_`)
-- `role="link"` → use **Link** (`link_`)
-- `role="tab"` → use **Tab** (`tab_`)
-- `role="option"` → use **Option** (`opt_`)
-- `role="checkbox"` → use **CheckBox** (`chk_`)
-- `role="dialog"` → use **Dialog** (`dlg_`)
-
-### Common Salesforce Mismatches
-
-| Test Prompt Says | Actual DOM Element (from snapshot) | Correct Type | Correct Locator Example |
-|---|---|---|---|
-| "Click New button" | `<div title="New">New</div>` | **Div** (`div_`) | `//div[@title='New']` |
-| "Click Delete button" | `<a role="menuitem">Delete</a>` | **MenuItem** (`mnu_`) | `//a[@role='menuitem' and @title='Delete']` |
-| "Click Edit button" | `<a role="menuitem">Edit</a>` | **MenuItem** (`mnu_`) | `//a[@role='menuitem' and @title='Edit']` |
-| "Click Save button" | `<button name="SaveEdit">` | **Button** (`btn_`) | `//button[@name='SaveEdit']` |
-| "Click the opportunity link" | `<a data-refid="recordId">` | **Link** (`link_`) | `//a[@data-refid='recordId' and @title='${name}']` |
-| "Enter value in dropdown" | `<button aria-label="Stage">` | **ComboBox** (`cmb_`) | `//button[@aria-label='Stage']` |
-| "Select option" | `<lightning-base-combobox-item>` | **Option** (`opt_`) | `//lightning-base-combobox-item[@data-value='${value}']` |
-| "Check the field label" | `<span>` or `<lightning-formatted-text>` | **Label** (`lb_`) | `//span[text()='Stage']` |
-| "Click Show more actions button" | `<button title="Show more actions">` | **Button** (`btn_`) | `//button[@title='Show more actions']` |
-
-### Enforcement
-
-- **BEFORE** creating any locator entry, take a snapshot and confirm the HTML tag from it
-- **SEARCH** the snapshot output for the element text, title, or label to find the exact HTML structure
-- **COPY** the actual attributes from the snapshot (don't modify or assume)
-- If you cannot find the element in the snapshot, navigate to that specific page state and take a fresh snapshot
-- If the snapshot shows a different tag than what the test prompt implies, **always use the snapshot's tag**
-- **LOG** when the actual type differs from prompt: e.g. `"New button" is <div title="New">, using Div not Button`
-- **VERIFY** the locator works before saving JSON - use `mcp_playwright_browser_evaluate()` to test:
-  ```javascript
-  (page) => { return document.evaluate("//div[@title='New']", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue !== null }
-  ```
+**DOM Verification:** See `.github/instructions/dom-element-verification.instructions.md` for mandatory snapshot → verify → test workflow before creating any locator.
 
 ---
 
@@ -148,7 +54,15 @@ Test prompts use casual language ("click the Delete button") but the real DOM el
 
 ## ComboBox: 3-Element Pattern
 
-Every Salesforce Lightning ComboBox needs exactly 3 locators:
+Every Salesforce Lightning ComboBox needs exactly 3 locators.
+
+The option element is `lightning-base-combobox-item` with a `data-value` attribute:
+For example, Stage field uses a regular combobox. The option element is `lightning-base-combobox-item` with a `data-value` attribute:
+```html
+<lightning-base-combobox-item data-value="Proposal/Price Quote" role="option">
+  <span title="Proposal/Price Quote">Proposal/Price Quote</span>
+</lightning-base-combobox-item>
+```
 
 ```json
 {
@@ -177,18 +91,35 @@ Every Salesforce Lightning ComboBox needs exactly 3 locators:
   "elementName": "opt_stage_value",
   "elementType": "Option",
   "locatorIdentifierType": "xpath",
-  "locatorIdentifierValue": "//lightning-base-combobox-item[@data-value='${stage_value}']//span",
+  "locatorIdentifierValue": "//lightning-base-combobox-item[@data-value='${stage_value}']",
   "elementActionMethods": "click",
   "elementVerificationMethods": "",
   "locatorChain": "first",
   "isDynamic": true,
-  "dynamicParameter": "stage_value"
+  "dynamicParameter": "stage_value",
+  "waitAction": {
+    "type": "wait_for_visible",
+    "timeout": 10000,
+    "state": "visible"
+  }
 }
 ```
 
-### Searchable ComboBox (4 Elements)
+> **IMPORTANT:** Regular combobox options use `lightning-base-combobox-item[@data-value]`. Searchable combobox results use `lightning-base-combobox-formatted-text[@title]`. These are **different elements** — always verify from a live snapshot.
 
-Add a TextBox for the search input:
+> **Default wait for combobox options:** Always add `waitAction` with `wait_for_visible` and `timeout: 10000` to Option elements in combobox patterns. This ensures the dropdown is fully rendered before selecting.
+
+### Searchable ComboBox (3 Elements — Live Verified)
+
+Searchable comboboxes use **character-wise typing** via `input_text_slow` (`press_sequentially`). After typing, the result element to **select** is `lightning-base-combobox-formatted-text` with a `title` attribute.
+
+Actual Salesforce DOM for a searchable combobox result:
+For example, Account field uses a searchable combobox. The option element is `lightning-base-combobox-formatted-text` with a `title` attribute:
+```html
+<lightning-base-combobox-formatted-text title="Edge Communications">
+  <strong>Edg</strong>e Communications
+</lightning-base-combobox-formatted-text>
+```
 
 ```json
 {
@@ -203,7 +134,7 @@ Add a TextBox for the search input:
   "dynamicParameter": ""
 },
 {
-  "elementName": "tb_account_search",
+  "elementName": "tb_search_account",
   "elementType": "TextBox",
   "locatorIdentifierType": "xpath",
   "locatorIdentifierValue": "//input[contains(@placeholder, 'Search Accounts')]",
@@ -217,21 +148,26 @@ Add a TextBox for the search input:
   "elementName": "opt_account_value",
   "elementType": "Option",
   "locatorIdentifierType": "xpath",
-  "locatorIdentifierValue": "//lightning-base-combobox-item[contains(@data-value, '${account_name}')]",
+  "locatorIdentifierValue": "//lightning-base-combobox-formatted-text[@title='${account_name}']",
   "elementActionMethods": "click",
   "elementVerificationMethods": "",
   "locatorChain": "first",
   "isDynamic": true,
-  "dynamicParameter": "account_name"
+  "dynamicParameter": "account_name",
+  "waitAction": {
+    "type": "wait_for_visible",
+    "timeout": 10000,
+    "state": "visible"
+  }
 }
 ```
 
-Step definition pattern for searchable combobox:
+Step definition pattern for searchable combobox — type slowly, wait, then select `lightning-base-combobox-formatted-text[@title]`:
 ```python
-page_object.click_cmb_cmb_account()
-page_object.input_text_tb_tb_account_search_slow(account_name, delay=100)
-page.wait_for_timeout(1500)
-page_object.click_opt_opt_account_value_dynamic(account_name)
+page_object.click_cmb_cmb_account()                                    # Opens combobox
+page_object.input_text_tb_tb_search_account_slow(account_name, delay=100)  # Types character by character
+page.wait_for_timeout(5000)                                            # Wait for search results
+page_object.click_opt_opt_account_value_dynamic(account_name)           # Select from results
 ```
 
 ---

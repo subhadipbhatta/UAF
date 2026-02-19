@@ -92,9 +92,10 @@ opp_edit.click_opt_opt_stage_value_dynamic("Proposal/Price Quote")
 ```
 
 ### Searchable ComboBox (Account Name)
+Use `input_text_slow` (character-wise typing via `press_sequentially`) instead of `input_text` (`fill`) so Salesforce triggers its search-as-you-type behaviour.
 ```python
 opp_edit.click_cmb_cmb_account()
-opp_edit.input_text_tb_tb_search_account("Edge Communications")
+opp_edit.input_text_tb_tb_search_account_slow("Edge Communications", delay=100)  # Types character by character
 page.wait_for_timeout(1500)
 opp_edit.click_opt_opt_account_value_dynamic("Edge Communications")
 ```

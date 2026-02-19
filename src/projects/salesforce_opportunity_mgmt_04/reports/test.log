@@ -88,3 +88,471 @@
 2026-02-18 13:17:38 - [INFO] - TEST - conftest.py:47 - ================================================================================
 2026-02-18 13:17:38 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
 2026-02-18 13:17:38 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 15:02:53 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 15:02:53 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 15:02:53 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 15:02:53 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 15:02:53 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 15:02:54 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 15:02:54 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:02:54 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:02:54 - [INFO] - TEST - test_create_and_delete_opportunity.py:26 - ================================================================================
+2026-02-18 15:02:54 - [INFO] - TEST - test_create_and_delete_opportunity.py:27 - Test: Create and Delete Opportunity
+2026-02-18 15:02:54 - [INFO] - TEST - test_create_and_delete_opportunity.py:28 - ================================================================================
+2026-02-18 15:02:54 - [INFO] - TEST - test_create_and_delete_opportunity.py:31 - Step 1: Login to Salesforce
+2026-02-18 15:03:00 - [INFO] - TEST - test_create_and_delete_opportunity.py:46 - Login successful
+2026-02-18 15:03:00 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step 2: Navigate to Opportunities tab
+2026-02-18 15:03:03 - [INFO] - TEST - test_create_and_delete_opportunity.py:57 - Navigated to Opportunities list page
+2026-02-18 15:03:03 - [INFO] - TEST - test_create_and_delete_opportunity.py:60 - Step 3: Click New button
+2026-02-18 15:03:36 - [INFO] - TEST - test_create_and_delete_opportunity.py:64 - New opportunity form opened
+2026-02-18 15:03:36 - [INFO] - TEST - test_create_and_delete_opportunity.py:67 - Step 4: Fill opportunity details
+2026-02-18 15:03:36 - [INFO] - TEST - test_create_and_delete_opportunity.py:73 - Entered Opportunity Name: Edge Communications - Q3 Renewal
+2026-02-18 15:04:09 - [INFO] - TEST - test_create_and_delete_opportunity.py:82 - Selected Account: Edge Communications
+2026-02-18 15:04:09 - [INFO] - TEST - test_create_and_delete_opportunity.py:87 - Entered Close Date: 20/03/2026
+2026-02-18 15:04:40 - [INFO] - TEST - test_create_and_delete_opportunity.py:94 - Selected Stage: Proposal/Price Quote
+2026-02-18 15:04:40 - [INFO] - TEST - test_create_and_delete_opportunity.py:99 - Entered Amount: 50000
+2026-02-18 15:05:10 - [INFO] - TEST - test_create_and_delete_opportunity.py:106 - Selected Type: Existing Business
+2026-02-18 15:05:10 - [INFO] - TEST - test_create_and_delete_opportunity.py:109 - Probability automatically set to 75% based on stage
+2026-02-18 15:05:10 - [INFO] - TEST - test_create_and_delete_opportunity.py:112 - Step 5: Save the opportunity
+2026-02-18 15:05:40 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 15:05:41 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:05:41 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 15:05:41 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 15:05:41 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 15:41:14 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 15:41:14 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 15:41:14 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 15:41:14 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 15:41:14 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 15:41:14 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 15:41:14 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:41:15 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:41:15 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 15:41:21 - [INFO] - TEST - test_create_and_delete_opportunity.py:30 - Step: Navigate to Opportunities tab
+2026-02-18 15:41:21 - [INFO] - TEST - test_create_and_delete_opportunity.py:36 - Step: Click New
+2026-02-18 15:41:23 - [INFO] - TEST - test_create_and_delete_opportunity.py:41 - Step: Enter opportunity details
+2026-02-18 15:41:24 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step: Select account Edge Communications
+2026-02-18 15:41:56 - [INFO] - TEST - test_create_and_delete_opportunity.py:57 - Step: Select stage as Proposal/Price Quote
+2026-02-18 15:41:56 - [INFO] - TEST - test_create_and_delete_opportunity.py:62 - Step: Enter amount 50000
+2026-02-18 15:41:56 - [INFO] - TEST - test_create_and_delete_opportunity.py:65 - Step: Select type as Existing Business
+2026-02-18 15:41:57 - [INFO] - TEST - test_create_and_delete_opportunity.py:70 - Step: Enter probability 75
+2026-02-18 15:41:57 - [INFO] - TEST - test_create_and_delete_opportunity.py:73 - Step: Click Save
+2026-02-18 15:42:27 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 15:42:27 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:42:27 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 15:42:27 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 15:42:27 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 15:51:47 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 15:51:47 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 15:51:47 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 15:51:47 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 15:51:47 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 15:51:47 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 15:51:47 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:51:47 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:51:47 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 15:51:53 - [INFO] - TEST - test_create_and_delete_opportunity.py:30 - Step: Navigate to Opportunities tab
+2026-02-18 15:51:53 - [INFO] - TEST - test_create_and_delete_opportunity.py:36 - Step: Click New
+2026-02-18 15:51:55 - [INFO] - TEST - test_create_and_delete_opportunity.py:41 - Step: Enter opportunity details
+2026-02-18 15:51:55 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step: Select account Edge Communications
+2026-02-18 15:52:29 - [INFO] - TEST - test_create_and_delete_opportunity.py:57 - Step: Select stage as Proposal/Price Quote
+2026-02-18 15:52:30 - [INFO] - TEST - test_create_and_delete_opportunity.py:62 - Step: Enter amount 50000
+2026-02-18 15:52:30 - [INFO] - TEST - test_create_and_delete_opportunity.py:65 - Step: Select type as Existing Business
+2026-02-18 15:52:31 - [INFO] - TEST - test_create_and_delete_opportunity.py:70 - Step: Enter probability 75
+2026-02-18 15:52:31 - [INFO] - TEST - test_create_and_delete_opportunity.py:73 - Step: Click Save
+2026-02-18 15:53:36 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 15:53:36 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:53:36 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 15:53:36 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 15:53:36 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 15:54:02 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 15:54:02 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 15:54:02 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 15:54:02 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 15:54:02 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 15:54:02 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 15:54:02 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:54:03 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:54:03 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 15:54:08 - [INFO] - TEST - test_create_and_delete_opportunity.py:30 - Step: Navigate to Opportunities tab
+2026-02-18 15:54:09 - [INFO] - TEST - test_create_and_delete_opportunity.py:36 - Step: Click New
+2026-02-18 15:54:10 - [INFO] - TEST - test_create_and_delete_opportunity.py:41 - Step: Enter opportunity details
+2026-02-18 15:54:11 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step: Select account Edge Communications
+2026-02-18 15:55:05 - [INFO] - TEST - test_create_and_delete_opportunity.py:57 - Step: Select stage as Proposal/Price Quote
+2026-02-18 15:55:06 - [INFO] - TEST - test_create_and_delete_opportunity.py:62 - Step: Enter amount 50000
+2026-02-18 15:55:06 - [INFO] - TEST - test_create_and_delete_opportunity.py:65 - Step: Select type as Existing Business
+2026-02-18 15:55:06 - [INFO] - TEST - test_create_and_delete_opportunity.py:70 - Step: Enter probability 75
+2026-02-18 15:55:06 - [INFO] - TEST - test_create_and_delete_opportunity.py:73 - Step: Click Save
+2026-02-18 15:56:12 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 15:56:12 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 15:56:12 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 15:56:12 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 15:56:12 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 16:10:52 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 16:10:52 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 16:10:52 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 16:10:52 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 16:10:52 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 16:10:53 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 16:10:53 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:10:53 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:10:53 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 16:10:59 - [INFO] - TEST - test_create_and_delete_opportunity.py:29 - Step: Navigate to Opportunities tab
+2026-02-18 16:11:01 - [INFO] - TEST - test_create_and_delete_opportunity.py:35 - Step: Click New button
+2026-02-18 16:11:07 - [INFO] - TEST - test_create_and_delete_opportunity.py:41 - Step: Fill in opportunity details
+2026-02-18 16:11:07 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step: Select account 'Edge Communications'
+2026-02-18 16:12:14 - [INFO] - TEST - test_create_and_delete_opportunity.py:58 - Step: Enter close date as 30 days from today
+2026-02-18 16:12:14 - [INFO] - TEST - test_create_and_delete_opportunity.py:63 - Step: Select stage as 'Proposal/Price Quote'
+2026-02-18 16:12:45 - [INFO] - TEST - test_create_and_delete_opportunity.py:69 - Step: Enter amount '50000'
+2026-02-18 16:12:45 - [INFO] - TEST - test_create_and_delete_opportunity.py:73 - Step: Select type as 'Existing Business'
+2026-02-18 16:13:15 - [INFO] - TEST - test_create_and_delete_opportunity.py:79 - Step: Enter probability '75'
+2026-02-18 16:13:15 - [INFO] - TEST - test_create_and_delete_opportunity.py:83 - Step: Click Save
+2026-02-18 16:13:46 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 16:13:46 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:13:46 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 16:13:46 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 16:13:46 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 16:34:51 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 16:34:51 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 16:34:51 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 16:34:51 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 16:34:51 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 16:34:51 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 16:34:51 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:34:52 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:34:52 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 16:34:59 - [INFO] - TEST - test_create_and_delete_opportunity.py:29 - Step: Navigate to Opportunities tab
+2026-02-18 16:35:00 - [INFO] - TEST - test_create_and_delete_opportunity.py:35 - Step: Click New button
+2026-02-18 16:35:06 - [INFO] - TEST - test_create_and_delete_opportunity.py:41 - Step: Fill in opportunity details
+2026-02-18 16:35:06 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step: Select account 'Edge Communications'
+2026-02-18 16:36:11 - [INFO] - TEST - test_create_and_delete_opportunity.py:57 - Step: Enter close date as 30 days from today
+2026-02-18 16:36:11 - [INFO] - TEST - test_create_and_delete_opportunity.py:62 - Step: Select stage as 'Proposal/Price Quote'
+2026-02-18 16:36:42 - [INFO] - TEST - test_create_and_delete_opportunity.py:68 - Step: Enter amount '50000'
+2026-02-18 16:36:42 - [INFO] - TEST - test_create_and_delete_opportunity.py:72 - Step: Select type as 'Existing Business'
+2026-02-18 16:37:12 - [INFO] - TEST - test_create_and_delete_opportunity.py:78 - Step: Enter probability '75'
+2026-02-18 16:37:12 - [INFO] - TEST - test_create_and_delete_opportunity.py:82 - Step: Click Save
+2026-02-18 16:37:35 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 16:37:46 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 16:37:46 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 16:37:46 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 16:37:46 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 16:37:46 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 16:37:47 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 16:37:47 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:37:47 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:37:47 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 16:37:52 - [INFO] - TEST - test_create_and_delete_opportunity.py:29 - Step: Navigate to Opportunities tab
+2026-02-18 16:37:53 - [INFO] - TEST - test_create_and_delete_opportunity.py:35 - Step: Click New button
+2026-02-18 16:37:59 - [INFO] - TEST - test_create_and_delete_opportunity.py:41 - Step: Fill in opportunity details
+2026-02-18 16:37:59 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step: Select account 'Edge Communications'
+2026-02-18 16:38:33 - [INFO] - TEST - test_create_and_delete_opportunity.py:58 - Step: Enter close date as 30 days from today
+2026-02-18 16:38:33 - [INFO] - TEST - test_create_and_delete_opportunity.py:63 - Step: Select stage as 'Proposal/Price Quote'
+2026-02-18 16:39:04 - [INFO] - TEST - test_create_and_delete_opportunity.py:69 - Step: Enter amount '50000'
+2026-02-18 16:39:04 - [INFO] - TEST - test_create_and_delete_opportunity.py:73 - Step: Select type as 'Existing Business'
+2026-02-18 16:39:34 - [INFO] - TEST - test_create_and_delete_opportunity.py:79 - Step: Enter probability '75'
+2026-02-18 16:39:34 - [INFO] - TEST - test_create_and_delete_opportunity.py:83 - Step: Click Save
+2026-02-18 16:40:05 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 16:40:05 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:40:05 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 16:40:05 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 16:40:05 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 16:49:48 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 16:49:48 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 16:49:48 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 16:49:48 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 16:49:48 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 16:49:48 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 16:49:48 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:49:49 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:49:49 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 16:49:55 - [INFO] - TEST - test_create_and_delete_opportunity.py:29 - Step: Navigate to Opportunities tab
+2026-02-18 16:49:55 - [INFO] - TEST - test_create_and_delete_opportunity.py:35 - Step: Click New button
+2026-02-18 16:50:01 - [INFO] - TEST - test_create_and_delete_opportunity.py:41 - Step: Fill in opportunity details
+2026-02-18 16:50:02 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step: Select account 'Edge Communications'
+2026-02-18 16:50:02 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 16:50:02 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:50:02 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 16:50:02 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 16:50:02 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 16:51:07 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 16:51:07 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 16:51:07 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 16:51:07 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 16:51:07 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 16:51:07 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 16:51:07 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:51:08 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:51:08 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 16:51:13 - [INFO] - TEST - test_create_and_delete_opportunity.py:29 - Step: Navigate to Opportunities tab
+2026-02-18 16:51:13 - [INFO] - TEST - test_create_and_delete_opportunity.py:35 - Step: Click New button
+2026-02-18 16:51:19 - [INFO] - TEST - test_create_and_delete_opportunity.py:41 - Step: Fill in opportunity details
+2026-02-18 16:51:19 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step: Select account 'Edge Communications'
+2026-02-18 16:52:24 - [INFO] - TEST - test_create_and_delete_opportunity.py:57 - Step: Enter close date as 30 days from today
+2026-02-18 16:52:24 - [INFO] - TEST - test_create_and_delete_opportunity.py:62 - Step: Select stage as 'Proposal/Price Quote'
+2026-02-18 16:52:55 - [INFO] - TEST - test_create_and_delete_opportunity.py:68 - Step: Enter amount '50000'
+2026-02-18 16:52:55 - [INFO] - TEST - test_create_and_delete_opportunity.py:72 - Step: Select type as 'Existing Business'
+2026-02-18 16:53:26 - [INFO] - TEST - test_create_and_delete_opportunity.py:78 - Step: Enter probability '75'
+2026-02-18 16:53:26 - [INFO] - TEST - test_create_and_delete_opportunity.py:82 - Step: Click Save
+2026-02-18 16:53:56 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 16:53:56 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 16:53:56 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 16:53:56 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 16:53:56 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 17:11:26 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 17:11:26 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 17:11:26 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 17:11:26 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 17:11:26 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 17:11:27 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 17:11:27 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 17:11:27 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 17:11:27 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 17:11:35 - [INFO] - TEST - test_create_and_delete_opportunity.py:29 - Step: Navigate to Opportunities tab
+2026-02-18 17:11:36 - [INFO] - TEST - test_create_and_delete_opportunity.py:35 - Step: Click New button
+2026-02-18 17:11:42 - [INFO] - TEST - test_create_and_delete_opportunity.py:41 - Step: Fill in opportunity details
+2026-02-18 17:11:42 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step: Select account 'Edge Communications'
+2026-02-18 17:12:19 - [INFO] - TEST - test_create_and_delete_opportunity.py:58 - Step: Enter close date as 30 days from today
+2026-02-18 17:12:19 - [INFO] - TEST - test_create_and_delete_opportunity.py:63 - Step: Select stage as 'Proposal/Price Quote'
+2026-02-18 17:12:50 - [INFO] - TEST - test_create_and_delete_opportunity.py:69 - Step: Enter amount '50000'
+2026-02-18 17:12:50 - [INFO] - TEST - test_create_and_delete_opportunity.py:73 - Step: Select type as 'Existing Business'
+2026-02-18 17:13:20 - [INFO] - TEST - test_create_and_delete_opportunity.py:79 - Step: Enter probability '75'
+2026-02-18 17:13:20 - [INFO] - TEST - test_create_and_delete_opportunity.py:83 - Step: Click Save
+2026-02-18 17:13:40 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 17:17:01 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 17:17:01 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 17:17:01 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 17:17:01 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 17:17:01 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 17:17:01 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 17:17:01 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 17:17:02 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 17:17:02 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 17:17:08 - [INFO] - TEST - test_create_and_delete_opportunity.py:29 - Step: Navigate to Opportunities tab
+2026-02-18 17:17:09 - [INFO] - TEST - test_create_and_delete_opportunity.py:35 - Step: Click New button
+2026-02-18 17:17:15 - [INFO] - TEST - test_create_and_delete_opportunity.py:41 - Step: Fill in opportunity details
+2026-02-18 17:17:15 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step: Select account 'Edge Communications'
+2026-02-18 17:17:52 - [INFO] - TEST - test_create_and_delete_opportunity.py:58 - Step: Enter close date as 30 days from today
+2026-02-18 17:17:52 - [INFO] - TEST - test_create_and_delete_opportunity.py:63 - Step: Select stage as 'Proposal/Price Quote'
+2026-02-18 17:17:53 - [INFO] - TEST - test_create_and_delete_opportunity.py:69 - Step: Enter amount '50000'
+2026-02-18 17:17:53 - [INFO] - TEST - test_create_and_delete_opportunity.py:73 - Step: Select type as 'Existing Business'
+2026-02-18 17:17:53 - [INFO] - TEST - test_create_and_delete_opportunity.py:79 - Step: Enter probability '75'
+2026-02-18 17:17:53 - [INFO] - TEST - test_create_and_delete_opportunity.py:83 - Step: Click Save
+2026-02-18 17:18:24 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 17:18:24 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 17:18:24 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 17:18:24 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 17:18:24 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 17:25:43 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 17:25:43 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 17:25:43 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 17:25:43 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 17:25:43 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 17:25:44 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 17:25:44 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 17:25:44 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 17:25:44 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 17:25:50 - [INFO] - TEST - test_create_and_delete_opportunity.py:29 - Step: Navigate to Opportunities tab
+2026-02-18 17:25:50 - [INFO] - TEST - test_create_and_delete_opportunity.py:35 - Step: Click New button
+2026-02-18 17:25:57 - [INFO] - TEST - test_create_and_delete_opportunity.py:41 - Step: Fill in opportunity details
+2026-02-18 17:25:57 - [INFO] - TEST - test_create_and_delete_opportunity.py:51 - Step: Select account 'Edge Communications'
+2026-02-18 17:26:34 - [INFO] - TEST - test_create_and_delete_opportunity.py:58 - Step: Enter close date as 30 days from today
+2026-02-18 17:26:34 - [INFO] - TEST - test_create_and_delete_opportunity.py:63 - Step: Select stage as 'Proposal/Price Quote'
+2026-02-18 17:26:35 - [INFO] - TEST - test_create_and_delete_opportunity.py:69 - Step: Enter amount '50000'
+2026-02-18 17:26:35 - [INFO] - TEST - test_create_and_delete_opportunity.py:73 - Step: Select type as 'Existing Business'
+2026-02-18 17:26:35 - [INFO] - TEST - test_create_and_delete_opportunity.py:83 - Step: Click Save
+2026-02-18 17:26:36 - [INFO] - TEST - test_create_and_delete_opportunity.py:88 - Step: Verify opportunity is created
+2026-02-18 17:26:39 - [INFO] - TEST - test_create_and_delete_opportunity.py:92 - Opportunity 'Edge Communications - Auto Test 20260218172557' created successfully
+2026-02-18 17:26:39 - [INFO] - TEST - test_create_and_delete_opportunity.py:95 - Step: Delete created opportunity
+2026-02-18 17:26:41 - [INFO] - TEST - test_create_and_delete_opportunity.py:103 - Step: Verify opportunity is deleted - redirected to list page
+2026-02-18 17:26:41 - [INFO] - TEST - test_create_and_delete_opportunity.py:105 - Opportunity deleted successfully
+2026-02-18 17:26:41 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 17:26:41 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 17:26:41 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 17:26:41 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 17:26:41 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 18:03:15 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 18:03:15 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 18:03:15 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 18:03:15 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 18:03:15 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 18:03:15 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 18:03:15 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:03:16 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:03:16 - [INFO] - TEST - test_create_and_delete_opportunity.py:36 - Step: Login to Salesforce
+2026-02-18 18:03:23 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Step: Successfully logged into Salesforce
+2026-02-18 18:03:23 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step: Navigate to Opportunities tab
+2026-02-18 18:03:23 - [INFO] - TEST - test_create_and_delete_opportunity.py:58 - Step: Successfully navigated to Opportunities
+2026-02-18 18:03:23 - [INFO] - TEST - test_create_and_delete_opportunity.py:61 - Step: Click New button to create opportunity
+2026-02-18 18:03:24 - [INFO] - TEST - test_create_and_delete_opportunity.py:65 - Step: New opportunity form opened
+2026-02-18 18:03:24 - [INFO] - TEST - test_create_and_delete_opportunity.py:79 - Step: Enter opportunity name: Edge Communications - Q3 Renewal
+2026-02-18 18:03:25 - [INFO] - TEST - test_create_and_delete_opportunity.py:83 - Step: Select account: Edge Communications
+2026-02-18 18:03:58 - [INFO] - TEST - test_create_and_delete_opportunity.py:90 - Step: Enter close date: 20/03/2026
+2026-02-18 18:03:58 - [INFO] - TEST - test_create_and_delete_opportunity.py:94 - Step: Select stage: Proposal/Price Quote
+2026-02-18 18:03:59 - [INFO] - TEST - test_create_and_delete_opportunity.py:100 - Step: Enter amount: 50000
+2026-02-18 18:03:59 - [INFO] - TEST - test_create_and_delete_opportunity.py:104 - Step: Select type: Existing Business
+2026-02-18 18:04:00 - [INFO] - TEST - test_create_and_delete_opportunity.py:110 - Step: Verify probability is: 75
+2026-02-18 18:04:00 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 18:04:00 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:04:00 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 18:04:00 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 18:04:00 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 18:05:06 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 18:05:06 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 18:05:06 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 18:05:06 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 18:05:06 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 18:05:06 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 18:05:06 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:05:07 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:05:07 - [INFO] - TEST - test_create_and_delete_opportunity.py:36 - Step: Login to Salesforce
+2026-02-18 18:05:12 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Step: Successfully logged into Salesforce
+2026-02-18 18:05:12 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step: Navigate to Opportunities tab
+2026-02-18 18:05:12 - [INFO] - TEST - test_create_and_delete_opportunity.py:58 - Step: Successfully navigated to Opportunities
+2026-02-18 18:05:12 - [INFO] - TEST - test_create_and_delete_opportunity.py:61 - Step: Click New button to create opportunity
+2026-02-18 18:05:13 - [INFO] - TEST - test_create_and_delete_opportunity.py:65 - Step: New opportunity form opened
+2026-02-18 18:05:13 - [INFO] - TEST - test_create_and_delete_opportunity.py:79 - Step: Enter opportunity name: Edge Communications - Q3 Renewal
+2026-02-18 18:05:14 - [INFO] - TEST - test_create_and_delete_opportunity.py:83 - Step: Select account: Edge Communications
+2026-02-18 18:05:22 - [INFO] - TEST - test_create_and_delete_opportunity.py:90 - Step: Enter close date: 20/03/2026
+2026-02-18 18:05:22 - [INFO] - TEST - test_create_and_delete_opportunity.py:94 - Step: Select stage: Proposal/Price Quote
+2026-02-18 18:05:22 - [INFO] - TEST - test_create_and_delete_opportunity.py:100 - Step: Enter amount: 50000
+2026-02-18 18:05:22 - [INFO] - TEST - test_create_and_delete_opportunity.py:104 - Step: Select type: Existing Business
+2026-02-18 18:05:23 - [INFO] - TEST - test_create_and_delete_opportunity.py:110 - Step: Verify probability is: 75
+2026-02-18 18:05:23 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 18:05:23 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:05:23 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 18:05:23 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 18:05:23 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 18:06:57 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 18:06:57 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 18:06:57 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 18:06:57 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 18:06:57 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 18:06:57 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 18:06:57 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:06:58 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:06:58 - [INFO] - TEST - test_create_and_delete_opportunity.py:36 - Step: Login to Salesforce
+2026-02-18 18:07:02 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Step: Successfully logged into Salesforce
+2026-02-18 18:07:02 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step: Navigate to Opportunities tab
+2026-02-18 18:07:03 - [INFO] - TEST - test_create_and_delete_opportunity.py:58 - Step: Successfully navigated to Opportunities
+2026-02-18 18:07:03 - [INFO] - TEST - test_create_and_delete_opportunity.py:61 - Step: Click New button to create opportunity
+2026-02-18 18:07:04 - [INFO] - TEST - test_create_and_delete_opportunity.py:65 - Step: New opportunity form opened
+2026-02-18 18:07:04 - [INFO] - TEST - test_create_and_delete_opportunity.py:79 - Step: Enter opportunity name: Edge Communications - Q3 Renewal
+2026-02-18 18:07:05 - [INFO] - TEST - test_create_and_delete_opportunity.py:83 - Step: Select account: Edge Communications
+2026-02-18 18:07:13 - [INFO] - TEST - test_create_and_delete_opportunity.py:90 - Step: Enter close date: 20/03/2026
+2026-02-18 18:07:13 - [INFO] - TEST - test_create_and_delete_opportunity.py:94 - Step: Select stage: Proposal/Price Quote
+2026-02-18 18:07:18 - [INFO] - TEST - test_create_and_delete_opportunity.py:100 - Step: Enter amount: 50000
+2026-02-18 18:07:18 - [INFO] - TEST - test_create_and_delete_opportunity.py:104 - Step: Select type: Existing Business
+2026-02-18 18:07:18 - [INFO] - TEST - test_create_and_delete_opportunity.py:110 - Step: Verify probability is: 75
+2026-02-18 18:07:18 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 18:07:19 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:07:19 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 18:07:19 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 18:07:19 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 18:07:53 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 18:07:53 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 18:07:53 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 18:07:53 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 18:07:53 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 18:07:53 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 18:07:53 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:07:54 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:07:54 - [INFO] - TEST - test_create_and_delete_opportunity.py:36 - Step: Login to Salesforce
+2026-02-18 18:07:59 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Step: Successfully logged into Salesforce
+2026-02-18 18:07:59 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step: Navigate to Opportunities tab
+2026-02-18 18:08:00 - [INFO] - TEST - test_create_and_delete_opportunity.py:58 - Step: Successfully navigated to Opportunities
+2026-02-18 18:08:00 - [INFO] - TEST - test_create_and_delete_opportunity.py:61 - Step: Click New button to create opportunity
+2026-02-18 18:08:00 - [INFO] - TEST - test_create_and_delete_opportunity.py:65 - Step: New opportunity form opened
+2026-02-18 18:08:00 - [INFO] - TEST - test_create_and_delete_opportunity.py:79 - Step: Enter opportunity name: Edge Communications - Q3 Renewal
+2026-02-18 18:08:01 - [INFO] - TEST - test_create_and_delete_opportunity.py:83 - Step: Select account: Edge Communications
+2026-02-18 18:08:38 - [INFO] - TEST - test_create_and_delete_opportunity.py:90 - Step: Enter close date: 20/03/2026
+2026-02-18 18:08:38 - [INFO] - TEST - test_create_and_delete_opportunity.py:94 - Step: Select stage: Proposal/Price Quote
+2026-02-18 18:08:43 - [INFO] - TEST - test_create_and_delete_opportunity.py:100 - Step: Enter amount: 50000
+2026-02-18 18:08:43 - [INFO] - TEST - test_create_and_delete_opportunity.py:104 - Step: Select type: Existing Business
+2026-02-18 18:08:44 - [INFO] - TEST - test_create_and_delete_opportunity.py:110 - Step: Verify probability is: 75
+2026-02-18 18:08:44 - [INFO] - TEST - test_create_and_delete_opportunity.py:116 - Step: Click Save
+2026-02-18 18:08:44 - [INFO] - TEST - test_create_and_delete_opportunity.py:119 - Step: Opportunity saved
+2026-02-18 18:08:44 - [INFO] - TEST - test_create_and_delete_opportunity.py:122 - Step: Verify opportunity is created
+2026-02-18 18:09:12 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 18:09:12 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:09:13 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 18:09:13 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 18:09:13 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 18:09:23 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 18:09:23 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 18:09:23 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 18:09:23 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 18:09:23 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 18:09:23 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 18:09:23 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:09:24 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:09:24 - [INFO] - TEST - test_create_and_delete_opportunity.py:36 - Step: Login to Salesforce
+2026-02-18 18:09:29 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Step: Successfully logged into Salesforce
+2026-02-18 18:09:29 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step: Navigate to Opportunities tab
+2026-02-18 18:09:30 - [INFO] - TEST - test_create_and_delete_opportunity.py:58 - Step: Successfully navigated to Opportunities
+2026-02-18 18:09:30 - [INFO] - TEST - test_create_and_delete_opportunity.py:61 - Step: Click New button to create opportunity
+2026-02-18 18:09:30 - [INFO] - TEST - test_create_and_delete_opportunity.py:65 - Step: New opportunity form opened
+2026-02-18 18:09:30 - [INFO] - TEST - test_create_and_delete_opportunity.py:79 - Step: Enter opportunity name: Edge Communications - Q3 Renewal
+2026-02-18 18:09:31 - [INFO] - TEST - test_create_and_delete_opportunity.py:83 - Step: Select account: Edge Communications
+2026-02-18 18:09:44 - [INFO] - TEST - test_create_and_delete_opportunity.py:90 - Step: Enter close date: 20/03/2026
+2026-02-18 18:09:44 - [INFO] - TEST - test_create_and_delete_opportunity.py:94 - Step: Select stage: Proposal/Price Quote
+2026-02-18 18:09:49 - [INFO] - TEST - test_create_and_delete_opportunity.py:100 - Step: Enter amount: 50000
+2026-02-18 18:09:49 - [INFO] - TEST - test_create_and_delete_opportunity.py:104 - Step: Select type: Existing Business
+2026-02-18 18:09:54 - [INFO] - TEST - test_create_and_delete_opportunity.py:110 - Step: Verify probability is: 75
+2026-02-18 18:09:54 - [INFO] - TEST - test_create_and_delete_opportunity.py:116 - Step: Click Save
+2026-02-18 18:09:54 - [INFO] - TEST - test_create_and_delete_opportunity.py:119 - Step: Opportunity saved
+2026-02-18 18:09:54 - [INFO] - TEST - test_create_and_delete_opportunity.py:122 - Step: Verify opportunity is created
+2026-02-18 18:10:24 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 18:10:25 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:10:25 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 18:10:25 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 18:10:25 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 18:31:30 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 18:31:30 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 18:31:30 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 18:31:30 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 18:31:30 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 18:31:30 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 18:31:30 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:31:31 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:31:31 - [INFO] - TEST - test_create_and_delete_opportunity.py:36 - Step: Login to Salesforce
+2026-02-18 18:31:38 - [INFO] - TEST - test_create_and_delete_opportunity.py:50 - Successfully logged into Salesforce
+2026-02-18 18:31:38 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step: Navigate to Opportunities tab
+2026-02-18 18:31:38 - [INFO] - TEST - test_create_and_delete_opportunity.py:58 - Successfully navigated to Opportunities
+2026-02-18 18:31:38 - [INFO] - TEST - test_create_and_delete_opportunity.py:61 - Step: Click New to create opportunity
+2026-02-18 18:31:40 - [INFO] - TEST - test_create_and_delete_opportunity.py:65 - Opened new opportunity form
+2026-02-18 18:31:40 - [INFO] - TEST - test_create_and_delete_opportunity.py:79 - Step: Select account 'Edge Communications'
+2026-02-18 18:32:13 - [INFO] - TEST - test_create_and_delete_opportunity.py:86 - Step: Enter close date as 20/03/2026
+2026-02-18 18:32:13 - [INFO] - TEST - test_create_and_delete_opportunity.py:90 - Step: Enter opportunity name 'Edge Communications - New Opportunity'
+2026-02-18 18:32:13 - [INFO] - TEST - test_create_and_delete_opportunity.py:94 - Step: Select stage as 'Proposal/Price Quote'
+2026-02-18 18:32:44 - [INFO] - TEST - test_create_and_delete_opportunity.py:101 - Step: Enter amount '50000'
+2026-02-18 18:32:44 - [INFO] - TEST - test_create_and_delete_opportunity.py:105 - Step: Select type as 'Existing Business'
+2026-02-18 18:33:16 - [INFO] - TEST - test_create_and_delete_opportunity.py:112 - Step: Verify probability is '75'
+2026-02-18 18:33:16 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 18:33:16 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:33:16 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 18:33:16 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 18:33:16 - [INFO] - TEST - conftest.py:49 - ================================================================================
+2026-02-18 18:48:58 - [INFO] - TEST - conftest.py:43 - ================================================================================
+2026-02-18 18:48:58 - [INFO] - TEST - conftest.py:44 - TEST SESSION STARTED
+2026-02-18 18:48:58 - [INFO] - TEST - conftest.py:45 - ================================================================================
+2026-02-18 18:48:58 - [INFO] - TEST - conftest.py:55 - Loading configuration properties
+2026-02-18 18:48:58 - [INFO] - TEST - conftest.py:57 - Configuration loaded successfully
+2026-02-18 18:48:59 - [INFO] - TEST - conftest.py:64 - Initializing Playwright browser with user-data-dir (persistent profile)
+2026-02-18 18:48:59 - [INFO] - TEST - conftest.py:115 - Launching persistent context with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:48:59 - [INFO] - TEST - conftest.py:132 - Persistent browser context initialized with profile: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:48:59 - [INFO] - TEST - test_create_and_delete_opportunity.py:15 - Step: Login to Salesforce
+2026-02-18 18:49:05 - [INFO] - TEST - test_create_and_delete_opportunity.py:30 - Step: Navigate to Opportunities tab
+2026-02-18 18:49:05 - [INFO] - TEST - test_create_and_delete_opportunity.py:36 - Step: Click New to create opportunity
+2026-02-18 18:49:11 - [INFO] - TEST - test_create_and_delete_opportunity.py:42 - Step: Fill opportunity form
+2026-02-18 18:49:11 - [INFO] - TEST - test_create_and_delete_opportunity.py:53 - Step: Select account Edge Communications
+2026-02-18 18:49:15 - [INFO] - TEST - test_create_and_delete_opportunity.py:60 - Step: Enter close date as 30 days from today
+2026-02-18 18:49:15 - [INFO] - TEST - test_create_and_delete_opportunity.py:65 - Step: Select stage as Proposal/Price Quote
+2026-02-18 18:49:16 - [INFO] - TEST - test_create_and_delete_opportunity.py:71 - Step: Enter amount 50000
+2026-02-18 18:49:16 - [INFO] - TEST - test_create_and_delete_opportunity.py:75 - Step: Select type as Existing Business
+2026-02-18 18:49:16 - [INFO] - TEST - test_create_and_delete_opportunity.py:81 - Step: Enter probability 75
+2026-02-18 18:49:16 - [INFO] - TEST - test_create_and_delete_opportunity.py:85 - Step: Click Save
+2026-02-18 18:49:46 - [INFO] - TEST - conftest.py:136 - Closing persistent browser context (profile saved automatically)
+2026-02-18 18:49:47 - [INFO] - TEST - conftest.py:140 - Browser closed. Profile persisted in: C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\salesforce_opportunity_mgmt_04\browser_profile
+2026-02-18 18:49:47 - [INFO] - TEST - conftest.py:47 - ================================================================================
+2026-02-18 18:49:47 - [INFO] - TEST - conftest.py:48 - TEST SESSION COMPLETED
+2026-02-18 18:49:47 - [INFO] - TEST - conftest.py:49 - ================================================================================

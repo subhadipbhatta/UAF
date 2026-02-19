@@ -48,6 +48,25 @@ class BaseActionsPlaywright:
         return self
 
     @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
+    def input_text_slow(self, locator_string, input_text, delay=100):
+        """
+        Type text into an input element character by character with a delay.
+        Useful for searchable comboboxes that trigger search-as-you-type.
+
+        Args:
+            locator_string (str): Locator in format "type|value"
+            input_text (str): Text to type
+            delay (int): Delay in milliseconds between each keystroke (default: 100)
+
+        Returns:
+            self: For method chaining
+        """
+        locator = self.locate.get_locator(locator_string)
+        locator.press_sequentially(input_text, delay=delay)
+        logger.debug(f"Input text slow '{input_text}' into element: {locator_string} with delay={delay}ms")
+        return self
+
+    @handle_on_exceptions(exceptions=PlaywrightTimeoutError, msg_on_exception=ELEM_NOT_FOUND_MSG)
     def clear_value(self, locator_string):
         """
         Clear the value of an input element.

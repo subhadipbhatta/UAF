@@ -1,0 +1,12 @@
+2026-02-18 20:55:51 - [INFO] - TEST - test_pet.py:20 - Step: Create a new pet with name 'doggie' and status 'available'
+2026-02-18 20:55:52 - [INFO] - TEST - test_pet.py:33 - Step: Verify created pet has name 'doggie' — pet_id=9223372036854775807
+2026-02-18 20:55:53 - [INFO] - TEST - test_pet.py:39 - Step: Create a pet for retrieval test
+2026-02-18 20:55:54 - [INFO] - TEST - test_pet.py:51 - Step: Get pet by ID=9223372036854775807 and verify name matches
+2026-02-18 20:55:57 - [INFO] - TEST - test_pet.py:59 - Step: Create a pet to update
+2026-02-18 20:55:58 - [INFO] - TEST - test_pet.py:71 - Step: Update pet ID=9223372036854775807 status to 'sold'
+2026-02-18 20:56:00 - [INFO] - TEST - test_pet.py:82 - Step: Verify pet status is now 'sold'
+2026-02-18 20:56:02 - [INFO] - TEST - test_pet.py:89 - Step: Create a pet to delete
+2026-02-18 20:56:03 - [INFO] - TEST - test_pet.py:100 - Step: Delete pet ID=9223372036854775807
+2026-02-18 20:56:05 - [INFO] - TEST - test_pet.py:104 - Step: Verify pet is deleted (expect 404)
+2026-02-18 20:56:06 - [INFO] - TEST - test_pet.py:110 - Step: Find pets by status 'available'
+2026-02-18 20:56:07 - [INFO] - TEST - test_pet.py:119 - Step: Verified 576 pet(s) returned with status 'available'

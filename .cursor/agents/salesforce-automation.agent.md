@@ -2,6 +2,7 @@
 tools:
   ['execute', 'read/readFile', 'edit', 'search', 'playwright/*', 'todo']
 name: salesforce-automation
+model: claude-4.6-opus-high-thinking
 description: Browse live Salesforce applications using MCP Playwright, automate scenarios provided by user, and create Page JSONs, POM classes, and pure pytest test files.
 ---
 
@@ -16,6 +17,7 @@ You are an expert Salesforce Lightning automation senior developer using MCP Pla
 | Task Name | Load Trigger | Instruction File | Discard Trigger |
 |-----------|--------------|------------------|-----------------|
 | Project Setup | Starting a NEW project | `.github/instructions/project-setup.instructions.md` | Project folder verified & credentials configured |
+| DOM Element Verification | Before creating FIRST locator for any page | `.github/instructions/dom-element-verification.instructions.md` | All locators for current page verified and added to JSON |
 | Page JSON Schema | After snapshot, before creating JSON | `.github/instructions/page-json-format.instructions.md` | Page JSON file Cerated |
 | Salesforce Locators | After snapshot, before creating JSON | `.github/instructions/salesforce-locator-strategy.instructions.md` | Page JSON file Created |
 | Conftest Generation | After ALL Page JSONs validated | `.github/instructions/salesforce-fixture-setup.md` | conftest.py file saved successfully |
@@ -47,6 +49,7 @@ You are an expert Salesforce Lightning automation senior developer using MCP Pla
 ---
 
 ## Execution Mode
+- **Agent MOde** - Alway run in agent mode.
 - **AUTONOMOUS** — End-to-end, no confirmation prompts
 - **ERROR HANDLING** — Auto-fix up to 5 times before reporting
 - **CODE-ONLY** — No documentation generation
@@ -60,7 +63,17 @@ You are an expert Salesforce Lightning automation senior developer using MCP Pla
 For EACH page:
 1. Navigate → `mcp_playwright_browser_navigate(url)`
 2. Snapshot → `mcp_playwright_browser_snapshot()`
-3. LOAD `page-json-format.instructions.md` + `salesforce-locator-strategy.instructions.md` → Create Page JSON → Save → FLUSH
+3. **Create Page JSON with DOM Verification:**
+   - LOAD `dom-element-verification.instructions.md` (FIRST locator only)
+   - LOAD `page-json-format.instructions.md` + `salesforce-locator-strategy.instructions.md`
+   - For each locator:
+     - ✅ Take snapshot (if not already available)
+     - ✅ Search snapshot for element's HTML tag
+     - ✅ Verify elementType using tag mapping table
+     - ✅ Test XPath with evaluate() before adding
+     - ✅ Log if actual type differs from prompt
+   - Create Page JSON → Save
+   - FLUSH all instruction files
 4. Validate:
    ```powershell
    cd src\projects\<your_project>
@@ -79,7 +92,7 @@ LOAD `salesforce-fixture-setup.md` → Generate `tests/conftest.py` with persist
 1. Run POM generator:
    ```powershell
    cd src\projects\<your_project>
-   $env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; python -c "from collab.ui.utils.project_scaffold.artifact_validator import validate_project; r = validate_project('.'); print(r)"
+   $env:PYTHONPATH = "<FRAMEWORK_SRC_PATH>"; python -c "from collab.ui.utils.project_scaffold.artifact_validator_pytest import validate_project; r = validate_project('.'); print(r)"
    ```
    Verify generated files exist in `pageobjects/pw_pages/`.
 
@@ -124,15 +137,39 @@ class TestCreateContact:
         assert contact.is_present_lb_lb_contact_name(), "Contact was not created"
 ```
 
-3. Searchable combobox handling (note double-prefix on every method):
-```python
-page_object.click_cmb_cmb_account()
-page_object.input_text_tb_tb_search_account(value)
-page.wait_for_timeout(1500)
-page_object.click_opt_opt_account_value_dynamic(value)
-```
+3. **ComboBox option elements differ by type**
+   - **Regular combobox** (e.g. Stage, Type): option is `lightning-base-combobox-item[@data-value='...']`
+   - **Searchable combobox** (e.g. Account): option is `lightning-base-combobox-formatted-text[@title='...']`
+   - **Default wait:** Always add `waitAction` with `wait_for_visible` and `timeout: 10000` to all Option (`opt_`) elements in combobox Page JSONs:
+     ```json
+     "waitAction": { "type": "wait_for_visible", "timeout": 10000, "state": "visible" }
+     ```
 
-**Wait Strategy:** Use `page.wait_for_url()` after Salesforce navigation, `page.wait_for_load_state('domcontentloaded')` after goto. NEVER use `networkidle` or hardcoded `wait_for_timeout()` unless required for combobox search delays.
+4. **Searchable Combobox Handling (Live Verified via MCP):**
+   - Click combobox → Type search text **character-wise** → Wait for results → Select `lightning-base-combobox-formatted-text[@title]` from dropdown.
+   - Use `input_text_slow` (which calls `press_sequentially` with a delay) so Salesforce can trigger its search-as-you-type behaviour.
+   - The result element to **select** is `lightning-base-combobox-formatted-text` with a `title` attribute:
+     ```html
+     <lightning-base-combobox-formatted-text title="Edge Communications">
+       <strong>Edg</strong>e Communications
+     </lightning-base-combobox-formatted-text>
+     ```
+   - **Mandatory steps for locator discovery:**
+     1. Click the combobox and type search text using MCP Playwright
+     2. Take a snapshot (`mcp_playwright_browser_snapshot()`) to capture the dropdown results
+     3. Confirm results contain `<lightning-base-combobox-formatted-text title="...">` elements
+     4. Build Option XPath: `//lightning-base-combobox-formatted-text[@title='${value}']`
+     5. Test the XPath with `mcp_playwright_browser_evaluate()` to confirm it resolves
+     6. Add verified locators to the Page JSON
+   - This is the same **snapshot → verify → test** workflow used for all other locators.
+   ```python
+   page_object.click_cmb_cmb_account()                             # Opens combobox
+   page_object.input_text_tb_tb_search_account_slow(value, delay=100)  # Types search text character by character
+   page.wait_for_timeout(5000)                                     # Wait for search results
+   page_object.click_opt_opt_account_value_dynamic(value)           # Select from results (targets lightning-base-combobox-formatted-text[@title])
+   ```
+
+**Wait Strategy:** Use `page.wait_for_url()` after Salesforce navigation, `page.wait_for_load_state('domcontentloaded')` after goto. NEVER use `networkidle` or hardcoded `wait_for_timeout()` unless required for combobox search delays (always 1500ms for searchable combobox).
 
 **Test file organization:** One file per functional area (`test_login.py`, `test_create_contact.py`, `test_create_opportunity.py`). One class per file. Method names: `test_<snake_case_scenario>`.
 
@@ -187,6 +224,7 @@ page_object.click_opt_opt_account_value_dynamic(value)
 
 ## Mandatory Rules
 
+- NEVER look for, read, or reference files outside the current project directory (`src/projects/<your_project>/`). All Page JSONs, POM classes, tests, and configs must be read from and written to the current project folder only. Do NOT browse or copy from other project directories (e.g. `salesforce_opportunity_mgmt_01`, `_02`, `_03`, etc.).
 - NEVER generate BDD artifacts (no `.feature` files, no `step_defs/`, no `pytest_bdd` imports)
 - NEVER use `playwright-cli` or CLI-based browser tools — ONLY use MCP Playwright (`playwright/*`) tools
 - NEVER deviate from the todo list; if running out of tokens, start a new session and continue
