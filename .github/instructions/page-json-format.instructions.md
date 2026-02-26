@@ -136,6 +136,43 @@ When a locator contains a variable placeholder `${var}`, set `isDynamic: true` a
 
 ---
 
+## CRITICAL: `locatorChain: "all"` — Post-Generation POM Fix
+
+When a locator uses `"locatorChain": "all"`, the POM generator creates `get_text_*` methods that call `self.do.get_text()`. This uses Playwright's `inner_text()` which triggers a **strict mode violation** when multiple elements match the locator.
+
+**After generating POM classes**, you MUST manually fix every `get_text_*` method for `locatorChain: "all"` locators:
+
+**Generated (BROKEN):**
+```python
+def get_text_div_div_cart_items(self):
+    # Using all locator chaining
+    return self.do.get_text(self.div_div_cart_items)
+```
+
+**Fixed (CORRECT):**
+```python
+def get_text_div_div_cart_items(self):
+    # Using all locator chaining - returns list of texts
+    locator = self.locate.get_locator(self.div_div_cart_items)
+    return locator.all_inner_texts()
+```
+
+**Key differences:**
+- `self.do.get_text()` → calls `inner_text()` → fails with strict mode on multiple elements
+- `self.locate.get_locator().all_inner_texts()` → returns a `list[str]` of all matching elements
+
+**When to apply this fix:**
+- Any locator with `"locatorChain": "all"` that has `getText` in `elementActionMethods`
+- Common examples: cart item lists, product names, prices, quantities, table rows
+
+**Checklist after POM generation:**
+1. Open each generated POM `.py` file
+2. Search for comment `# Using all locator chaining`
+3. Replace `self.do.get_text(self.<locator>)` with `self.locate.get_locator(self.<locator>).all_inner_texts()`
+4. Update the comment to `# Using all locator chaining - returns list of texts`
+
+---
+
 ## Save Location
 
 File name must match `pageName` value:

@@ -1,0 +1,41 @@
+{
+  "pageName": "LoginPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "tb_username",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@id='username']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tb_password",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@id='password']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_login",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@id='Login']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}

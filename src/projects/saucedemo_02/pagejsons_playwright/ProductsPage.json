@@ -1,0 +1,74 @@
+{
+  "pageName": "ProductsPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "btn_add_backpack",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@data-test='add-to-cart-sauce-labs-backpack']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_add_bike_light",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@data-test='add-to-cart-sauce-labs-bike-light']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_add_tshirt",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@data-test='add-to-cart-sauce-labs-bolt-t-shirt']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_add_fleece_jacket",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@data-test='add-to-cart-sauce-labs-fleece-jacket']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "link_cart",
+      "elementType": "Link",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//a[@data-test='shopping-cart-link']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_cart_badge",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//*[@data-test='shopping-cart-badge']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}

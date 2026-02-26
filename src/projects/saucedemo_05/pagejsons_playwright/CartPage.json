@@ -1,0 +1,96 @@
+{
+  "pageName": "CartPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "lb_title",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//*[@data-test='title']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "lb_cart_badge",
+      "elementType": "Label",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//*[@data-test='shopping-cart-badge']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent,verifyElementText",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "div_cart_item_names",
+      "elementType": "Div",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//*[@data-test='inventory-item-name']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "all",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "div_cart_item_prices",
+      "elementType": "Div",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//*[@data-test='inventory-item-price']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "all",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "div_cart_item_quantities",
+      "elementType": "Div",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//*[@data-test='item-quantity']",
+      "elementActionMethods": "getText",
+      "elementVerificationMethods": "",
+      "locatorChain": "all",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_remove",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@data-test='remove-${product_key}']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "product_key"
+    },
+    {
+      "elementName": "btn_continue_shopping",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@data-test='continue-shopping']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_checkout",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@data-test='checkout']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}

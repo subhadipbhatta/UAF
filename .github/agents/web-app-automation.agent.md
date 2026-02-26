@@ -283,6 +283,7 @@ LOAD `web-fixture-setup.instructions.md` → Generate conftest file(s) following
 ## Mandatory Rules
 
 - NEVER generate BDD artifacts (no `.feature` files, no `step_defs/`, no `pytest_bdd` imports)
+- NEVER look for, read, or reference files outside the current project directory (`src/projects/<your_project>/`). All Page JSONs, POM classes, tests, and configs must be read from and written to the current project folder only.
 - NEVER use persistent browser profile -- use `PlaywrightBrowser.get_page()` for standard sessions
 - NEVER deviate from the TODO list; if running out of tokens, start a new session and continue
 - **NEVER skip live browsing** — Phase 2 (Browse & Capture) is mandatory for EVERY scenario, including new tests added to existing projects. You MUST navigate, snapshot, and interact with the live app using MCP Playwright tools to discover and verify locators. Do NOT guess XPaths from memory, previous context, or assumptions.

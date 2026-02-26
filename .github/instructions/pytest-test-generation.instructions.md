@@ -127,6 +127,36 @@ opp_edit.input_text_tb_tb_close_date(close_date)
 
 ---
 
+## Working with `locatorChain: "all"` Methods
+
+Locators with `locatorChain: "all"` return a **list** of text values (not a single string). Use them for counting items, summing prices, or verifying collections.
+
+### Count items in a list
+```python
+cart_items = cart.get_text_div_div_cart_items()
+assert len(cart_items) == 3, f"Expected 3 items in cart, but found {len(cart_items)}"
+```
+
+### Sum prices from a list
+```python
+prices = cart.get_text_lb_lb_item_price()
+price_values = [float(p.replace("$", "")) for p in prices]
+total = sum(price_values)
+expected_total = 29.99 + 15.99 + 49.99
+assert abs(total - expected_total) < 0.01, f"Expected total ~${expected_total}, but got ${total}"
+```
+
+### Verify specific items are present
+```python
+names = cart.get_text_lb_lb_item_name()
+assert "Sauce Labs Backpack" in names, "Backpack not found in cart"
+assert "Sauce Labs Bike Light" not in names, "Bike Light should have been removed"
+```
+
+**IMPORTANT:** These methods return `list[str]` because the POM must use `locator.all_inner_texts()` for multi-element locators. See `page-json-format.instructions.md` for the mandatory post-generation POM fix.
+
+---
+
 ## Don'ts
 
 - Don't guess method names — read the POM `.py` file
@@ -134,3 +164,4 @@ opp_edit.input_text_tb_tb_close_date(close_date)
 - Don't hardcode URLs or credentials — use `prop.common.get(...)`
 - Don't use raw `page.locator(xpath)` — use POM methods
 - Don't use BDD / `pytest_bdd` — pure pytest only
+- Don't call `self.do.get_text()` for `locatorChain: "all"` locators — use `self.locate.get_locator().all_inner_texts()` instead

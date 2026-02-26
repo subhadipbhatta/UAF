@@ -1,0 +1,30 @@
+{
+  "pageName": "OpportunitiesListPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "div_new",
+      "elementType": "Div",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//div[@title='New']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "link_opportunity",
+      "elementType": "Link",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//a[@data-refid='recordId' and @title='${opportunity_name}']",
+      "elementActionMethods": "click,getText",
+      "elementVerificationMethods": "verifyIsElementPresent",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "opportunity_name"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+25/02/26 07:14:03 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo_02\pagejsons_playwright\CartPage.json Reading Playwright Json Files Data ########
+25/02/26 07:14:03 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo_02\pagejsons_playwright\LoginPage.json Reading Playwright Json Files Data ########
+25/02/26 07:14:03 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo_02\pagejsons_playwright\ProductsPage.json Reading Playwright Json Files Data ########
+25/02/26 07:14:03 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : CartPage -----------------------
+25/02/26 07:14:03 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : LoginPage -----------------------
+25/02/26 07:14:03 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : ProductsPage -----------------------
+25/02/26 07:14:03 PM: INFO: process_all_poms: Line:293 --- Processing completed for 3 Playwright POM object(s) with combined Actions and Verifications. --- 
+25/02/26 07:14:39 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo_02\pagejsons_playwright\CartPage.json Reading Playwright Json Files Data ########
+25/02/26 07:14:39 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo_02\pagejsons_playwright\LoginPage.json Reading Playwright Json Files Data ########
+25/02/26 07:14:39 PM: INFO: get_json_data_dump: Line:624 ######## C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo_02\pagejsons_playwright\ProductsPage.json Reading Playwright Json Files Data ########
+25/02/26 07:14:39 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : CartPage -----------------------
+25/02/26 07:14:39 PM: INFO: py_pom_writer: Line:735 -- Playwright Pom processed and created : C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo_02\pageobjects\pw_pages\CartPage.py:--
+25/02/26 07:14:39 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : LoginPage -----------------------
+25/02/26 07:14:39 PM: INFO: py_pom_writer: Line:735 -- Playwright Pom processed and created : C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo_02\pageobjects\pw_pages\LoginPage.py:--
+25/02/26 07:14:39 PM: INFO: validate_pom: Line:299 -------------------- No Error occurred, Successfully validated Playwright POM : ProductsPage -----------------------
+25/02/26 07:14:39 PM: INFO: py_pom_writer: Line:735 -- Playwright Pom processed and created : C:\Users\PawanKumarSingh\sfd\hcsc_simplified\src\projects\saucedemo_02\pageobjects\pw_pages\ProductsPage.py:--
+25/02/26 07:14:39 PM: INFO: process_all_poms: Line:293 --- Processing completed for 3 Playwright POM object(s) with combined Actions and Verifications. --- 

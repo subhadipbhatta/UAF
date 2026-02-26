@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="3.780" timestamp="2026-02-25T21:20:36.393206+05:30" hostname="EPINGUGW0796"><testcase classname="tests.test_cart.TestCart" name="test_add_remove_items_and_verify_cart" time="3.735" /></testsuite></testsuites>

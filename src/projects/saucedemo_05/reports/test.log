@@ -1,0 +1,106 @@
+2026-02-25 20:46:24 - [INFO] - TEST - test_cart.py:13 - Step: Navigate to Saucedemo login page
+2026-02-25 20:47:10 - [INFO] - TEST - test_cart.py:13 - Step: Navigate to Saucedemo login page
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:19 - Step: Enter credentials and login
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:26 - Step: Verify Products page loaded
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:29 - Step: Add Backpack ($29.99) to cart
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:32 - Step: Add Bike Light ($9.99) to cart
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:35 - Step: Add T-Shirt ($15.99) to cart
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:38 - Step: Verify cart badge shows 3 items
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:41 - Step: Go to cart
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:46 - Step: Verify cart page loaded
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:49 - Step: Remove Bike Light from cart
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:52 - Step: Verify cart now shows 2 items
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:55 - Step: Verify remaining items are Backpack and T-Shirt
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:61 - Step: Verify total is recalculated ($29.99 + $15.99)
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:67 - Step: Continue shopping
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:71 - Step: Verify back on Products page
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:74 - Step: Add Fleece Jacket ($49.99) to cart
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:77 - Step: Verify cart badge shows 3 items
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:80 - Step: Go to cart
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:84 - Step: Verify final cart has 3 items
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:92 - Step: Verify final cart total ($29.99 + $15.99 + $49.99 = $95.97)
+2026-02-25 20:47:13 - [INFO] - TEST - test_cart.py:98 - Step: Cart verification complete - all assertions passed
+2026-02-25 21:18:04 - [INFO] - TEST - test_cart.py:13 - Step: Navigate to Saucedemo login page
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:19 - Step: Enter credentials and login
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:26 - Step: Verify Products page loaded
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:29 - Step: Add Backpack ($29.99) to cart
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:32 - Step: Add Bike Light ($9.99) to cart
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:35 - Step: Add T-Shirt ($15.99) to cart
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:38 - Step: Verify cart badge shows 3 items
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:41 - Step: Go to cart
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:46 - Step: Verify cart page loaded
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:49 - Step: Remove Bike Light from cart
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:52 - Step: Verify cart now shows 2 items
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:55 - Step: Verify remaining items are Backpack and T-Shirt
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:61 - Step: Verify total is recalculated ($29.99 + $15.99)
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:67 - Step: Continue shopping
+2026-02-25 21:18:07 - [INFO] - TEST - test_cart.py:71 - Step: Verify back on Products page
+2026-02-25 21:18:08 - [INFO] - TEST - test_cart.py:74 - Step: Add Fleece Jacket ($49.99) to cart
+2026-02-25 21:18:08 - [INFO] - TEST - test_cart.py:77 - Step: Verify cart badge shows 3 items
+2026-02-25 21:18:08 - [INFO] - TEST - test_cart.py:80 - Step: Go to cart
+2026-02-25 21:18:08 - [INFO] - TEST - test_cart.py:84 - Step: Verify final cart has 3 items
+2026-02-25 21:18:08 - [INFO] - TEST - test_cart.py:92 - Step: Verify final cart total ($29.99 + $15.99 + $49.99 = $95.97)
+2026-02-25 21:18:08 - [INFO] - TEST - test_cart.py:98 - Step: Cart verification complete - all assertions passed
+2026-02-25 21:18:53 - [INFO] - TEST - test_cart.py:13 - Step: Navigate to Saucedemo login page
+2026-02-25 21:18:55 - [INFO] - TEST - test_cart.py:19 - Step: Enter credentials and login
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:26 - Step: Verify Products page loaded
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:29 - Step: Add Backpack ($29.99) to cart
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:32 - Step: Add Bike Light ($9.99) to cart
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:35 - Step: Add T-Shirt ($15.99) to cart
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:38 - Step: Verify cart badge shows 3 items
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:41 - Step: Go to cart
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:46 - Step: Verify cart page loaded
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:49 - Step: Remove Bike Light from cart
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:52 - Step: Verify cart now shows 2 items
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:55 - Step: Verify remaining items are Backpack and T-Shirt
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:61 - Step: Verify total is recalculated ($29.99 + $15.99)
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:67 - Step: Continue shopping
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:71 - Step: Verify back on Products page
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:74 - Step: Add Fleece Jacket ($49.99) to cart
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:77 - Step: Verify cart badge shows 3 items
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:80 - Step: Go to cart
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:84 - Step: Verify final cart has 3 items
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:92 - Step: Verify final cart total ($29.99 + $15.99 + $49.99 = $95.97)
+2026-02-25 21:18:56 - [INFO] - TEST - test_cart.py:98 - Step: Cart verification complete - all assertions passed
+2026-02-25 21:20:37 - [INFO] - TEST - test_cart.py:13 - Step: Navigate to Saucedemo login page
+2026-02-25 21:20:38 - [INFO] - TEST - test_cart.py:19 - Step: Enter credentials and login
+2026-02-25 21:20:38 - [INFO] - TEST - test_cart.py:26 - Step: Verify Products page loaded
+2026-02-25 21:20:38 - [INFO] - TEST - test_cart.py:29 - Step: Add Backpack ($29.99) to cart
+2026-02-25 21:20:38 - [INFO] - TEST - test_cart.py:32 - Step: Add Bike Light ($9.99) to cart
+2026-02-25 21:20:38 - [INFO] - TEST - test_cart.py:35 - Step: Add T-Shirt ($15.99) to cart
+2026-02-25 21:20:38 - [INFO] - TEST - test_cart.py:38 - Step: Verify cart badge shows 3 items
+2026-02-25 21:20:38 - [INFO] - TEST - test_cart.py:41 - Step: Go to cart
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:46 - Step: Verify cart page loaded
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:49 - Step: Remove Bike Light from cart
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:52 - Step: Verify cart now shows 2 items
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:55 - Step: Verify remaining items are Backpack and T-Shirt
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:61 - Step: Verify total is recalculated ($29.99 + $15.99)
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:67 - Step: Continue shopping
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:71 - Step: Verify back on Products page
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:74 - Step: Add Fleece Jacket ($49.99) to cart
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:77 - Step: Verify cart badge shows 3 items
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:80 - Step: Go to cart
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:84 - Step: Verify final cart has 3 items
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:92 - Step: Verify final cart total ($29.99 + $15.99 + $49.99 = $95.97)
+2026-02-25 21:20:39 - [INFO] - TEST - test_cart.py:98 - Step: Cart verification complete - all assertions passed
+2026-02-25 21:20:49 - [INFO] - TEST - test_cart.py:13 - Step: Navigate to Saucedemo login page
+2026-02-25 21:20:50 - [INFO] - TEST - test_cart.py:19 - Step: Enter credentials and login
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:26 - Step: Verify Products page loaded
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:29 - Step: Add Backpack ($29.99) to cart
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:32 - Step: Add Bike Light ($9.99) to cart
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:35 - Step: Add T-Shirt ($15.99) to cart
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:38 - Step: Verify cart badge shows 3 items
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:41 - Step: Go to cart
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:46 - Step: Verify cart page loaded
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:49 - Step: Remove Bike Light from cart
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:52 - Step: Verify cart now shows 2 items
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:55 - Step: Verify remaining items are Backpack and T-Shirt
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:61 - Step: Verify total is recalculated ($29.99 + $15.99)
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:67 - Step: Continue shopping
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:71 - Step: Verify back on Products page
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:74 - Step: Add Fleece Jacket ($49.99) to cart
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:77 - Step: Verify cart badge shows 3 items
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:80 - Step: Go to cart
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:84 - Step: Verify final cart has 3 items
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:92 - Step: Verify final cart total ($29.99 + $15.99 + $49.99 = $95.97)
+2026-02-25 21:20:51 - [INFO] - TEST - test_cart.py:98 - Step: Cart verification complete - all assertions passed

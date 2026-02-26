@@ -1,0 +1,155 @@
+{
+  "pageName": "NewOpportunityPage",
+  "operation": "create",
+  "parentClassName": "NA",
+  "childClassNames": "NA",
+  "locators": [
+    {
+      "elementName": "tb_opportunity_name",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@name='Name']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "cmb_account",
+      "elementType": "ComboBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[contains(@placeholder, 'Search Accounts')]",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "tb_search_account",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[contains(@placeholder, 'Search Accounts')]",
+      "elementActionMethods": "setText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "opt_account_value",
+      "elementType": "Option",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//lightning-base-combobox-formatted-text[@title='${account_name}']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "account_name",
+      "waitAction": {
+        "type": "wait_for_visible",
+        "timeout": 10000,
+        "state": "visible"
+      }
+    },
+    {
+      "elementName": "tb_close_date",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@name='CloseDate']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "cmb_stage",
+      "elementType": "ComboBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@name='StageName']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "opt_stage_value",
+      "elementType": "Option",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//lightning-base-combobox-item[@data-value='${stage_value}']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "stage_value",
+      "waitAction": {
+        "type": "wait_for_visible",
+        "timeout": 10000,
+        "state": "visible"
+      }
+    },
+    {
+      "elementName": "tb_amount",
+      "elementType": "TextBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//input[@name='Amount']",
+      "elementActionMethods": "setText,getValue,clearText",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "cmb_type",
+      "elementType": "ComboBox",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@name='Type']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "opt_type_value",
+      "elementType": "Option",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//lightning-base-combobox-item[@data-value='${type_value}']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": true,
+      "dynamicParameter": "type_value",
+      "waitAction": {
+        "type": "wait_for_visible",
+        "timeout": 10000,
+        "state": "visible"
+      }
+    },
+    {
+      "elementName": "btn_save",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@name='SaveEdit']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    },
+    {
+      "elementName": "btn_cancel",
+      "elementType": "Button",
+      "locatorIdentifierType": "xpath",
+      "locatorIdentifierValue": "//button[@name='CancelEdit']",
+      "elementActionMethods": "click",
+      "elementVerificationMethods": "",
+      "locatorChain": "first",
+      "isDynamic": false,
+      "dynamicParameter": ""
+    }
+  ]
+}
