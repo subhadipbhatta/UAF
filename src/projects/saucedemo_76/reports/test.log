@@ -1,0 +1,17 @@
+2026-03-05 09:03:04 - [INFO] - TEST - test_checkout.py:28 - Step: Navigate to SauceDemo login page
+2026-03-05 09:03:30 - [INFO] - TEST - test_checkout.py:28 - Step: Navigate to SauceDemo login page
+2026-03-05 09:03:33 - [INFO] - TEST - test_checkout.py:34 - Step: Enter credentials and login
+2026-03-05 09:04:45 - [INFO] - TEST - test_checkout.py:28 - Step: Navigate to SauceDemo login page
+2026-03-05 09:04:47 - [INFO] - TEST - test_checkout.py:34 - Step: Enter credentials and login
+2026-03-05 09:04:47 - [INFO] - TEST - test_checkout.py:42 - Step: Add Sauce Labs Onesie ($7.99) to cart
+2026-03-05 09:04:47 - [INFO] - TEST - test_checkout.py:46 - Step: Navigate to cart
+2026-03-05 09:04:47 - [INFO] - TEST - test_checkout.py:51 - Step: Verify cart contains Sauce Labs Onesie with correct price
+2026-03-05 09:04:47 - [INFO] - TEST - test_checkout.py:58 - Step: Click Checkout button
+2026-03-05 09:04:47 - [INFO] - TEST - test_checkout.py:63 - Step: Enter customer information (John Doe, 12345)
+2026-03-05 09:04:48 - [INFO] - TEST - test_checkout.py:72 - Step: Verify checkout overview shows correct item and price
+2026-03-05 09:04:48 - [INFO] - TEST - test_checkout.py:76 - Step: Verify tax calculation (Item total + Tax = Total)
+2026-03-05 09:04:48 - [INFO] - TEST - test_checkout.py:87 - Tax calculation verified: $7.99 + $0.64 = $8.63
+2026-03-05 09:04:48 - [INFO] - TEST - test_checkout.py:89 - Step: Click Finish to complete order
+2026-03-05 09:04:48 - [INFO] - TEST - test_checkout.py:95 - Step: Verify 'Thank you for your order!' message
+2026-03-05 09:04:48 - [INFO] - TEST - test_checkout.py:99 - Step: Click Back Home button
+2026-03-05 09:04:48 - [INFO] - TEST - test_checkout.py:103 - Step: Verify returned to Products page
