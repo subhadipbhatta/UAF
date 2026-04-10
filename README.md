@@ -1,8 +1,8 @@
-# READ ME
+# UAF_SIMPLIFIED - Unified Automation Framework
 
 ## 🚀 Quick Start: New Project Setup
 
-**For Agents & Developers**: Create a new Salesforce automation project in **30 seconds**!
+**For Agents & Developers**: Create a new automation project in **30 seconds**!
 
 ```python
 # One command to create complete project with all configurations
@@ -20,7 +20,7 @@ That's it! Everything is pre-configured and ready to use.
 
 ## Overview
 
-This is a modern test automation framework using Playwright for UI automation and comprehensive REST API testing capabilities. The framework provides automatic Page Object Model (POM) generation from JSON definitions.
+UAF_SIMPLIFIED is a modern unified test automation framework using Playwright for UI automation and comprehensive REST API testing capabilities. The framework provides automatic Page Object Model (POM) generation from JSON definitions.
 
 ## Supported Automation Tools
 
@@ -326,4 +326,4 @@ action methods:
     actions - get - to get response
             - input - input in ui element
             - set - set something
-            - click - click on anything
+            - click - click on anything# UAF

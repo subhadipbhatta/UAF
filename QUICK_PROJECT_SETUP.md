@@ -1,4 +1,4 @@
-# Quick Project Setup Guide
+# UAF_SIMPLIFIED - Quick Project Setup Guide
 
 ## For Agents: Super Simple 3-Step Setup
 
@@ -7,7 +7,7 @@
 import shutil
 
 # Copy entire template to new project
-project_name = "my_salesforce_project"
+project_name = "my_automation_project"
 shutil.copytree(
     "configuration/project_template",
     f"src/projects/{project_name}"
@@ -16,20 +16,20 @@ shutil.copytree(
 
 Or using shell:
 ```bash
-cp -r configuration/project_template src/projects/my_salesforce_project
+cp -r configuration/project_template src/projects/my_automation_project
 ```
 
 ### Step 2: Customize Config (Only 2 Values!)
-Edit `src/projects/my_salesforce_project/configuration/common/config.ini`:
+Edit `src/projects/my_automation_project/configuration/common/config.ini`:
 ```ini
 [credentials]
-username=amit_mittal-qpmg@force.com  # ← Change if needed
-password=epam@1234                    # ← Change if needed
+username=your_username@domain.com     # ← Change if needed
+password=your_password                # ← Change if needed
 ```
 
 ### Step 3: Start Automation
 Now you can:
-- Browse Salesforce and create Page JSONs
+- Browse your application and create Page JSONs
 - Generate Page Objects
 - Create feature files
 - Generate step definitions
@@ -86,19 +86,19 @@ def create_project(project_name: str):
     return destination
 
 # Usage
-project_path = create_project("salesforce_opportunity_mgmt_17")
+project_path = create_project("automation_project_17")
 ```
 
 ### PowerShell Copy
 ```powershell
-$ProjectName = "salesforce_opportunity_mgmt_17"
+$ProjectName = "automation_project_17"
 Copy-Item -Path "configuration\project_template" -Destination "src\projects\$ProjectName" -Recurse
 Write-Host "✅ Project created: src\projects\$ProjectName"
 ```
 
 ### Bash Copy
 ```bash
-PROJECT_NAME="salesforce_opportunity_mgmt_17"
+PROJECT_NAME="automation_project_17"
 cp -r configuration/project_template src/projects/$PROJECT_NAME
 echo "✅ Project created: src/projects/$PROJECT_NAME"
 ```
@@ -129,26 +129,26 @@ def verify_project(project_name: str):
     print(f"✅ All configuration files present and valid")
 
 # Usage
-verify_project("salesforce_opportunity_mgmt_17")
+verify_project("automation_project_17")
 ```
 
 ## Common Customizations
 
-### Update Salesforce Credentials
+### Update Application Credentials
 ```ini
 # config.ini
 [credentials]
-username=different_user@salesforce.com
+username=different_user@domain.com
 password=different_password
 ```
 
-### Update Salesforce Org Details
+### Update Environment Details
 ```ini
 # qa.ini
-[qa_salesforce]
-org_id=00D123456789ABC
-sandbox_type=developer
-api_version=v60.0
+[qa_environment]
+base_url=https://your-app-qa.com
+api_version=v1.0
+environment_type=qa
 ```
 
 ### Add Project-Specific Fixtures
@@ -218,5 +218,5 @@ cp -r configuration/project_template src/projects/my_project
 ## For More Information
 
 - Template contents: `configuration/project_template/README.md`
-- Agent instructions: `.cursor/agents/salesforce-automation.agent.md`
+- Agent instructions: `.cursor/agents/unified-automation.agent.md`
 - Detailed guide: `CONFIGURATION_TEMPLATES_GUIDE.md`

@@ -1,5 +1,8 @@
 {
     "chat.tools.terminal.autoApprove": {
         "playwright-cli": true
+    },
+    "airun.settings": {
+        "workspaceId": "946b41f3-a6cd-466b-8732-f9fc85137d99"
     }
 }

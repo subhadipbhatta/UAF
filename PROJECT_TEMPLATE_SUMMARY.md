@@ -1,4 +1,4 @@
-# 🎯 Project Template - Super Simple Setup
+# 🎯 UAF_SIMPLIFIED Project Template - Super Simple Setup
 
 ## The Problem We Solved
 
@@ -48,12 +48,12 @@ shutil.copytree("configuration/project_template", "src/projects/YOUR_PROJECT_NAM
 Edit `src/projects/YOUR_PROJECT_NAME/configuration/common/config.ini`:
 ```ini
 [credentials]
-username=your_username@salesforce.com  # ← Change if needed
-password=your_password                  # ← Change if needed
+username=your_username@domain.com  # ← Change if needed
+password=your_password              # ← Change if needed
 ```
 
 ### Step 3: Start Automating!
-- Browse Salesforce
+- Browse your application
 - Create Page JSONs
 - Generate Page Objects
 - Create feature files
@@ -148,7 +148,7 @@ print("✅ Project is complete and valid!")
 | `configuration/README.md` | Configuration overview | All |
 | `configuration/project_template/README.md` | Template details | All |
 | `configuration/project_template/AGENT_INSTRUCTIONS.txt` | One-page quick reference | Agents |
-| `.cursor/agents/salesforce-automation.agent.md` | Full agent instructions | Agents |
+| `.cursor/agents/unified-automation.agent.md` | Full agent instructions | Agents |
 
 ## 🎯 Key Benefits
 
@@ -177,28 +177,28 @@ print("✅ Project is complete and valid!")
 
 ### Example Customizations
 
-**Change Salesforce credentials:**
+**Change application credentials:**
 ```ini
 # config.ini
 [credentials]
-username=different_user@salesforce.com
+username=different_user@domain.com
 password=different_password
 ```
 
-**Update org details:**
+**Update environment details:**
 ```ini
 # qa.ini
-[qa_salesforce]
-org_id=00D123456789ABC
-sandbox_type=partial
-api_version=v60.0
+[qa_environment]
+base_url=https://your-app-qa.com
+api_version=v1.0
+environment_type=qa
 ```
 
 **Add custom fixture:**
 ```python
 # tests/conftest.py (add at bottom)
 @pytest.fixture
-def salesforce_api():
+def application_api():
     """Project-specific API fixture"""
     # Your code here
     yield
@@ -291,9 +291,9 @@ from pathlib import Path
 assert Path("src/projects/my_project/pytest.ini").exists()
 
 # 3. Done! Start automating
-print("✅ Project ready! Start Salesforce automation...")
+print("✅ Project ready! Start automation testing...")
 ```
 
 ---
 
-**That's it!** You now have everything you need to quickly set up reliable, consistent Salesforce automation projects. 🚀
+**That's it!** You now have everything you need to quickly set up reliable, consistent automation testing projects with the UAF_SIMPLIFIED framework. 🚀

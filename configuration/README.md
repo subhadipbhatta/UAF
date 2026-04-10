@@ -1,6 +1,6 @@
-# Configuration Directory
+# UAF_SIMPLIFIED Configuration Directory
 
-This directory contains the complete project template for Salesforce automation projects.
+This directory contains the complete project template for automation testing projects.
 
 ## Structure
 
@@ -69,8 +69,8 @@ Only customize if needed:
 
 | File | What to Change | When to Change |
 |------|---------------|----------------|
-| `configuration/common/config.ini` | Credentials, URLs | If using different Salesforce org |
-| `configuration/environments/qa.ini` | Org ID, API version | If org-specific settings needed |
+| `configuration/common/config.ini` | Credentials, URLs | If using different application |
+| `configuration/environments/qa.ini` | Environment settings | If environment-specific settings needed |
 | **All other files** | **Don't touch** | **Never** |
 
 ## Quick Reference Documents
@@ -78,7 +78,7 @@ Only customize if needed:
 - `QUICK_PROJECT_SETUP.md` - Step-by-step guide (repository root)
 - `project_template/README.md` - Template documentation
 - `project_template/AGENT_INSTRUCTIONS.txt` - Quick agent reference
-- `.cursor/agents/salesforce-automation.agent.md` - Full agent instructions
+- `.cursor/agents/unified-automation.agent.md` - Full agent instructions
 
 ## Examples
 
@@ -95,20 +95,20 @@ def create_project(name: str):
     return dest
 
 # Usage
-project = create_project("salesforce_test_17")
+project = create_project("automation_test_17")
 print(f"✅ Created: {project}")
 ```
 
 ### PowerShell
 ```powershell
-$Name = "salesforce_test_17"
+$Name = "automation_test_17"
 Copy-Item -Path "configuration\project_template" -Destination "src\projects\$Name" -Recurse
 Write-Host "✅ Created: src\projects\$Name"
 ```
 
 ### Bash
 ```bash
-NAME="salesforce_test_17"
+NAME="automation_test_17"
 cp -r configuration/project_template src/projects/$NAME
 echo "✅ Created: src/projects/$NAME"
 ```
@@ -139,7 +139,7 @@ def verify_project(name: str):
     print(f"✅ Project '{name}' is complete and valid")
 
 # Usage
-verify_project("salesforce_test_17")
+verify_project("automation_test_17")
 ```
 
 ## Migration from Old Approach
@@ -194,5 +194,5 @@ For questions or issues:
 
 1. Read `project_template/README.md` for template details
 2. Read `QUICK_PROJECT_SETUP.md` for setup guide
-3. Check `.cursor/agents/salesforce-automation.agent.md` for agent instructions
+3. Check `.cursor/agents/unified-automation.agent.md` for agent instructions
 4. Verify template integrity with verification script above
